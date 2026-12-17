@@ -3,3 +3,6 @@ test.h
 chapt10/
 
 /tutorial/**/*.ipynb
+
+# 学生使用的作业 4.2 单击中数据
+!chapt4/coursework4.2/co60_hits.root
