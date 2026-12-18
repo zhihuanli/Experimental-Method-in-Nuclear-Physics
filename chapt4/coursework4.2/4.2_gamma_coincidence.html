@@ -7511,138 +7511,200 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2bcaeb67">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b87858c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E4%BD%9C%E4%B8%9A-4.2%EF%BC%9A$%5E%7B60%7D$Co-%E7%9A%84-%CE%B3%E2%80%93%CE%B3-%E7%AC%A6%E5%90%88%E5%88%86%E6%9E%90">作业 4.2：$^{60}$Co 的 γ–γ 符合分析<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A-4.2%EF%BC%9A$%5E%7B60%7D$Co-%E7%9A%84-%CE%B3%E2%80%93%CE%B3-%E7%AC%A6%E5%90%88%E5%88%86%E6%9E%90">¶</a></h1><p><a href="../../coursework.html">课程作业</a> · <a href="4.2_gamma_coincidence.ipynb">本页 notebook</a></p>
-<p>本作业直接使用原始 ROOT 文件，在 ROOT C++ 或 PyROOT 中用时间条件观察符合事件。</p>
-<p>ROOT 文件读取、TTree 与事件选择可参考 ROOT Tutorial II（<a href="../../tutorial/ROOT/ROOT_Tutorial_II_PyROOT.html">PyROOT</a> · <a href="../../tutorial/ROOT/ROOT_Tutorial_II_CPP.html">ROOT C++</a>）。</p>
-<h2 id="%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE">实验条件和数据<a class="anchor-link" href="#%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE">¶</a></h2><p>两个 1 英寸 LaBr$_3$(Ce) 探测器面对面放置，$^{60}$Co 源位于中间；两路时间信号采用 OR 触发。$^{60}$Co 的级联 γ 射线能量约为 1173 keV 和 1332 keV。参考设备为 14 bit、500 MS/s 的 <a href="https://caen.it/products/dt5730-dt5730s/">CAEN DT5730</a>；原实验 notebook 将型号记为 DT530。</p>
-<p>原始数据文件名为 <code>co60-labr3.root</code>，<strong>请联系任课老师获取</strong>。文件中的树名为 <code>tree</code>：<code>ge[0]</code>、<code>ge[1]</code> 是两路能量，<code>gt[0]</code>、<code>gt[1]</code> 是两路时间；没有信号时对应值为 0。时间已按类似模拟 TDC 的方式记录，本作业的时间差用<strong>道</strong>表示；不能仅凭采样率确定处理后一个时间道对应多少 ns。</p>
+<h1 id="%E4%BD%9C%E4%B8%9A-4.2%EF%BC%9A$%5E%7B60%7D$Co-%E7%9A%84-%CE%B3%E2%80%93%CE%B3-%E7%AC%A6%E5%90%88%E5%88%86%E6%9E%90">作业 4.2：$^{60}$Co 的 γ–γ 符合分析<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A-4.2%EF%BC%9A$%5E%7B60%7D$Co-%E7%9A%84-%CE%B3%E2%80%93%CE%B3-%E7%AC%A6%E5%90%88%E5%88%86%E6%9E%90">¶</a></h1><p><a href="../../coursework.html">课程作业</a></p>
+<p>本作业直接使用原始 ROOT 文件，在 ROOT C++ 或 PyROOT 中通过选窗观察符合事件。ROOT 的文件读取、TTree 和事件选择可参考 ROOT Tutorial II（<a href="../../tutorial/ROOT/ROOT_Tutorial_II_CPP.html">ROOT C++</a> · <a href="../../tutorial/ROOT/ROOT_Tutorial_II_PyROOT.html">PyROOT</a>）。</p>
+<h2 id="%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE">实验条件和数据<a class="anchor-link" href="#%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE">¶</a></h2><ul>
+<li><strong>放射源：</strong>$^{60}$Co，级联 γ 射线能量约为 1173 keV 和 1332 keV。</li>
+<li><strong>探测器：</strong>两个 1 英寸 LaBr$_3$(Ce) 探测器面对面放置，放射源位于两者之间。</li>
+<li><strong>触发与采集：</strong>两路时间信号的 OR 触发。参考设备为 14 bit、500 MS/s 的 <a href="https://caen.it/products/dt5730-dt5730s/">CAEN DT5730</a>；原实验 notebook 将型号记为 DT530。</li>
+<li><strong>数据文件：</strong><code>co60-labr3.root</code>，请联系任课老师获取；树名为 <code>tree</code>。</li>
+<li><strong>数据内容：</strong><code>ge[0]</code>、<code>ge[1]</code> 为两路能量原始值，<code>gt[0]</code>、<code>gt[1]</code> 为两路时间值；没有信号时相应值为 0。</li>
+<li><strong>时间单位：</strong>时间已按类似模拟 TDC 的方式记录，以下时间差以<strong>道</strong>表示；不能仅凭采样率确定处理后的时间刻度。</li>
+</ul>
 <p>两路能量刻度为</p>
 <p>$$E_0=0.2508\,ge[0]-24,\qquad E_1=0.27226\,ge[1]+0.64\quad\text{(keV)}.$$</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e5f0f42">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=394610eb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%A7%82%E5%AF%9F%E6%95%B0%E6%8D%AE%EF%BC%9AROOT-C++-%E6%88%96-PyROOT">观察数据：ROOT C++ 或 PyROOT<a class="anchor-link" href="#%E8%A7%82%E5%AF%9F%E6%95%B0%E6%8D%AE%EF%BC%9AROOT-C++-%E6%88%96-PyROOT">¶</a></h2><p>将数据文件放在当前工作目录。下面两组命令功能相同，任选一组：打开原始文件，设置能量刻度，画出单能谱、时间差谱和不加时间条件的二维能谱。</p>
-<p><strong>ROOT C++</strong>：启动 <code>root</code>，依次输入：</p>
+<h2 id="1.-%E8%AF%BB%E5%8F%96%E6%96%87%E4%BB%B6%E4%B8%8E%E5%AE%9A%E4%B9%89%E6%9D%A1%E4%BB%B6">1. 读取文件与定义条件<a class="anchor-link" href="#1.-%E8%AF%BB%E5%8F%96%E6%96%87%E4%BB%B6%E4%B8%8E%E5%AE%9A%E4%B9%89%E6%9D%A1%E4%BB%B6">¶</a></h2><p>将数据文件放在当前工作目录，下面两种方法任选一种。<code>ge0</code>、<code>ge1</code> 是刻度后的能量别名；<code>dt0</code>、<code>dt1</code> 是两个方向的时间差。</p>
+<p><code>timed</code> 要求两路时间均有效，<code>positive</code> 要求两路刻度能量均大于 0，<code>valid</code> 同时满足这两个条件。<code>TCut</code> 的 <code>+</code> 表示<strong>同时满足</strong>两个条件，便于后面重复使用。</p>
+<p><strong>ROOT C++</strong>：启动 <code>root</code>，输入：</p>
 <div class="highlight"><pre><span></span><span class="n">TFile</span><span class="w"> </span><span class="o">*</span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TFile</span><span class="o">::</span><span class="n">Open</span><span class="p">(</span><span class="s">"co60-labr3.root"</span><span class="p">);</span>
 <span class="n">TTree</span><span class="w"> </span><span class="o">*</span><span class="n">tree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">TTree</span><span class="o">*</span><span class="p">)</span><span class="n">f</span><span class="o">-&gt;</span><span class="n">Get</span><span class="p">(</span><span class="s">"tree"</span><span class="p">);</span>
+
 <span class="n">tree</span><span class="o">-&gt;</span><span class="n">SetAlias</span><span class="p">(</span><span class="s">"ge0"</span><span class="p">,</span><span class="w"> </span><span class="s">"0.2508*ge[0]-24"</span><span class="p">);</span>
 <span class="n">tree</span><span class="o">-&gt;</span><span class="n">SetAlias</span><span class="p">(</span><span class="s">"ge1"</span><span class="p">,</span><span class="w"> </span><span class="s">"0.27226*ge[1]+0.64"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge0&gt;&gt;e0(500,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge1&gt;&gt;e1(500,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"gt[0]-gt[1]&gt;&gt;ht(1000,-40000,40000)"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0"</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"gt[0]-gt[1]&gt;&gt;htZoom(180,-2100,-1920)"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0"</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge0:ge1&gt;&gt;hAll(500,0,1500,500,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">SetAlias</span><span class="p">(</span><span class="s">"dt0"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]-gt[1]"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">SetAlias</span><span class="p">(</span><span class="s">"dt1"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[1]-gt[0]"</span><span class="p">);</span>
+
+<span class="n">TCut</span><span class="w"> </span><span class="n">timed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0"</span><span class="p">;</span>
+<span class="n">TCut</span><span class="w"> </span><span class="n">positive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ge0&gt;0 &amp;&amp; ge1&gt;0"</span><span class="p">;</span>
+<span class="n">TCut</span><span class="w"> </span><span class="n">valid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timed</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">positive</span><span class="p">;</span>
 </pre></div>
-<p><strong>PyROOT</strong>：启动 Python 交互终端，依次输入：</p>
+<p><strong>PyROOT</strong>：启动 Python 交互终端，输入：</p>
 <div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ROOT</span>
 <span class="n">f</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TFile</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="s2">"co60-labr3.root"</span><span class="p">)</span>
 <span class="n">tree</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s2">"tree"</span><span class="p">)</span>
+
 <span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"ge0"</span><span class="p">,</span> <span class="s2">"0.2508*ge[0]-24"</span><span class="p">)</span>
 <span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"ge1"</span><span class="p">,</span> <span class="s2">"0.27226*ge[1]+0.64"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0&gt;&gt;e0(500,0,1500)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1&gt;&gt;e1(500,0,1500)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"gt[0]-gt[1]&gt;&gt;ht(1000,-40000,40000)"</span><span class="p">,</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0"</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"gt[0]-gt[1]&gt;&gt;htZoom(180,-2100,-1920)"</span><span class="p">,</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0"</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0:ge1&gt;&gt;hAll(500,0,1500,500,0,1500)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dt0"</span><span class="p">,</span> <span class="s2">"gt[0]-gt[1]"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dt1"</span><span class="p">,</span> <span class="s2">"gt[1]-gt[0]"</span><span class="p">)</span>
+
+<span class="n">timed</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCut</span><span class="p">(</span><span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0"</span><span class="p">)</span>
+<span class="n">positive</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCut</span><span class="p">(</span><span class="s2">"ge0&gt;0 &amp;&amp; ge1&gt;0"</span><span class="p">)</span>
+<span class="n">valid</span> <span class="o">=</span> <span class="n">timed</span> <span class="o">+</span> <span class="n">positive</span>
 </pre></div>
-<p>时间差定义为 $\Delta t=gt[0]-gt[1]$；画时间差时要求两路时间均有效。下图依次展示宽时间范围和主峰附近：</p>
-<p><img alt="两路时间差谱" src="time_difference_original.png"/></p>
-<p>二维谱横轴为 $E_1$，纵轴为 $E_0$；它不加任何时间条件：</p>
-<p><img alt="不加时间条件的二维能谱" src="matrix_all_original.png"/></p>
-<p>该图包括时间为 0 的记录；零能量原始值经刻度后不一定仍为 0，观察低能区域时应注意这一点。</p>
+<p>后面的命令接着在同一个终端中执行。每条 <code>Draw</code> 会更新当前画布，可逐条执行并观察。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=826a31c9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7608077f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%A7%82%E5%AF%9F%E5%92%8C%E4%BF%AE%E6%AD%A3-time-walk">观察和修正 time walk<a class="anchor-link" href="#%E8%A7%82%E5%AF%9F%E5%92%8C%E4%BF%AE%E6%AD%A3-time-walk">¶</a></h2><p>测量时间会随信号幅度变化，因此时间差可能与能量有关，这种效应称为 <strong>time walk</strong>。可以画时间差与能量的二维谱，观察符合峰是否随能量弯曲。</p>
-<p>原始 notebook 使用以下经验修正，其中能量以 keV、时间以记录道为单位：</p>
-<p>$$t_0=(gt[0]-gt[1])-\frac{650}{\sqrt{E_0}},\qquad
-t_1=(gt[1]-gt[0])-\frac{1050}{\sqrt{E_1}}.$$</p>
-<p>修正后的选窗变量取 $T=t_1-t_0$。这沿用了原 notebook 的定义：它由两个方向相反的时间差组合而成，相对于原始 $\Delta t=gt[0]-gt[1]$ 改变了方向和尺度。计算平方根时要求对应能量大于 0；这些系数是本组数据的经验参数，低能区的修正效果需要检查。</p>
-<p>下面分别画出两路修正前后的时间差—能量谱，再观察修正后的时间谱。ROOT C++：</p>
-<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">-&gt;</span><span class="n">SetAlias</span><span class="p">(</span><span class="s">"dt0"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]-gt[1]"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">SetAlias</span><span class="p">(</span><span class="s">"dt1"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[1]-gt[0]"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">SetAlias</span><span class="p">(</span><span class="s">"t0"</span><span class="p">,</span><span class="w"> </span><span class="s">"dt0-650/sqrt(ge0)"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">SetAlias</span><span class="p">(</span><span class="s">"t1"</span><span class="p">,</span><span class="w"> </span><span class="s">"dt1-1050/sqrt(ge1)"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge0:dt0&gt;&gt;w0(400,-2200,-1800,300,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;0 &amp;&amp; ge1&gt;1200"</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge0:t0&gt;&gt;w0c(400,-2200,-1800,300,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;0 &amp;&amp; ge1&gt;1200"</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge1:dt1&gt;&gt;w1(400,1800,2200,300,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge1&gt;0 &amp;&amp; ge0&gt;1200"</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge1:t1&gt;&gt;w1c(400,1800,2200,300,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge1&gt;0 &amp;&amp; ge0&gt;1200"</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorrWide(1000,-80000,80000)"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;0 &amp;&amp; ge1&gt;0"</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorr(200,3800,4200)"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;0 &amp;&amp; ge1&gt;0"</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorrHigh(200,3800,4200)"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;300 &amp;&amp; ge1&gt;300"</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
+<h2 id="2.-%E5%8E%9F%E5%A7%8B%E6%97%B6%E9%97%B4%E5%B7%AE%E8%B0%B1%E5%92%8C%E4%BA%8C%E7%BB%B4%E8%83%BD%E8%B0%B1">2. 原始时间差谱和二维能谱<a class="anchor-link" href="#2.-%E5%8E%9F%E5%A7%8B%E6%97%B6%E9%97%B4%E5%B7%AE%E8%B0%B1%E5%92%8C%E4%BA%8C%E7%BB%B4%E8%83%BD%E8%B0%B1">¶</a></h2><p>先查看两路单能谱。画时间差 $\Delta t=gt[0]-gt[1]$ 时使用 <code>timed</code>，排除时间值为 0 的记录；依次观察宽范围和主峰附近。</p>
+<p><strong>ROOT C++</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge0&gt;&gt;e0(500,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge1&gt;&gt;e1(500,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"dt0&gt;&gt;ht(1000,-40000,40000)"</span><span class="p">,</span><span class="w"> </span><span class="n">timed</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"dt0&gt;&gt;htZoom(180,-2100,-1920)"</span><span class="p">,</span><span class="w"> </span><span class="n">timed</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
 </pre></div>
-<p>PyROOT：</p>
-<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dt0"</span><span class="p">,</span> <span class="s2">"gt[0]-gt[1]"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dt1"</span><span class="p">,</span> <span class="s2">"gt[1]-gt[0]"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"t0"</span><span class="p">,</span> <span class="s2">"dt0-650/sqrt(ge0)"</span><span class="p">)</span>
+<p><strong>PyROOT</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0&gt;&gt;e0(500,0,1500)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1&gt;&gt;e1(500,0,1500)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dt0&gt;&gt;ht(1000,-40000,40000)"</span><span class="p">,</span> <span class="n">timed</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dt0&gt;&gt;htZoom(180,-2100,-1920)"</span><span class="p">,</span> <span class="n">timed</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+</pre></div>
+<p><img alt="原始时间差谱" src="time_difference_original.png"/></p>
+<p>再画不加时间条件的二维能谱。ROOT 的 <code>y:x</code> 写法中，<code>ge0:ge1</code> 表示横轴为 $E_1$、纵轴为 $E_0$；空条件 <code>""</code> 表示不选时间门。</p>
+<p><strong>ROOT C++</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge0:ge1&gt;&gt;hAll(500,0,1500,500,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
+</pre></div>
+<p><strong>PyROOT</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0:ge1&gt;&gt;hAll(500,0,1500,500,0,1500)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
+</pre></div>
+<p><img alt="不加时间条件的二维能谱" src="matrix_all_original.png"/></p>
+<p>这张图也包括时间为 0 的记录。注意：原始能量为 0 时，经过带截距的刻度后不一定仍为 0，低能端的零信号条目不能直接当作 γ 峰。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=053cd079">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="3.-%E8%A7%82%E5%AF%9F%E5%92%8C%E4%BF%AE%E6%AD%A3-time-walk">3. 观察和修正 time walk<a class="anchor-link" href="#3.-%E8%A7%82%E5%AF%9F%E5%92%8C%E4%BF%AE%E6%AD%A3-time-walk">¶</a></h2><p>测量时间会随信号幅度变化，因此时间差可能与能量有关，这种效应称为 <strong>time walk</strong>。分别要求另一探测器的能量大于 1200 keV，再观察时间差与本路能量的关系；比较修正前后符合条带是否变直。</p>
+<p>原始 notebook 给出的经验修正为</p>
+<p>$$t_0=dt_0-\frac{650}{\sqrt{E_0}},\qquad
+t_1=dt_1-\frac{1050}{\sqrt{E_1}},$$</p>
+<p>其中能量以 keV、时间以记录道为单位。<code>walk0</code> 和 <code>walk1</code> 分别是观察第 0、1 路 time walk 的条件；能量须大于 0 才能计算相应的平方根。</p>
+<p><strong>ROOT C++</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">-&gt;</span><span class="n">SetAlias</span><span class="p">(</span><span class="s">"t0"</span><span class="p">,</span><span class="w"> </span><span class="s">"dt0-650/sqrt(ge0)"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">SetAlias</span><span class="p">(</span><span class="s">"t1"</span><span class="p">,</span><span class="w"> </span><span class="s">"dt1-1050/sqrt(ge1)"</span><span class="p">);</span>
+
+<span class="n">TCut</span><span class="w"> </span><span class="n">walk0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timed</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TCut</span><span class="p">(</span><span class="s">"ge0&gt;0 &amp;&amp; ge1&gt;1200"</span><span class="p">);</span>
+<span class="n">TCut</span><span class="w"> </span><span class="n">walk1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timed</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TCut</span><span class="p">(</span><span class="s">"ge1&gt;0 &amp;&amp; ge0&gt;1200"</span><span class="p">);</span>
+
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge0:dt0&gt;&gt;w0(400,-2200,-1800,300,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="n">walk0</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge0:t0&gt;&gt;w0c(400,-2200,-1800,300,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="n">walk0</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge1:dt1&gt;&gt;w1(400,1800,2200,300,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="n">walk1</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge1:t1&gt;&gt;w1c(400,1800,2200,300,0,1500)"</span><span class="p">,</span><span class="w"> </span><span class="n">walk1</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
+</pre></div>
+<p><strong>PyROOT</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"t0"</span><span class="p">,</span> <span class="s2">"dt0-650/sqrt(ge0)"</span><span class="p">)</span>
 <span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"t1"</span><span class="p">,</span> <span class="s2">"dt1-1050/sqrt(ge1)"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0:dt0&gt;&gt;w0(400,-2200,-1800,300,0,1500)"</span><span class="p">,</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;0 &amp;&amp; ge1&gt;1200"</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0:t0&gt;&gt;w0c(400,-2200,-1800,300,0,1500)"</span><span class="p">,</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;0 &amp;&amp; ge1&gt;1200"</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1:dt1&gt;&gt;w1(400,1800,2200,300,0,1500)"</span><span class="p">,</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge1&gt;0 &amp;&amp; ge0&gt;1200"</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1:t1&gt;&gt;w1c(400,1800,2200,300,0,1500)"</span><span class="p">,</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge1&gt;0 &amp;&amp; ge0&gt;1200"</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htCorrWide(1000,-80000,80000)"</span><span class="p">,</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;0 &amp;&amp; ge1&gt;0"</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htCorr(200,3800,4200)"</span><span class="p">,</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;0 &amp;&amp; ge1&gt;0"</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htCorrHigh(200,3800,4200)"</span><span class="p">,</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;300 &amp;&amp; ge1&gt;300"</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+
+<span class="n">walk0</span> <span class="o">=</span> <span class="n">timed</span> <span class="o">+</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCut</span><span class="p">(</span><span class="s2">"ge0&gt;0 &amp;&amp; ge1&gt;1200"</span><span class="p">)</span>
+<span class="n">walk1</span> <span class="o">=</span> <span class="n">timed</span> <span class="o">+</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCut</span><span class="p">(</span><span class="s2">"ge1&gt;0 &amp;&amp; ge0&gt;1200"</span><span class="p">)</span>
+
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0:dt0&gt;&gt;w0(400,-2200,-1800,300,0,1500)"</span><span class="p">,</span> <span class="n">walk0</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0:t0&gt;&gt;w0c(400,-2200,-1800,300,0,1500)"</span><span class="p">,</span> <span class="n">walk0</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1:dt1&gt;&gt;w1(400,1800,2200,300,0,1500)"</span><span class="p">,</span> <span class="n">walk1</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1:t1&gt;&gt;w1c(400,1800,2200,300,0,1500)"</span><span class="p">,</span> <span class="n">walk1</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
 </pre></div>
 <p><img alt="两路 time walk 修正前后" src="time_walk_correction.png"/></p>
-<p>下图用相同事件比较修正前后时间谱，均要求 $E_0&gt;300$ keV 且 $E_1&gt;300$ keV。为了与 $T=t_1-t_0$ 使用相同方向和尺度，修正前画的是 $2(gt[1]-gt[0])$。</p>
+<p>原 notebook 用 $T=t_1-t_0$ 作为修正后的选窗变量。它由两个方向相反的时间差组合而成，方向和尺度与原始 $\Delta t$ 不同。下面先用 <code>valid</code> 观察宽时间范围和主峰，再用 <code>high</code> 查看两路能量均大于 300 keV 的情况。</p>
+<p><strong>ROOT C++</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">TCut</span><span class="w"> </span><span class="n">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TCut</span><span class="p">(</span><span class="s">"ge0&gt;300 &amp;&amp; ge1&gt;300"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorrWide(1000,-80000,80000)"</span><span class="p">,</span><span class="w"> </span><span class="n">valid</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorr(200,3800,4200)"</span><span class="p">,</span><span class="w"> </span><span class="n">valid</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorrHigh(200,3800,4200)"</span><span class="p">,</span><span class="w"> </span><span class="n">high</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
+</pre></div>
+<p><strong>PyROOT</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">high</span> <span class="o">=</span> <span class="n">valid</span> <span class="o">+</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCut</span><span class="p">(</span><span class="s2">"ge0&gt;300 &amp;&amp; ge1&gt;300"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htCorrWide(1000,-80000,80000)"</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htCorr(200,3800,4200)"</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htCorrHigh(200,3800,4200)"</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+</pre></div>
+<p>下图使用相同的 <code>high</code> 条件比较修正前后的时间谱。为与 $T$ 使用相同方向和尺度，修正前画的是 $2(gt[1]-gt[0])$。修正系数是本组数据的经验参数，低能区效果仍需检查。</p>
 <p><img alt="修正前后的时间谱" src="time_walk_time_spectrum.png"/></p>
-<p>修正后的 prompt 和 random 窗应根据 $T$ 谱重新选择，不能直接使用原始 $\Delta t$ 的窗。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b1df823e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4f6cf60f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E7%94%A8%E6%97%B6%E9%97%B4%E6%9D%A1%E4%BB%B6%E9%80%89%E6%8B%A9%E4%BA%8B%E4%BB%B6">用时间条件选择事件<a class="anchor-link" href="#%E7%94%A8%E6%97%B6%E9%97%B4%E6%9D%A1%E4%BB%B6%E9%80%89%E6%8B%A9%E4%BA%8B%E4%BB%B6">¶</a></h2><p>例如，原始 notebook 在修正后的时间谱上使用 $|T-4005|&lt;20$ 道作为 prompt 条件。以下命令查看该条件下的二维能谱。ROOT C++：</p>
-<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge0:ge1"</span><span class="p">,</span><span class="w"> </span><span class="s">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;0 &amp;&amp; ge1&gt;0 &amp;&amp; abs(t1-t0-4005)&lt;20"</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
+<h2 id="4.-%E7%94%A8%E6%97%B6%E9%97%B4%E9%97%A8%E5%92%8C%E8%83%BD%E9%87%8F%E9%97%A8%E9%80%89%E6%8B%A9%E4%BA%8B%E4%BB%B6">4. 用时间门和能量门选择事件<a class="anchor-link" href="#4.-%E7%94%A8%E6%97%B6%E9%97%B4%E9%97%A8%E5%92%8C%E8%83%BD%E9%87%8F%E9%97%A8%E9%80%89%E6%8B%A9%E4%BA%8B%E4%BB%B6">¶</a></h2><p>原 notebook 在修正后的时间谱上使用 $|T-4005|&lt;20$ 道作为 prompt 条件。下面定义 <code>prompt</code>；再在第 0 路的 1173 keV 峰附近定义示例能量门 <code>e1173</code>，画出第 1 路与之符合的一维能谱。</p>
+<p><strong>ROOT C++</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">TCut</span><span class="w"> </span><span class="n">prompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TCut</span><span class="p">(</span><span class="s">"abs(t1-t0-4005)&lt;20"</span><span class="p">);</span>
+<span class="n">TCut</span><span class="w"> </span><span class="n">e1173</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ge0&gt;=1155 &amp;&amp; ge0&lt;1190"</span><span class="p">;</span>
+
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge0:ge1"</span><span class="p">,</span><span class="w"> </span><span class="n">prompt</span><span class="p">,</span><span class="w"> </span><span class="s">"colz"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"ge1"</span><span class="p">,</span><span class="w"> </span><span class="n">prompt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e1173</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
 </pre></div>
-<p>PyROOT：</p>
-<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0:ge1"</span><span class="p">,</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0 &amp;&amp; ge0&gt;0 &amp;&amp; ge1&gt;0 &amp;&amp; abs(t1-t0-4005)&lt;20"</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
+<p><strong>PyROOT</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">prompt</span> <span class="o">=</span> <span class="n">valid</span> <span class="o">+</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCut</span><span class="p">(</span><span class="s2">"abs(t1-t0-4005)&lt;20"</span><span class="p">)</span>
+<span class="n">e1173</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCut</span><span class="p">(</span><span class="s2">"ge0&gt;=1155 &amp;&amp; ge0&lt;1190"</span><span class="p">)</span>
+
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0:ge1"</span><span class="p">,</span> <span class="n">prompt</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1"</span><span class="p">,</span> <span class="n">prompt</span> <span class="o">+</span> <span class="n">e1173</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
 </pre></div>
-<p>这只是选窗示例。观察修正后的时间谱后，可以修改边界，或改为其他时间条件。将绘图变量换成 <code>ge0</code> 或 <code>ge1</code>，即可查看对应的一维能谱。</p>
+<p><code>prompt + e1173</code> 要求事件同时满足时间门和能量门。上述边界仅作示例，可根据能谱和时间谱调整。random 门应在修正后的 $T$ 谱上另选；不能直接使用原始 $\Delta t$ 的边界。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9a4febaa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=44d9f43a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="%E4%BD%9C%E4%B8%9A%E8%A6%81%E6%B1%82">作业要求<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A%E8%A6%81%E6%B1%82">¶</a></h2><ol>
-<li>在修正后的时间谱上选择 prompt 窗和远离主峰的 random 窗，分别画二维能谱，记录选窗边界并比较谱中结构。两张谱使用相同的时间、能量有效性条件。说明 time walk 修正前后的变化。</li>
-<li>在所选的 prompt 时间窗内，分别对一个探测器的 <strong>1.17 MeV 和 1.33 MeV 能量峰</strong>选窗，画出与其符合的另一个探测器的 γ 能谱。检查两张符合能谱中是否分别出现 <strong>1.33 MeV 和 1.17 MeV</strong> 峰，并结合结果说明 $^{60}$Co 两条 γ 射线的级联关系。给出所用的时间窗和能量窗。可用 $E_0$ 选能量窗、画 $E_1$ 的能谱，也可交换两路；代码中的能量单位为 keV。</li>
-<li><strong>分析原始时间差谱主峰旁边两个小峰的来源。</strong> 提示：可以分别用两个小峰作为条件研究一维、二维能谱，并与主峰条件下的能谱比较；也可结合 time walk 修正前后的变化讨论。给出谱图和理由。</li>
-<li><strong>选做：</strong>改变 time walk 修正函数的形式，尝试改善上述修正后低能区仍存在的 walk。给出所用函数和参数，在相同条件下比较新修正与原修正的时间差—能量谱，说明低能区是否改善，以及较高能区的变化。</li>
+<li><p>在修正后的时间谱上选择 prompt 窗和远离主峰的 random 窗，分别画二维能谱，记录选窗边界并比较谱中结构。两张谱使用相同的时间、能量有效性条件。说明 time walk 修正前后的变化。</p>
+<p>在选定的完整时间范围内画二维谱，利用 random 窗估计并扣除其中的偶然本底，与 prompt 二维谱比较。设完整时间范围和 random 窗的宽度分别为 $W_{\rm full}$ 和 $W_{\rm r}$，若偶然本底随时间近似平坦，可将 random 谱乘以 $W_{\rm full}/W_{\rm r}$ 后扣除。完整时间范围须包含 random 窗，且两张谱的能量分箱和有效性条件须相同；比较时注意各谱的计数规模。上面的不加时间条件二维谱还包含时间无效的记录，不能直接按时间窗宽度进行这一步扣除。</p>
+</li>
+<li><p>在所选的 prompt 时间窗内，分别对一个探测器的 <strong>1.17 MeV 和 1.33 MeV 能量峰</strong>选窗，画出与其符合的另一个探测器的 γ 能谱。检查两张符合能谱中是否分别出现 <strong>1.33 MeV 和 1.17 MeV</strong> 峰，并结合结果说明 $^{60}$Co 两条 γ 射线的级联关系。给出所用的时间窗和能量窗。可用 $E_0$ 选能量窗、画 $E_1$ 的能谱，也可交换两路；代码中的能量单位为 keV。</p>
+</li>
+<li><p><strong>分析原始时间差谱主峰旁边两个小峰的来源。</strong> 提示：可以分别用两个小峰作为条件研究一维、二维能谱，并与主峰条件下的能谱比较；也可结合 time walk 修正前后的变化讨论。给出谱图和理由。</p>
+</li>
+<li><p><strong>选做：</strong>改变 time walk 修正函数的形式，尝试改善上述修正后低能区仍存在的 walk。给出所用函数和参数，在相同条件下比较新修正与原修正的时间差—能量谱，说明低能区是否改善，以及较高能区的变化。</p>
+</li>
 </ol>
-<p>提交所用时间条件、谱图和简短分析。各图可在 ROOT C++ 或 PyROOT 中通过修改 <code>Draw</code> 的条件获得。</p>
-<p>进度对应第 4 章。</p>
+<p>提交所用时间条件、谱图和简短分析。进度对应第 4 章。</p>
 </div>
 </div>
 </div>
