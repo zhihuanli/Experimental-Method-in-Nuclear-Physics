@@ -7522,7 +7522,7 @@ a.anchor-link {
 <h2 id="%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE">实验条件和数据<a class="anchor-link" href="#%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE">¶</a></h2><ul>
 <li><strong>放射源：</strong>$^{60}$Co，级联 γ 射线能量约为 1173 keV 和 1332 keV。</li>
 <li><strong>探测器：</strong>两个 1 英寸 LaBr$_3$(Ce) 探测器面对面放置，放射源位于两者之间。</li>
-<li><strong>触发与采集：</strong>两路时间信号的 OR 触发。参考设备为 14 bit、500 MS/s 的 <a href="https://caen.it/products/dt5730-dt5730s/">CAEN DT5730</a>；原实验 notebook 将型号记为 DT530。</li>
+<li><strong>触发与采集：</strong>两路时间信号的 OR 触发。参考设备为 14 bit、500 MS/s 的 <a href="https://caen.it/products/dt5730-dt5730s/">CAEN DT5730</a>；实验记录中的型号为 DT530。</li>
 <li><strong>数据文件：</strong><code>co60-labr3.root</code>，请联系任课老师获取；树名为 <code>tree</code>。</li>
 <li><strong>数据内容：</strong><code>ge[0]</code>、<code>ge[1]</code> 为两路能量原始值，<code>gt[0]</code>、<code>gt[1]</code> 为两路时间值；没有信号时相应值为 0。</li>
 <li><strong>时间单位：</strong>时间已按类似模拟 TDC 的方式记录，以下时间差以<strong>道</strong>表示；不能仅凭采样率确定处理后的时间刻度。</li>
@@ -7613,7 +7613,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-%E8%A7%82%E5%AF%9F%E5%92%8C%E4%BF%AE%E6%AD%A3-time-walk">3. 观察和修正 time walk<a class="anchor-link" href="#3.-%E8%A7%82%E5%AF%9F%E5%92%8C%E4%BF%AE%E6%AD%A3-time-walk">¶</a></h2><p>测量时间会随信号幅度变化，因此时间差可能与能量有关，这种效应称为 <strong>time walk</strong>。分别要求另一探测器的能量大于 1200 keV，再观察时间差与本路能量的关系；比较修正前后符合条带是否变直。</p>
-<p>原始 notebook 给出的经验修正为</p>
+<p>对两路时间差作如下经验修正：</p>
 <p>$$t_0=dt_0-\frac{650}{\sqrt{E_0}},\qquad
 t_1=dt_1-\frac{1050}{\sqrt{E_1}},$$</p>
 <p>其中能量以 keV、时间以记录道为单位。<code>walk0</code> 和 <code>walk1</code> 分别是观察第 0、1 路 time walk 的条件；能量须大于 0 才能计算相应的平方根。</p>
@@ -7642,7 +7642,7 @@ t_1=dt_1-\frac{1050}{\sqrt{E_1}},$$</p>
 <span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1:t1&gt;&gt;w1c(400,1800,2200,300,0,1500)"</span><span class="p">,</span> <span class="n">walk1</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
 </pre></div>
 <p><img alt="两路 time walk 修正前后" src="time_walk_correction.png"/></p>
-<p>原 notebook 用 $T=t_1-t_0$ 作为修正后的选窗变量。为便于比较，修正前使用 $2\,dt_1=2(gt[1]-gt[0])=-2\Delta t$；因此它的方向和尺度与第 2 节的原始时间差谱不同，左右小峰的顺序也相反。</p>
+<p>取 $T=t_1-t_0$ 作为修正后的选窗变量。为便于比较，修正前使用 $2\,dt_1=2(gt[1]-gt[0])=-2\Delta t$；因此它的方向和尺度与第 2 节的原始时间差谱不同，左右小峰的顺序也相反。</p>
 <p>下面的修正前后时间谱都使用相同的 <code>valid</code> 条件，即两路时间有效、两路刻度能量大于 0；正能量是计算平方根所需的条件。这里不设置 300 keV 能量下限，以便观察低能事件对应的小峰。</p>
 <p><strong>ROOT C++</strong>：</p>
 <div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorrWide(1000,-80000,80000)"</span><span class="p">,</span><span class="w"> </span><span class="n">valid</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
@@ -7666,7 +7666,7 @@ t_1=dt_1-\frac{1050}{\sqrt{E_1}},$$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-%E7%94%A8%E6%97%B6%E9%97%B4%E9%97%A8%E5%92%8C%E8%83%BD%E9%87%8F%E9%97%A8%E9%80%89%E6%8B%A9%E4%BA%8B%E4%BB%B6">4. 用时间门和能量门选择事件<a class="anchor-link" href="#4.-%E7%94%A8%E6%97%B6%E9%97%B4%E9%97%A8%E5%92%8C%E8%83%BD%E9%87%8F%E9%97%A8%E9%80%89%E6%8B%A9%E4%BA%8B%E4%BB%B6">¶</a></h2><p>原 notebook 在修正后的时间谱上使用 $|T-4005|&lt;20$ 道作为 prompt 条件。下面定义 <code>prompt</code>；再在第 0 路的 1173 keV 峰附近定义示例能量门 <code>e1173</code>，画出第 1 路与之符合的一维能谱。</p>
+<h2 id="4.-%E7%94%A8%E6%97%B6%E9%97%B4%E9%97%A8%E5%92%8C%E8%83%BD%E9%87%8F%E9%97%A8%E9%80%89%E6%8B%A9%E4%BA%8B%E4%BB%B6">4. 用时间门和能量门选择事件<a class="anchor-link" href="#4.-%E7%94%A8%E6%97%B6%E9%97%B4%E9%97%A8%E5%92%8C%E8%83%BD%E9%87%8F%E9%97%A8%E9%80%89%E6%8B%A9%E4%BA%8B%E4%BB%B6">¶</a></h2><p>在修正后的时间谱上，使用 $|T-4005|&lt;20$ 道作为 prompt 条件。下面定义 <code>prompt</code>；再在第 0 路的 1173 keV 峰附近定义示例能量门 <code>e1173</code>，画出第 1 路与之符合的一维能谱。</p>
 <p><strong>ROOT C++</strong>：</p>
 <div class="highlight"><pre><span></span><span class="n">TCut</span><span class="w"> </span><span class="n">prompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TCut</span><span class="p">(</span><span class="s">"abs(t1-t0-4005)&lt;20"</span><span class="p">);</span>
 <span class="n">TCut</span><span class="w"> </span><span class="n">e1173</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ge0&gt;=1155 &amp;&amp; ge0&lt;1190"</span><span class="p">;</span>
