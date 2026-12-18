@@ -7511,7 +7511,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=555a8761">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2bcaeb67">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7519,6 +7519,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="%E4%BD%9C%E4%B8%9A-4.2%EF%BC%9A$%5E%7B60%7D$Co-%E7%9A%84-%CE%B3%E2%80%93%CE%B3-%E7%AC%A6%E5%90%88%E5%88%86%E6%9E%90">作业 4.2：$^{60}$Co 的 γ–γ 符合分析<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A-4.2%EF%BC%9A$%5E%7B60%7D$Co-%E7%9A%84-%CE%B3%E2%80%93%CE%B3-%E7%AC%A6%E5%90%88%E5%88%86%E6%9E%90">¶</a></h1><p><a href="../../coursework.html">课程作业</a> · <a href="4.2_gamma_coincidence.ipynb">本页 notebook</a></p>
 <p>本作业直接使用原始 ROOT 文件，在 ROOT C++ 或 PyROOT 中用时间条件观察符合事件。</p>
+<p>ROOT 文件读取、TTree 与事件选择可参考 ROOT Tutorial II（<a href="../../tutorial/ROOT/ROOT_Tutorial_II_PyROOT.html">PyROOT</a> · <a href="../../tutorial/ROOT/ROOT_Tutorial_II_CPP.html">ROOT C++</a>）。</p>
 <h2 id="%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE">实验条件和数据<a class="anchor-link" href="#%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE">¶</a></h2><p>两个 1 英寸 LaBr$_3$(Ce) 探测器面对面放置，$^{60}$Co 源位于中间；两路时间信号采用 OR 触发。$^{60}$Co 的级联 γ 射线能量约为 1173 keV 和 1332 keV。参考设备为 14 bit、500 MS/s 的 <a href="https://caen.it/products/dt5730-dt5730s/">CAEN DT5730</a>；原实验 notebook 将型号记为 DT530。</p>
 <p>原始数据文件名为 <code>co60-labr3.root</code>，<strong>请联系任课老师获取</strong>。文件中的树名为 <code>tree</code>：<code>ge[0]</code>、<code>ge[1]</code> 是两路能量，<code>gt[0]</code>、<code>gt[1]</code> 是两路时间；没有信号时对应值为 0。时间已按类似模拟 TDC 的方式记录，本作业的时间差用<strong>道</strong>表示；不能仅凭采样率确定处理后一个时间道对应多少 ns。</p>
 <p>两路能量刻度为</p>
@@ -7527,7 +7528,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1c868a6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e5f0f42">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7566,7 +7567,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ed61c98">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=826a31c9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7611,7 +7612,7 @@ t_1=(gt[1]-gt[0])-\frac{1050}{\sqrt{E_1}}.$$</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e43653d2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b1df823e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7628,7 +7629,7 @@ t_1=(gt[1]-gt[0])-\frac{1050}{\sqrt{E_1}}.$$</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65b58366">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9a4febaa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7641,6 +7642,7 @@ t_1=(gt[1]-gt[0])-\frac{1050}{\sqrt{E_1}}.$$</p>
 <li><strong>选做：</strong>改变 time walk 修正函数的形式，尝试改善上述修正后低能区仍存在的 walk。给出所用函数和参数，在相同条件下比较新修正与原修正的时间差—能量谱，说明低能区是否改善，以及较高能区的变化。</li>
 </ol>
 <p>提交所用时间条件、谱图和简短分析。各图可在 ROOT C++ 或 PyROOT 中通过修改 <code>Draw</code> 的条件获得。</p>
+<p>进度对应第 4 章。</p>
 </div>
 </div>
 </div>
