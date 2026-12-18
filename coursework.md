@@ -27,7 +27,7 @@
 ## 事件数据存储与关联分析
 
 - [作业 4.1（选做）：望远镜模拟数据的 TTree 存储与关联分析](chapt4/coursework4.1/4.1_tree_analysis.html)（对应第四章）
-- [作业 4.2：基于时间戳的 γ–γ 符合与事件关联](chapt4/coursework4.2/4.2_gamma_coincidence.html)（对应第四章）
+- [作业 4.2：⁶⁰Co 的 γ–γ 符合分析](chapt4/coursework4.2/4.2_gamma_coincidence.html)（对应第四章）
 
 ## 数字波形与粒子甄别
 
