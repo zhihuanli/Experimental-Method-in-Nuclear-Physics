@@ -7511,7 +7511,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b87858c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89a67d30">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7533,7 +7533,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=394610eb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9eafe9ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7573,7 +7573,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7608077f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=60621bad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7606,7 +7606,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=053cd079">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e65d09c6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7642,26 +7642,25 @@ t_1=dt_1-\frac{1050}{\sqrt{E_1}},$$</p>
 <span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1:t1&gt;&gt;w1c(400,1800,2200,300,0,1500)"</span><span class="p">,</span> <span class="n">walk1</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
 </pre></div>
 <p><img alt="两路 time walk 修正前后" src="time_walk_correction.png"/></p>
-<p>原 notebook 用 $T=t_1-t_0$ 作为修正后的选窗变量。它由两个方向相反的时间差组合而成，方向和尺度与原始 $\Delta t$ 不同。下面先用 <code>valid</code> 观察宽时间范围和主峰，再用 <code>high</code> 查看两路能量均大于 300 keV 的情况。</p>
+<p>原 notebook 用 $T=t_1-t_0$ 作为修正后的选窗变量。为便于比较，修正前使用 $2\,dt_1=2(gt[1]-gt[0])=-2\Delta t$；因此它的方向和尺度与第 2 节的原始时间差谱不同，左右小峰的顺序也相反。</p>
+<p>下面的修正前后时间谱都使用相同的 <code>valid</code> 条件，即两路时间有效、两路刻度能量大于 0；正能量是计算平方根所需的条件。这里不设置 300 keV 能量下限，以便观察低能事件对应的小峰。</p>
 <p><strong>ROOT C++</strong>：</p>
-<div class="highlight"><pre><span></span><span class="n">TCut</span><span class="w"> </span><span class="n">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TCut</span><span class="p">(</span><span class="s">"ge0&gt;300 &amp;&amp; ge1&gt;300"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorrWide(1000,-80000,80000)"</span><span class="p">,</span><span class="w"> </span><span class="n">valid</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorr(200,3800,4200)"</span><span class="p">,</span><span class="w"> </span><span class="n">valid</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
-<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorrHigh(200,3800,4200)"</span><span class="p">,</span><span class="w"> </span><span class="n">high</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htCorrWide(1000,-80000,80000)"</span><span class="p">,</span><span class="w"> </span><span class="n">valid</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"2*dt1&gt;&gt;htBefore(110,3900,4120)"</span><span class="p">,</span><span class="w"> </span><span class="n">valid</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
+<span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"t1-t0&gt;&gt;htAfter(110,3900,4120)"</span><span class="p">,</span><span class="w"> </span><span class="n">valid</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
 </pre></div>
 <p><strong>PyROOT</strong>：</p>
-<div class="highlight"><pre><span></span><span class="n">high</span> <span class="o">=</span> <span class="n">valid</span> <span class="o">+</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCut</span><span class="p">(</span><span class="s2">"ge0&gt;300 &amp;&amp; ge1&gt;300"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htCorrWide(1000,-80000,80000)"</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htCorr(200,3800,4200)"</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htCorrHigh(200,3800,4200)"</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htCorrWide(1000,-80000,80000)"</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"2*dt1&gt;&gt;htBefore(110,3900,4120)"</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"t1-t0&gt;&gt;htAfter(110,3900,4120)"</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
 </pre></div>
-<p>下图使用相同的 <code>high</code> 条件比较修正前后的时间谱。为与 $T$ 使用相同方向和尺度，修正前画的是 $2(gt[1]-gt[0])$。修正系数是本组数据的经验参数，低能区效果仍需检查。</p>
+<p>下图比较主峰附近修正前后的时间谱。观察两个小峰的位置和形状如何变化；修正系数是本组数据的经验参数，低能区效果仍需检查。</p>
 <p><img alt="修正前后的时间谱" src="time_walk_time_spectrum.png"/></p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4f6cf60f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7513e3af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7687,7 +7686,7 @@ t_1=dt_1-\frac{1050}{\sqrt{E_1}},$$</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=44d9f43a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8e071a73">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7699,7 +7698,7 @@ t_1=dt_1-\frac{1050}{\sqrt{E_1}},$$</p>
 </li>
 <li><p>在所选的 prompt 时间窗内，分别对一个探测器的 <strong>1.17 MeV 和 1.33 MeV 能量峰</strong>选窗，画出与其符合的另一个探测器的 γ 能谱。检查两张符合能谱中是否分别出现 <strong>1.33 MeV 和 1.17 MeV</strong> 峰，并结合结果说明 $^{60}$Co 两条 γ 射线的级联关系。给出所用的时间窗和能量窗。可用 $E_0$ 选能量窗、画 $E_1$ 的能谱，也可交换两路；代码中的能量单位为 keV。</p>
 </li>
-<li><p><strong>分析原始时间差谱主峰旁边两个小峰的来源。</strong> 提示：可以分别用两个小峰作为条件研究一维、二维能谱，并与主峰条件下的能谱比较；也可结合 time walk 修正前后的变化讨论。给出谱图和理由。</p>
+<li><p><strong>比较 time walk 修正前后两个小峰的变化，并分析原始时间差谱主峰旁边两个小峰的来源。</strong> 提示：可以分别用两个小峰作为条件研究一维、二维能谱，并与主峰条件下的能谱比较。给出谱图和理由。</p>
 </li>
 <li><p><strong>选做：</strong>改变 time walk 修正函数的形式，尝试改善上述修正后低能区仍存在的 walk。给出所用函数和参数，在相同条件下比较新修正与原修正的时间差—能量谱，说明低能区是否改善，以及较高能区的变化。</p>
 </li>
