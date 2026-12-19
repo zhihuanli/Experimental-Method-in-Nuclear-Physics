@@ -7528,16 +7528,13 @@ a.anchor-link {
 }
 </style>
 <p><a href="../../coursework.html">课程作业</a></p>
-<blockquote>
-<p><strong>数据下载：</strong><a href="co60-labr3.root"><strong>点击下载 co60-labr3.root（约 92 MiB）</strong></a></p>
-</blockquote>
 <p>本作业直接使用原始 ROOT 文件，在 ROOT C++ 或 PyROOT 中通过选窗观察符合事件。ROOT 的文件读取、TTree 和事件选择可参考 ROOT Tutorial II（<a href="../../tutorial/ROOT/ROOT_Tutorial_II_CPP.html">ROOT C++</a> · <a href="../../tutorial/ROOT/ROOT_Tutorial_II_PyROOT.html">PyROOT</a>）。</p>
-<p>图片缩小显示，点击图片可查看原图。</p>
+<p>图片缩小显示，点击图片可查看原图。示例图使用完整数据，计数可能与下载数据不同。</p>
 <h2 id="%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE">实验条件和数据<a class="anchor-link" href="#%E5%AE%9E%E9%AA%8C%E6%9D%A1%E4%BB%B6%E5%92%8C%E6%95%B0%E6%8D%AE">¶</a></h2><ul>
 <li><strong>放射源：</strong>$^{60}$Co，级联 γ 射线能量约为 1173 keV 和 1332 keV。</li>
 <li><strong>探测器：</strong>两个 1 英寸 LaBr$_3$(Ce) 探测器面对面放置，放射源位于两者之间。</li>
 <li><strong>触发与采集：</strong>两路时间信号的 OR 触发。参考设备为 14 bit、500 MS/s 的 <a href="https://caen.it/products/dt5730-dt5730s/">CAEN DT5730</a>；实验记录中的型号为 DT530。</li>
-<li><strong>数据文件：</strong><code>co60-labr3.root</code>；树名为 <code>tree</code>。</li>
+<li><strong>数据文件：</strong><code>co60-labr3.root</code>（约 46 MiB）将放在课程 Jupyter 网站的 <code>Data/</code> 目录（待上传）；从原始数据中随机抽取一半事件，树名为 <code>tree</code>。</li>
 <li><strong>数据内容：</strong><code>ge[0]</code>、<code>ge[1]</code> 为两路能量原始值，<code>gt[0]</code>、<code>gt[1]</code> 为两路时间值；没有信号时相应值为 0。</li>
 <li><strong>时间单位：</strong>时间已按类似模拟 TDC 的方式记录，以下时间差以<strong>道</strong>表示；不能仅凭采样率确定处理后的时间刻度。</li>
 </ul>
