@@ -1,40 +1,18 @@
-from array import array
 import ROOT as R
 
 source = R.TFile.Open("HPGe_Co60_100MHz_4000.root")
 tree = source.Get("events")
-N, M = int(tree.GetEntries()), 2500
-tree.GetEntry(0)
-ts = [tree.ts0, tree.ts1]
-wave = [list(tree.wave0), list(tree.wave1)]
-print(N, "pairs    ts1 - ts0 =", ts[1]-ts[0], "ns")
+print(tree.GetEntries(), "pairs")
 
-c = R.TCanvas("preamp", "", 1380, 440)
-c.SetCanvasSize(1380, 440)
-c.SetMargin(.09, .025, .16, .055)
-c.SetTicks(1, 1)
-axes = c.DrawFrame(-5.05, -650, 20.05, 65)
-axes.SetXTitle("Time (#mus)")
-axes.SetYTitle("Preamp voltage (mV)")
-for axis in (axes.GetXaxis(), axes.GetYaxis()):
-    axis.SetLabelSize(.044)
-    axis.SetTitleSize(.047)
-axes.GetYaxis().SetTitleOffset(.78)
-curves = []
-legend = R.TLegend(.74,.60,.93,.83)
-for j, color in enumerate(("#1557A1", "#C45010")):
-    t = array("d", ((ts[j]-ts[0]+10*(n-500))/1000 for n in range(M)))
-    g = R.TGraph(M, t, array("d", wave[j]))
-    legend.AddEntry(g, f"HPGe {j}", "l")
-    g.SetLineColor(R.TColor.GetColor(color))
-    g.SetLineWidth(2)
-    g.Draw("L")
-    curves.append(g)
-legend.SetBorderSize(0)
-legend.SetFillStyle(0)
-legend.Draw()
+c = R.TCanvas("preamp", "", 1100, 370)
+c.Divide(2, 1)
+c.cd(1)
+tree.Draw("wave0:Iteration$", "", "L", 1)
+c.cd(2)
+tree.Draw("wave1:Iteration$", "", "L", 1)
 c.Draw()
 
+from array import array
 from types import SimpleNamespace
 
 pulses = []
