@@ -32,4 +32,4 @@
 ## 数字波形与粒子甄别
 
 - [作业 5.1：液体闪烁体的脉冲形状甄别](chapt5/coursework5.1/5.1_PSD.html?v=data)（对应第九章）
-- [作业 5.2：半导体探测器前放信号的数字成形与定时](chapt5/coursework5.2/5.2_HPGe_Co60.html?v=cfd20-draw)（对应第九章）
+- [作业 5.2：半导体探测器前放信号的数字成形与定时](chapt5/coursework5.2/5.2_HPGe_Co60.html?v=cfd20-arc)（对应第九章）
