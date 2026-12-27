@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="zh-CN">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>4.2_gamma_coincidence</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>作业 4.2：⁶⁰Co 的 γ–γ 符合分析</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7793,8 +7793,8 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link href="../../assets/coursework.css?v=1" rel="stylesheet"/></head>
+<body class="jp-Notebook course-page" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><nav aria-label="课程导航" class="course-nav"><a href="../../">课程主页</a><span>·</span><a href="../../coursework.html">课程作业</a><span>·</span><a href="4.2_gamma_coincidence.ipynb">Notebook</a></nav>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19df1af3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7802,7 +7802,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a href="../../coursework.html">课程作业</a></p>
+
 <h1 id="%E4%BD%9C%E4%B8%9A-4.2%EF%BC%9A$%5E%7B60%7D$Co-%E7%9A%84-%CE%B3%E2%80%93%CE%B3-%E7%AC%A6%E5%90%88%E5%88%86%E6%9E%90">作业 4.2：$^{60}$Co 的 γ–γ 符合分析<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A-4.2%EF%BC%9A$%5E%7B60%7D$Co-%E7%9A%84-%CE%B3%E2%80%93%CE%B3-%E7%AC%A6%E5%90%88%E5%88%86%E6%9E%90">¶</a></h1><style>
 .jp-RenderedImage img { display: block; max-width: 720px; max-height: 520px; width: auto; height: auto; margin: 0 auto; }
 .reference-figure { max-width: 900px; margin: 0 auto; }
@@ -7817,7 +7817,7 @@ a.anchor-link {
 </ul>
 <p>能量刻度（单位：keV）：</p>
 <p>$$E_0=0.2508\,ge[0]-24, \qquad E_1=0.27226\,ge[1]+0.64.$$</p>
-<p>以下代码单元使用 <strong>ROOT C++ 内核</strong>。每步后面可展开查看 PyROOT 等效代码。</p>
+
 <p><strong>分析样本：</strong> 文件中保留了原文件后段（<code>Entry$&gt;=5928832</code>）两路时间有效、原始时间差 $gt[0]-gt[1]&lt;-1660$ 的事件。以下的全部事件均指筛选后的样本。</p>
 </div>
 </div>
@@ -7830,6 +7830,32 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="1.-%E8%AF%BB%E5%8F%96%E6%95%B0%E6%8D%AE%E5%B9%B6%E7%94%BB%E5%87%BA%E8%83%BD%E8%B0%B1">1. 读取数据并画出能谱<a class="anchor-link" href="#1.-%E8%AF%BB%E5%8F%96%E6%95%B0%E6%8D%AE%E5%B9%B6%E7%94%BB%E5%87%BA%E8%83%BD%E8%B0%B1">¶</a></h2><p>定义能量刻度、时间差，以及两路时间有效的条件。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=141de2cc">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ROOT</span>
+<span class="n">ROOT</span><span class="o">.</span><span class="n">gROOT</span><span class="o">.</span><span class="n">SetBatch</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ROOT</span><span class="o">.</span><span class="n">gStyle</span><span class="o">.</span><span class="n">SetOptStat</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ROOT</span><span class="o">.</span><span class="n">gStyle</span><span class="o">.</span><span class="n">SetOptTitle</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ROOT</span><span class="o">.</span><span class="n">gStyle</span><span class="o">.</span><span class="n">SetPadLeftMargin</span><span class="p">(</span><span class="mf">0.14</span><span class="p">)</span>
+
+<span class="n">dataFile</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TFile</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="s2">"co60-labr3.root"</span><span class="p">)</span>
+<span class="n">tree</span> <span class="o">=</span> <span class="n">dataFile</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s2">"tree"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"ge0"</span><span class="p">,</span> <span class="s2">"0.2508*ge[0]-24"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"ge1"</span><span class="p">,</span> <span class="s2">"0.27226*ge[1]+0.64"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dt"</span><span class="p">,</span> <span class="s2">"gt[0]-gt[1]"</span><span class="p">)</span>
+<span class="n">timed</span> <span class="o">=</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0"</span>
+</pre></div>
 </div>
 </div>
 </div>
@@ -7858,32 +7884,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=141de2cc">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<details>
-<summary>PyROOT 等效代码</summary>
-<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ROOT</span>
-<span class="n">ROOT</span><span class="o">.</span><span class="n">gROOT</span><span class="o">.</span><span class="n">SetBatch</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">ROOT</span><span class="o">.</span><span class="n">gStyle</span><span class="o">.</span><span class="n">SetOptStat</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">ROOT</span><span class="o">.</span><span class="n">gStyle</span><span class="o">.</span><span class="n">SetOptTitle</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">ROOT</span><span class="o">.</span><span class="n">gStyle</span><span class="o">.</span><span class="n">SetPadLeftMargin</span><span class="p">(</span><span class="mf">0.14</span><span class="p">)</span>
 
-<span class="n">dataFile</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TFile</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="s2">"co60-labr3.root"</span><span class="p">)</span>
-<span class="n">tree</span> <span class="o">=</span> <span class="n">dataFile</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s2">"tree"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"ge0"</span><span class="p">,</span> <span class="s2">"0.2508*ge[0]-24"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"ge1"</span><span class="p">,</span> <span class="s2">"0.27226*ge[1]+0.64"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dt"</span><span class="p">,</span> <span class="s2">"gt[0]-gt[1]"</span><span class="p">)</span>
-<span class="n">timed</span> <span class="o">=</span> <span class="s2">"gt[0]&gt;0 &amp;&amp; gt[1]&gt;0"</span>
-</pre></div>
-</details>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eb846ecf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7891,6 +7892,29 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>画出所选双路事件的能谱，其中可以看到约 1173 keV 和 1332 keV 的全能峰。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4a6b195">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div><div class="highlight"><pre><span></span><span class="n">cEnergy</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"cEnergy"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">450</span><span class="p">)</span>
+<span class="n">cEnergy</span><span class="o">.</span><span class="n">Divide</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">cEnergy</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogy</span><span class="p">()</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0&gt;&gt;hE0(500,0,1500)"</span><span class="p">,</span> <span class="n">timed</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge[0]&gt;0"</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">GetHistogram</span><span class="p">()</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{0}</span><span class="s2"> (keV);Counts"</span><span class="p">)</span>
+<span class="n">cEnergy</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogy</span><span class="p">()</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1&gt;&gt;hE1(500,0,1500)"</span><span class="p">,</span> <span class="n">timed</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge[1]&gt;0"</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">GetHistogram</span><span class="p">()</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{1}</span><span class="s2"> (keV);Counts"</span><span class="p">)</span>
+<span class="n">cEnergy</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
+</pre></div>
 </div>
 </div>
 </div>
@@ -7929,37 +7953,47 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4a6b195">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<details>
-<summary>PyROOT 等效代码</summary>
-<div class="highlight"><pre><span></span><span class="n">cEnergy</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"cEnergy"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">450</span><span class="p">)</span>
-<span class="n">cEnergy</span><span class="o">.</span><span class="n">Divide</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">cEnergy</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogy</span><span class="p">()</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge0&gt;&gt;hE0(500,0,1500)"</span><span class="p">,</span> <span class="n">timed</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge[0]&gt;0"</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">GetHistogram</span><span class="p">()</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{0}</span><span class="s2"> (keV);Counts"</span><span class="p">)</span>
-<span class="n">cEnergy</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogy</span><span class="p">()</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"ge1&gt;&gt;hE1(500,0,1500)"</span><span class="p">,</span> <span class="n">timed</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge[1]&gt;0"</span><span class="p">,</span> <span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">GetHistogram</span><span class="p">()</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{1}</span><span class="s2"> (keV);Counts"</span><span class="p">)</span>
-<span class="n">cEnergy</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
-</pre></div>
-</details>
-</div>
-</div>
-</div>
-</div>
+
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3475705c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-%E8%A7%82%E5%AF%9F%E5%92%8C%E4%BF%AE%E6%AD%A3-time-walk">2. 观察和修正 time walk<a class="anchor-link" href="#2.-%E8%A7%82%E5%AF%9F%E5%92%8C%E4%BF%AE%E6%AD%A3-time-walk">¶</a></h2><p>信号幅度变化会使测得的时间发生偏移，称为 time walk。观察一路时，要求另一路能量大于 1200 keV，以减小参考路的 time walk。</p>
+<span id="2.-观察和修正-time-walk"></span><h2 id="2.-%E8%A7%82%E5%AF%9F%E5%92%8C%E4%BF%AE%E6%AD%A3-time-walk">2. 观察和修正 time walk<a class="anchor-link" href="#2.-%E8%A7%82%E5%AF%9F%E5%92%8C%E4%BF%AE%E6%AD%A3-time-walk">¶</a></h2><p>信号幅度变化会使测得的时间发生偏移，称为 time walk。观察一路时，要求另一路能量大于 1200 keV，以减小参考路的 time walk。</p>
 <p>先建立时间差 $\Delta t=gt[0]-gt[1]$ 与能量的二维直方图，再用 <code>ProfileX</code> 得到各能量区间的平均时间差。下图在二维谱上叠加 profile。时间差为整数道，二维直方图的时间轴以整数道为道心。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=94ff168a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div><div class="highlight"><pre><span></span><span class="n">hWalk0</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TH2D</span><span class="p">(</span><span class="s2">"hWalk0"</span><span class="p">,</span> <span class="s2">";E_</span><span class="si">{0}</span><span class="s2"> (keV);#Delta t (channel)"</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">1500</span><span class="p">,</span><span class="mi">400</span><span class="p">,</span><span class="o">-</span><span class="mf">2200.5</span><span class="p">,</span><span class="o">-</span><span class="mf">1800.5</span><span class="p">)</span>
+<span class="n">hWalk1</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TH2D</span><span class="p">(</span><span class="s2">"hWalk1"</span><span class="p">,</span> <span class="s2">";E_</span><span class="si">{1}</span><span class="s2"> (keV);#Delta t (channel)"</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">1500</span><span class="p">,</span><span class="mi">400</span><span class="p">,</span><span class="o">-</span><span class="mf">2200.5</span><span class="p">,</span><span class="o">-</span><span class="mf">1800.5</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dt:ge0&gt;&gt;hWalk0"</span><span class="p">,</span> <span class="n">timed</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge1&gt;1200 &amp;&amp; dt&gt;-2200 &amp;&amp; dt&lt;-1800"</span><span class="p">,</span> <span class="s2">"goff"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dt:ge1&gt;&gt;hWalk1"</span><span class="p">,</span> <span class="n">timed</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge0&gt;1200 &amp;&amp; dt&gt;-2200 &amp;&amp; dt&lt;-1800"</span><span class="p">,</span> <span class="s2">"goff"</span><span class="p">)</span>
+<span class="n">pWalk0</span> <span class="o">=</span> <span class="n">hWalk0</span><span class="o">.</span><span class="n">ProfileX</span><span class="p">(</span><span class="s2">"pWalk0"</span><span class="p">)</span>
+<span class="n">pWalk1</span> <span class="o">=</span> <span class="n">hWalk1</span><span class="o">.</span><span class="n">ProfileX</span><span class="p">(</span><span class="s2">"pWalk1"</span><span class="p">)</span>
+
+<span class="n">cProfile</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"cProfile"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1100</span><span class="p">,</span> <span class="mi">450</span><span class="p">)</span>
+<span class="n">cProfile</span><span class="o">.</span><span class="n">Divide</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">cProfile</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogz</span><span class="p">()</span>
+<span class="n">hWalk0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"colz"</span><span class="p">)</span>
+<span class="n">pWalk0</span><span class="o">.</span><span class="n">SetMarkerStyle</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span> <span class="n">pWalk0</span><span class="o">.</span><span class="n">SetMarkerSize</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span> <span class="n">pWalk0</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kBlack</span><span class="p">)</span>
+<span class="n">pWalk0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same E"</span><span class="p">)</span>
+<span class="n">cProfile</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogz</span><span class="p">()</span>
+<span class="n">hWalk1</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"colz"</span><span class="p">)</span>
+<span class="n">pWalk1</span><span class="o">.</span><span class="n">SetMarkerStyle</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span> <span class="n">pWalk1</span><span class="o">.</span><span class="n">SetMarkerSize</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span> <span class="n">pWalk1</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kBlack</span><span class="p">)</span>
+<span class="n">pWalk1</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same E"</span><span class="p">)</span>
+<span class="n">cProfile</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
+</pre></div>
 </div>
 </div>
 </div>
@@ -8007,38 +8041,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=94ff168a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<details>
-<summary>PyROOT 等效代码</summary>
-<div class="highlight"><pre><span></span><span class="n">hWalk0</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TH2D</span><span class="p">(</span><span class="s2">"hWalk0"</span><span class="p">,</span> <span class="s2">";E_</span><span class="si">{0}</span><span class="s2"> (keV);#Delta t (channel)"</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">1500</span><span class="p">,</span><span class="mi">400</span><span class="p">,</span><span class="o">-</span><span class="mf">2200.5</span><span class="p">,</span><span class="o">-</span><span class="mf">1800.5</span><span class="p">)</span>
-<span class="n">hWalk1</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TH2D</span><span class="p">(</span><span class="s2">"hWalk1"</span><span class="p">,</span> <span class="s2">";E_</span><span class="si">{1}</span><span class="s2"> (keV);#Delta t (channel)"</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">1500</span><span class="p">,</span><span class="mi">400</span><span class="p">,</span><span class="o">-</span><span class="mf">2200.5</span><span class="p">,</span><span class="o">-</span><span class="mf">1800.5</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dt:ge0&gt;&gt;hWalk0"</span><span class="p">,</span> <span class="n">timed</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge1&gt;1200 &amp;&amp; dt&gt;-2200 &amp;&amp; dt&lt;-1800"</span><span class="p">,</span> <span class="s2">"goff"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dt:ge1&gt;&gt;hWalk1"</span><span class="p">,</span> <span class="n">timed</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge0&gt;1200 &amp;&amp; dt&gt;-2200 &amp;&amp; dt&lt;-1800"</span><span class="p">,</span> <span class="s2">"goff"</span><span class="p">)</span>
-<span class="n">pWalk0</span> <span class="o">=</span> <span class="n">hWalk0</span><span class="o">.</span><span class="n">ProfileX</span><span class="p">(</span><span class="s2">"pWalk0"</span><span class="p">)</span>
-<span class="n">pWalk1</span> <span class="o">=</span> <span class="n">hWalk1</span><span class="o">.</span><span class="n">ProfileX</span><span class="p">(</span><span class="s2">"pWalk1"</span><span class="p">)</span>
 
-<span class="n">cProfile</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"cProfile"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1100</span><span class="p">,</span> <span class="mi">450</span><span class="p">)</span>
-<span class="n">cProfile</span><span class="o">.</span><span class="n">Divide</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">cProfile</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogz</span><span class="p">()</span>
-<span class="n">hWalk0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"colz"</span><span class="p">)</span>
-<span class="n">pWalk0</span><span class="o">.</span><span class="n">SetMarkerStyle</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span> <span class="n">pWalk0</span><span class="o">.</span><span class="n">SetMarkerSize</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span> <span class="n">pWalk0</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kBlack</span><span class="p">)</span>
-<span class="n">pWalk0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same E"</span><span class="p">)</span>
-<span class="n">cProfile</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogz</span><span class="p">()</span>
-<span class="n">hWalk1</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"colz"</span><span class="p">)</span>
-<span class="n">pWalk1</span><span class="o">.</span><span class="n">SetMarkerStyle</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span> <span class="n">pWalk1</span><span class="o">.</span><span class="n">SetMarkerSize</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span> <span class="n">pWalk1</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kBlack</span><span class="p">)</span>
-<span class="n">pWalk1</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same E"</span><span class="p">)</span>
-<span class="n">cProfile</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
-</pre></div>
-</details>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1978cf90">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8046,6 +8049,47 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>黑色点为 profile；绿色虚线表示初始函数，红色实线表示最终拟合结果。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f25d448e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div><div class="highlight"><pre><span></span><span class="n">fitWalk0</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"fitWalk0"</span><span class="p">,</span> <span class="s2">"[0]+[1]/sqrt(x-[2])"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1400</span><span class="p">)</span>
+<span class="n">fitWalk1</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"fitWalk1"</span><span class="p">,</span> <span class="s2">"[0]-[1]/sqrt(x-[2])"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1400</span><span class="p">)</span>
+<span class="n">fitWalk0</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mi">1950</span><span class="p">,</span> <span class="o">-</span><span class="mi">1400</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">fitWalk1</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mi">2050</span><span class="p">,</span> <span class="o">-</span><span class="mi">1400</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">)</span>
+
+<span class="n">resultWalk0</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"resultWalk0"</span><span class="p">,</span> <span class="s2">"[0]+[1]/sqrt(x-[2])"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1400</span><span class="p">)</span>
+<span class="n">resultWalk1</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"resultWalk1"</span><span class="p">,</span> <span class="s2">"[0]-[1]/sqrt(x-[2])"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1400</span><span class="p">)</span>
+<span class="n">resultWalk0</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mf">2025.464916088</span><span class="p">,</span> <span class="mf">647.964489830</span><span class="p">,</span> <span class="mf">11.673591871</span><span class="p">)</span>
+<span class="n">resultWalk1</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mf">1984.228668314</span><span class="p">,</span> <span class="mf">818.263286343</span><span class="p">,</span> <span class="mf">76.442262521</span><span class="p">)</span>
+
+<span class="n">cInitial</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"cInitial"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1100</span><span class="p">,</span> <span class="mi">450</span><span class="p">)</span>
+<span class="n">cInitial</span><span class="o">.</span><span class="n">Divide</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">cInitial</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">pWalk0</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{0}</span><span class="s2"> (keV);Mean #Delta t (channel)"</span><span class="p">)</span>
+<span class="n">pWalk0</span><span class="o">.</span><span class="n">SetMinimum</span><span class="p">(</span><span class="o">-</span><span class="mi">2200</span><span class="p">);</span> <span class="n">pWalk0</span><span class="o">.</span><span class="n">SetMaximum</span><span class="p">(</span><span class="o">-</span><span class="mi">1800</span><span class="p">);</span> <span class="n">pWalk0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"E"</span><span class="p">)</span>
+<span class="n">fitWalk0</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kGreen</span><span class="o">+</span><span class="mi">2</span><span class="p">);</span> <span class="n">fitWalk0</span><span class="o">.</span><span class="n">SetLineStyle</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span> <span class="n">fitWalk0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
+<span class="n">resultWalk0</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kRed</span><span class="p">);</span> <span class="n">resultWalk0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
+<span class="n">leg0</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TLegend</span><span class="p">(</span><span class="mf">0.57</span><span class="p">,</span><span class="mf">0.72</span><span class="p">,</span><span class="mf">0.83</span><span class="p">,</span><span class="mf">0.89</span><span class="p">)</span>
+<span class="n">leg0</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">pWalk0</span><span class="p">,</span><span class="s2">"Profile"</span><span class="p">,</span><span class="s2">"p"</span><span class="p">);</span> <span class="n">leg0</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">fitWalk0</span><span class="p">,</span><span class="s2">"Initial curve"</span><span class="p">,</span><span class="s2">"l"</span><span class="p">);</span> <span class="n">leg0</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">resultWalk0</span><span class="p">,</span><span class="s2">"Fit result"</span><span class="p">,</span><span class="s2">"l"</span><span class="p">);</span> <span class="n">leg0</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
+<span class="n">cInitial</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">pWalk1</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{1}</span><span class="s2"> (keV);Mean #Delta t (channel)"</span><span class="p">)</span>
+<span class="n">pWalk1</span><span class="o">.</span><span class="n">SetMinimum</span><span class="p">(</span><span class="o">-</span><span class="mi">2200</span><span class="p">);</span> <span class="n">pWalk1</span><span class="o">.</span><span class="n">SetMaximum</span><span class="p">(</span><span class="o">-</span><span class="mi">1800</span><span class="p">);</span> <span class="n">pWalk1</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"E"</span><span class="p">)</span>
+<span class="n">fitWalk1</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kGreen</span><span class="o">+</span><span class="mi">2</span><span class="p">);</span> <span class="n">fitWalk1</span><span class="o">.</span><span class="n">SetLineStyle</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span> <span class="n">fitWalk1</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
+<span class="n">resultWalk1</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kRed</span><span class="p">);</span> <span class="n">resultWalk1</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
+<span class="n">leg1</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TLegend</span><span class="p">(</span><span class="mf">0.57</span><span class="p">,</span><span class="mf">0.72</span><span class="p">,</span><span class="mf">0.83</span><span class="p">,</span><span class="mf">0.89</span><span class="p">)</span>
+<span class="n">leg1</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">pWalk1</span><span class="p">,</span><span class="s2">"Profile"</span><span class="p">,</span><span class="s2">"p"</span><span class="p">);</span> <span class="n">leg1</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">fitWalk1</span><span class="p">,</span><span class="s2">"Initial curve"</span><span class="p">,</span><span class="s2">"l"</span><span class="p">);</span> <span class="n">leg1</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">resultWalk1</span><span class="p">,</span><span class="s2">"Fit result"</span><span class="p">,</span><span class="s2">"l"</span><span class="p">);</span> <span class="n">leg1</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
+<span class="n">cInitial</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
+</pre></div>
 </div>
 </div>
 </div>
@@ -8102,47 +8146,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f25d448e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<details>
-<summary>PyROOT 等效代码</summary>
-<div class="highlight"><pre><span></span><span class="n">fitWalk0</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"fitWalk0"</span><span class="p">,</span> <span class="s2">"[0]+[1]/sqrt(x-[2])"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1400</span><span class="p">)</span>
-<span class="n">fitWalk1</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"fitWalk1"</span><span class="p">,</span> <span class="s2">"[0]-[1]/sqrt(x-[2])"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1400</span><span class="p">)</span>
-<span class="n">fitWalk0</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mi">1950</span><span class="p">,</span> <span class="o">-</span><span class="mi">1400</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">)</span>
-<span class="n">fitWalk1</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mi">2050</span><span class="p">,</span> <span class="o">-</span><span class="mi">1400</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">)</span>
 
-<span class="n">resultWalk0</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"resultWalk0"</span><span class="p">,</span> <span class="s2">"[0]+[1]/sqrt(x-[2])"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1400</span><span class="p">)</span>
-<span class="n">resultWalk1</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"resultWalk1"</span><span class="p">,</span> <span class="s2">"[0]-[1]/sqrt(x-[2])"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1400</span><span class="p">)</span>
-<span class="n">resultWalk0</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mf">2025.464916088</span><span class="p">,</span> <span class="mf">647.964489830</span><span class="p">,</span> <span class="mf">11.673591871</span><span class="p">)</span>
-<span class="n">resultWalk1</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mf">1984.228668314</span><span class="p">,</span> <span class="mf">818.263286343</span><span class="p">,</span> <span class="mf">76.442262521</span><span class="p">)</span>
-
-<span class="n">cInitial</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"cInitial"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1100</span><span class="p">,</span> <span class="mi">450</span><span class="p">)</span>
-<span class="n">cInitial</span><span class="o">.</span><span class="n">Divide</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">cInitial</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">pWalk0</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{0}</span><span class="s2"> (keV);Mean #Delta t (channel)"</span><span class="p">)</span>
-<span class="n">pWalk0</span><span class="o">.</span><span class="n">SetMinimum</span><span class="p">(</span><span class="o">-</span><span class="mi">2200</span><span class="p">);</span> <span class="n">pWalk0</span><span class="o">.</span><span class="n">SetMaximum</span><span class="p">(</span><span class="o">-</span><span class="mi">1800</span><span class="p">);</span> <span class="n">pWalk0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"E"</span><span class="p">)</span>
-<span class="n">fitWalk0</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kGreen</span><span class="o">+</span><span class="mi">2</span><span class="p">);</span> <span class="n">fitWalk0</span><span class="o">.</span><span class="n">SetLineStyle</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span> <span class="n">fitWalk0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
-<span class="n">resultWalk0</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kRed</span><span class="p">);</span> <span class="n">resultWalk0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
-<span class="n">leg0</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TLegend</span><span class="p">(</span><span class="mf">0.57</span><span class="p">,</span><span class="mf">0.72</span><span class="p">,</span><span class="mf">0.83</span><span class="p">,</span><span class="mf">0.89</span><span class="p">)</span>
-<span class="n">leg0</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">pWalk0</span><span class="p">,</span><span class="s2">"Profile"</span><span class="p">,</span><span class="s2">"p"</span><span class="p">);</span> <span class="n">leg0</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">fitWalk0</span><span class="p">,</span><span class="s2">"Initial curve"</span><span class="p">,</span><span class="s2">"l"</span><span class="p">);</span> <span class="n">leg0</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">resultWalk0</span><span class="p">,</span><span class="s2">"Fit result"</span><span class="p">,</span><span class="s2">"l"</span><span class="p">);</span> <span class="n">leg0</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
-<span class="n">cInitial</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">pWalk1</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{1}</span><span class="s2"> (keV);Mean #Delta t (channel)"</span><span class="p">)</span>
-<span class="n">pWalk1</span><span class="o">.</span><span class="n">SetMinimum</span><span class="p">(</span><span class="o">-</span><span class="mi">2200</span><span class="p">);</span> <span class="n">pWalk1</span><span class="o">.</span><span class="n">SetMaximum</span><span class="p">(</span><span class="o">-</span><span class="mi">1800</span><span class="p">);</span> <span class="n">pWalk1</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"E"</span><span class="p">)</span>
-<span class="n">fitWalk1</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kGreen</span><span class="o">+</span><span class="mi">2</span><span class="p">);</span> <span class="n">fitWalk1</span><span class="o">.</span><span class="n">SetLineStyle</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span> <span class="n">fitWalk1</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
-<span class="n">resultWalk1</span><span class="o">.</span><span class="n">SetLineColor</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kRed</span><span class="p">);</span> <span class="n">resultWalk1</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
-<span class="n">leg1</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TLegend</span><span class="p">(</span><span class="mf">0.57</span><span class="p">,</span><span class="mf">0.72</span><span class="p">,</span><span class="mf">0.83</span><span class="p">,</span><span class="mf">0.89</span><span class="p">)</span>
-<span class="n">leg1</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">pWalk1</span><span class="p">,</span><span class="s2">"Profile"</span><span class="p">,</span><span class="s2">"p"</span><span class="p">);</span> <span class="n">leg1</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">fitWalk1</span><span class="p">,</span><span class="s2">"Initial curve"</span><span class="p">,</span><span class="s2">"l"</span><span class="p">);</span> <span class="n">leg1</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">resultWalk1</span><span class="p">,</span><span class="s2">"Fit result"</span><span class="p">,</span><span class="s2">"l"</span><span class="p">);</span> <span class="n">leg1</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
-<span class="n">cInitial</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
-</pre></div>
-</details>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=641448cb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8159,6 +8163,36 @@ a.anchor-link {
  t_{1,\rm corr}=gt[1]-\frac{818.263}{\sqrt{E_1-76.442}},\qquad
  \Delta t_{\rm corr}=t_{0,\rm corr}-t_{1,\rm corr}.$$</p>
 <p>修正要求 $E_0&gt;11.674$ keV、$E_1&gt;76.442$ keV；100 keV 以下超出拟合范围，接近分母为零时结果不稳定。下图分别只修正所研究的探测器，另一路作为参考。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d06f1ac">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div><div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"t0Corr"</span><span class="p">,</span> <span class="s2">"gt[0]-647.964489830/sqrt(ge0-11.673591871)"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"t1Corr"</span><span class="p">,</span> <span class="s2">"gt[1]-818.263286343/sqrt(ge1-76.442262521)"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dt0Corr"</span><span class="p">,</span> <span class="s2">"t0Corr-gt[1]"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dt1Corr"</span><span class="p">,</span> <span class="s2">"gt[0]-t1Corr"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dtCorr"</span><span class="p">,</span> <span class="s2">"t0Corr-t1Corr"</span><span class="p">)</span>
+<span class="n">valid</span> <span class="o">=</span> <span class="n">timed</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge0&gt;11.673591871 &amp;&amp; ge1&gt;76.442262521"</span>
+
+<span class="n">cCorrect</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"cCorrect"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1100</span><span class="p">,</span> <span class="mi">450</span><span class="p">)</span>
+<span class="n">cCorrect</span><span class="o">.</span><span class="n">Divide</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">cCorrect</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogz</span><span class="p">()</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dt0Corr:ge0&gt;&gt;hCorrect0(140,100,1500,200,-2200,-1800)"</span><span class="p">,</span> <span class="n">valid</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge1&gt;1200 &amp;&amp; dt&gt;-2200 &amp;&amp; dt&lt;-1800"</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">GetHistogram</span><span class="p">()</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{0}</span><span class="s2"> (keV);#Delta t_{0,corr} (channel)"</span><span class="p">)</span>
+<span class="n">cCorrect</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogz</span><span class="p">()</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dt1Corr:ge1&gt;&gt;hCorrect1(140,100,1500,200,-2200,-1800)"</span><span class="p">,</span> <span class="n">valid</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge0&gt;1200 &amp;&amp; dt&gt;-2200 &amp;&amp; dt&lt;-1800"</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">GetHistogram</span><span class="p">()</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{1}</span><span class="s2"> (keV);#Delta t_{1,corr} (channel)"</span><span class="p">)</span>
+<span class="n">cCorrect</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
+</pre></div>
 </div>
 </div>
 </div>
@@ -8204,36 +8238,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d06f1ac">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<details>
-<summary>PyROOT 等效代码</summary>
-<div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"t0Corr"</span><span class="p">,</span> <span class="s2">"gt[0]-647.964489830/sqrt(ge0-11.673591871)"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"t1Corr"</span><span class="p">,</span> <span class="s2">"gt[1]-818.263286343/sqrt(ge1-76.442262521)"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dt0Corr"</span><span class="p">,</span> <span class="s2">"t0Corr-gt[1]"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dt1Corr"</span><span class="p">,</span> <span class="s2">"gt[0]-t1Corr"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">SetAlias</span><span class="p">(</span><span class="s2">"dtCorr"</span><span class="p">,</span> <span class="s2">"t0Corr-t1Corr"</span><span class="p">)</span>
-<span class="n">valid</span> <span class="o">=</span> <span class="n">timed</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge0&gt;11.673591871 &amp;&amp; ge1&gt;76.442262521"</span>
 
-<span class="n">cCorrect</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"cCorrect"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1100</span><span class="p">,</span> <span class="mi">450</span><span class="p">)</span>
-<span class="n">cCorrect</span><span class="o">.</span><span class="n">Divide</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">cCorrect</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogz</span><span class="p">()</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dt0Corr:ge0&gt;&gt;hCorrect0(140,100,1500,200,-2200,-1800)"</span><span class="p">,</span> <span class="n">valid</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge1&gt;1200 &amp;&amp; dt&gt;-2200 &amp;&amp; dt&lt;-1800"</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">GetHistogram</span><span class="p">()</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{0}</span><span class="s2"> (keV);#Delta t_{0,corr} (channel)"</span><span class="p">)</span>
-<span class="n">cCorrect</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">SetLogz</span><span class="p">()</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dt1Corr:ge1&gt;&gt;hCorrect1(140,100,1500,200,-2200,-1800)"</span><span class="p">,</span> <span class="n">valid</span> <span class="o">+</span> <span class="s2">" &amp;&amp; ge0&gt;1200 &amp;&amp; dt&gt;-2200 &amp;&amp; dt&lt;-1800"</span><span class="p">,</span> <span class="s2">"colz"</span><span class="p">)</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">GetHistogram</span><span class="p">()</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";E_</span><span class="si">{1}</span><span class="s2"> (keV);#Delta t_{1,corr} (channel)"</span><span class="p">)</span>
-<span class="n">cCorrect</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
-</pre></div>
-</details>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cffb107a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8242,6 +8247,44 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-%E4%BF%AE%E6%AD%A3%E5%90%8E%E7%9A%84%E6%97%B6%E9%97%B4%E5%B7%AE%E8%B0%B1">3. 修正后的时间差谱<a class="anchor-link" href="#3.-%E4%BF%AE%E6%AD%A3%E5%90%8E%E7%9A%84%E6%97%B6%E9%97%B4%E5%B7%AE%E8%B0%B1">¶</a></h2><p>主峰附近以真符合为主。主峰两侧较宽的分布与低能信号的时间分辨率较差有关：time walk 修正可以减小平均时间的能量依赖，但不能消除定时抖动。</p>
 <p>色块示意 prompt 和 random 区域，具体时间窗根据谱形选择。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f675d941">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div><div class="highlight"><pre><span></span><span class="n">cTime</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"cTime"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">450</span><span class="p">)</span>
+<span class="n">cTime</span><span class="o">.</span><span class="n">SetLogy</span><span class="p">()</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dtCorr&gt;&gt;hTime(300,-3000,-1500)"</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="s2">"goff"</span><span class="p">)</span>
+<span class="n">hTime</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">GetHistogram</span><span class="p">()</span>
+<span class="n">hTime</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";#Delta t_</span><span class="si">{corr}</span><span class="s2"> (channel);Counts / 5 channels"</span><span class="p">)</span>
+<span class="n">timeMax</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">hTime</span><span class="o">.</span><span class="n">GetMaximum</span><span class="p">()</span>
+<span class="n">hTime</span><span class="o">.</span><span class="n">SetMinimum</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="n">hTime</span><span class="o">.</span><span class="n">SetMaximum</span><span class="p">(</span><span class="n">timeMax</span><span class="p">);</span> <span class="n">hTime</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"hist"</span><span class="p">)</span>
+
+<span class="n">timeAxis</span> <span class="o">=</span> <span class="n">hTime</span><span class="o">.</span><span class="n">GetXaxis</span><span class="p">()</span>
+<span class="n">tMin</span><span class="p">,</span> <span class="n">tMax</span> <span class="o">=</span> <span class="n">timeAxis</span><span class="o">.</span><span class="n">GetXmin</span><span class="p">(),</span> <span class="n">timeAxis</span><span class="o">.</span><span class="n">GetXmax</span><span class="p">()</span>
+<span class="n">timeSpan</span> <span class="o">=</span> <span class="n">tMax</span><span class="o">-</span><span class="n">tMin</span>
+<span class="n">peak</span> <span class="o">=</span> <span class="n">timeAxis</span><span class="o">.</span><span class="n">GetBinUpEdge</span><span class="p">(</span><span class="n">hTime</span><span class="o">.</span><span class="n">GetMaximumBin</span><span class="p">())</span>
+<span class="n">boxPrompt</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TBox</span><span class="p">(</span><span class="n">peak</span><span class="o">-</span><span class="n">timeSpan</span><span class="o">/</span><span class="mi">75</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">peak</span><span class="o">+</span><span class="n">timeSpan</span><span class="o">/</span><span class="mi">75</span><span class="p">,</span> <span class="n">timeMax</span><span class="p">)</span>
+<span class="n">boxRandomL</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TBox</span><span class="p">(</span><span class="n">tMin</span><span class="o">+</span><span class="n">timeSpan</span><span class="o">/</span><span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tMin</span><span class="o">+</span><span class="n">timeSpan</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">timeMax</span><span class="p">)</span>
+<span class="n">boxRandomR</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TBox</span><span class="p">(</span><span class="n">peak</span><span class="o">+</span><span class="n">timeSpan</span><span class="o">/</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tMax</span><span class="o">-</span><span class="mf">0.15</span><span class="o">*</span><span class="n">timeSpan</span><span class="p">,</span> <span class="n">timeMax</span><span class="p">)</span>
+<span class="n">boxRandomL</span><span class="o">.</span><span class="n">SetFillColorAlpha</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kAzure</span><span class="o">-</span><span class="mi">9</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">);</span> <span class="n">boxRandomL</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
+<span class="n">boxRandomR</span><span class="o">.</span><span class="n">SetFillColorAlpha</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kAzure</span><span class="o">-</span><span class="mi">9</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">);</span> <span class="n">boxRandomR</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
+<span class="n">boxPrompt</span><span class="o">.</span><span class="n">SetFillColorAlpha</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kOrange</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">);</span> <span class="n">boxPrompt</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
+<span class="n">hTime</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"hist same"</span><span class="p">)</span>
+<span class="n">timeLegend</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TLegend</span><span class="p">(</span><span class="mf">0.16</span><span class="p">,</span> <span class="mf">0.74</span><span class="p">,</span> <span class="mf">0.36</span><span class="p">,</span> <span class="mf">0.89</span><span class="p">)</span>
+<span class="n">timeLegend</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">boxPrompt</span><span class="p">,</span> <span class="s2">"Prompt"</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">)</span>
+<span class="n">timeLegend</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">boxRandomL</span><span class="p">,</span> <span class="s2">"Random"</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">)</span>
+<span class="n">timeLegend</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
+<span class="n">cTime</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
+</pre></div>
 </div>
 </div>
 </div>
@@ -8295,44 +8338,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f675d941">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<details>
-<summary>PyROOT 等效代码</summary>
-<div class="highlight"><pre><span></span><span class="n">cTime</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"cTime"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">450</span><span class="p">)</span>
-<span class="n">cTime</span><span class="o">.</span><span class="n">SetLogy</span><span class="p">()</span>
-<span class="n">tree</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"dtCorr&gt;&gt;hTime(300,-3000,-1500)"</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="s2">"goff"</span><span class="p">)</span>
-<span class="n">hTime</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">GetHistogram</span><span class="p">()</span>
-<span class="n">hTime</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";#Delta t_</span><span class="si">{corr}</span><span class="s2"> (channel);Counts / 5 channels"</span><span class="p">)</span>
-<span class="n">timeMax</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">hTime</span><span class="o">.</span><span class="n">GetMaximum</span><span class="p">()</span>
-<span class="n">hTime</span><span class="o">.</span><span class="n">SetMinimum</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="n">hTime</span><span class="o">.</span><span class="n">SetMaximum</span><span class="p">(</span><span class="n">timeMax</span><span class="p">);</span> <span class="n">hTime</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"hist"</span><span class="p">)</span>
 
-<span class="n">timeAxis</span> <span class="o">=</span> <span class="n">hTime</span><span class="o">.</span><span class="n">GetXaxis</span><span class="p">()</span>
-<span class="n">tMin</span><span class="p">,</span> <span class="n">tMax</span> <span class="o">=</span> <span class="n">timeAxis</span><span class="o">.</span><span class="n">GetXmin</span><span class="p">(),</span> <span class="n">timeAxis</span><span class="o">.</span><span class="n">GetXmax</span><span class="p">()</span>
-<span class="n">timeSpan</span> <span class="o">=</span> <span class="n">tMax</span><span class="o">-</span><span class="n">tMin</span>
-<span class="n">peak</span> <span class="o">=</span> <span class="n">timeAxis</span><span class="o">.</span><span class="n">GetBinUpEdge</span><span class="p">(</span><span class="n">hTime</span><span class="o">.</span><span class="n">GetMaximumBin</span><span class="p">())</span>
-<span class="n">boxPrompt</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TBox</span><span class="p">(</span><span class="n">peak</span><span class="o">-</span><span class="n">timeSpan</span><span class="o">/</span><span class="mi">75</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">peak</span><span class="o">+</span><span class="n">timeSpan</span><span class="o">/</span><span class="mi">75</span><span class="p">,</span> <span class="n">timeMax</span><span class="p">)</span>
-<span class="n">boxRandomL</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TBox</span><span class="p">(</span><span class="n">tMin</span><span class="o">+</span><span class="n">timeSpan</span><span class="o">/</span><span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tMin</span><span class="o">+</span><span class="n">timeSpan</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">timeMax</span><span class="p">)</span>
-<span class="n">boxRandomR</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TBox</span><span class="p">(</span><span class="n">peak</span><span class="o">+</span><span class="n">timeSpan</span><span class="o">/</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tMax</span><span class="o">-</span><span class="mf">0.15</span><span class="o">*</span><span class="n">timeSpan</span><span class="p">,</span> <span class="n">timeMax</span><span class="p">)</span>
-<span class="n">boxRandomL</span><span class="o">.</span><span class="n">SetFillColorAlpha</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kAzure</span><span class="o">-</span><span class="mi">9</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">);</span> <span class="n">boxRandomL</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
-<span class="n">boxRandomR</span><span class="o">.</span><span class="n">SetFillColorAlpha</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kAzure</span><span class="o">-</span><span class="mi">9</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">);</span> <span class="n">boxRandomR</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
-<span class="n">boxPrompt</span><span class="o">.</span><span class="n">SetFillColorAlpha</span><span class="p">(</span><span class="n">ROOT</span><span class="o">.</span><span class="n">kOrange</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">);</span> <span class="n">boxPrompt</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
-<span class="n">hTime</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"hist same"</span><span class="p">)</span>
-<span class="n">timeLegend</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TLegend</span><span class="p">(</span><span class="mf">0.16</span><span class="p">,</span> <span class="mf">0.74</span><span class="p">,</span> <span class="mf">0.36</span><span class="p">,</span> <span class="mf">0.89</span><span class="p">)</span>
-<span class="n">timeLegend</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">boxPrompt</span><span class="p">,</span> <span class="s2">"Prompt"</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">)</span>
-<span class="n">timeLegend</span><span class="o">.</span><span class="n">AddEntry</span><span class="p">(</span><span class="n">boxRandomL</span><span class="p">,</span> <span class="s2">"Random"</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">)</span>
-<span class="n">timeLegend</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
-<span class="n">cTime</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
-</pre></div>
-</details>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a567f8b1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8344,7 +8350,7 @@ a.anchor-link {
 <li>不限制时间范围（使用条件 <code>valid</code>），用刻度后的 <code>ge0:ge1</code> 画出二维能谱。</li>
 <li>以 prompt 时间窗为条件，画出二维能谱。</li>
 <li>以 random 时间窗为条件，画出二维能谱。</li>
-<li>random 二维谱中有明显的 $E_1=E_2$ 事件（$(1170,1170)$ keV 和 $(1330,1330)$ keV）。解释这些两路相同能量 γ 射线的来源。</li>
+<li>random 二维谱中有明显的 $E_0=E_1$ 事件（$(1170,1170)$ keV 和 $(1330,1330)$ keV）。解释这些两路相同能量 γ 射线的来源。</li>
 <li>prompt 窗中也包含偶然符合。从 prompt 二维能谱中扣除偶然符合本底，并与原 prompt 谱进行对比。</li>
 </ul>
 <div class="reference-figure">
@@ -8356,12 +8362,30 @@ a.anchor-link {
 <li>缩放系数为 $\mathrm{scale}=W_p/W_r$。将 random 二维谱乘以该系数，使其对应 prompt 窗的宽度。</li>
 <li>从 prompt 二维谱中减去缩放后的 random 二维谱。可以先用 <code>Clone</code> 保留原谱，再用 <code>TH2</code> 的 <code>Scale</code> 缩放、<code>Add</code> 扣除。</li>
 </ul>
-<p><strong>2.</strong> 在 prompt 时间窗内，分别对一个探测器的 ** 1.17 MeV** 和 ** 1.33 MeV** 能量峰选窗，画出另一探测器的符合 γ 能谱。根据两幅能谱，论证这两条 γ 射线的级联符合关系。</p>
+<p><strong>2.</strong> 在 prompt 时间窗内，分别对一个探测器的 <strong>1.17 MeV</strong> 和 <strong>1.33 MeV</strong> 能量峰选窗，画出另一探测器的符合 γ 能谱。根据两幅能谱，论证这两条 γ 射线的级联符合关系。</p>
 <p><strong>3.</strong> 第 1 题参考图中，prompt 二维谱的红圈标出了一个探测器能量约为 200 keV、另一个探测器能量约为 950 keV 或 1100 keV 的计数分布。分析这些计数分布的物理来源。</p>
 </div>
 </div>
 </div>
 </div>
 </main>
-</body>
+<script id="language-switch">for (const group of document.querySelectorAll(".code-language-switch")) {
+  const cell = group.closest(".jp-MarkdownCell");
+  const python = cell.querySelector(".pyroot-code-marker + .highlight");
+  const cpp = cell.nextElementSibling.querySelector(".jp-Cell-inputWrapper");
+  const buttons = group.querySelectorAll("button");
+  function show(language) {
+    python.hidden = language !== "python";
+    cpp.hidden = language !== "cpp";
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.codeLanguage === language));
+    }
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", () => show(button.dataset.codeLanguage));
+  }
+  show("python");
+  group.style.display = "flex";
+}
+</script></body>
 </html>

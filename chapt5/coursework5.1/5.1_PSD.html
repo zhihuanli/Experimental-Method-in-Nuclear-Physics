@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="zh-CN">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>5.1_PSD</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>作业 5.1：液体闪烁体的脉冲形状甄别</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7793,8 +7793,8 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link href="../../assets/coursework.css?v=1" rel="stylesheet"/></head>
+<body class="jp-Notebook course-page" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><nav aria-label="课程导航" class="course-nav"><a href="../../">课程主页</a><span>·</span><a href="../../coursework.html">课程作业</a><span>·</span><a href="5.1_PSD.ipynb">Notebook</a></nav>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=title-data">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7803,73 +7803,12 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="%E4%BD%9C%E4%B8%9A-5.1%EF%BC%9A%E6%B6%B2%E4%BD%93%E9%97%AA%E7%83%81%E4%BD%93%E7%9A%84%E8%84%89%E5%86%B2%E5%BD%A2%E7%8A%B6%E7%94%84%E5%88%AB">作业 5.1：液体闪烁体的脉冲形状甄别<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A-5.1%EF%BC%9A%E6%B6%B2%E4%BD%93%E9%97%AA%E7%83%81%E4%BD%93%E7%9A%84%E8%84%89%E5%86%B2%E5%BD%A2%E7%8A%B6%E7%94%84%E5%88%AB">¶</a></h1><p>本作业使用 $2\times2$ 英寸 BC501A 液体闪烁体探测器测得的钚碳中子源数据。信号由 XIA 500 MS/s、14 bit 数字化采集卡记录，因此相邻采样点间隔为 2 ns。</p>
-<p>数据文件 <a href="liquidpsd_tree.root">liquidpsd_tree.root</a> 中的 TTree <code>wave</code> 包含 10 000 个 entries，每个 entry 对应一次触发，branch <code>adc[250]</code> 保存该次触发的 250 个 ADC samples。波形保留了基线偏置和触发位置的变化，需要在积分前完成基线修正和时间对齐。</p>
+<p>从课程 Jupyter 网站的 <code>Data/</code> 目录将 <code>liquidpsd_tree.root</code> 复制到 Notebook 所在目录。文件中的 TTree <code>wave</code> 包含 10,000 条记录，每条记录对应一次触发。分支 <code>adc[250]</code> 保存该次触发的 250 个 ADC 采样值。波形保留了基线偏置和触发位置的变化，需要在积分前完成基线修正和时间对齐。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=language-switch">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div aria-label="Code language" class="code-language-switch" role="group">
-<span>Code language:</span>
-<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
-<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
-</div>
-<style>
-.code-language-switch { display:none; gap:.5rem; align-items:center; margin:1rem 0; }
-.code-language-switch button { padding:.3rem .8rem; border:1px solid #b8b8b8; border-radius:4px; background:#fff; cursor:pointer; }
-.code-language-switch button[aria-pressed="true"] { color:#fff; background:#2f6f9f; border-color:#2f6f9f; }
-.pyroot-code-marker { display:none; }
-.pyroot-code-marker + .highlight { margin:.5rem 0 1rem; border:1px solid #d5d5d5; background:#f7f7f7; }
-.pyroot-code-marker + .highlight pre { margin:0; padding:.75rem 1rem; overflow-x:auto; }
-.pyroot-code-cell[hidden], .cpp-code-input[hidden] { display:none !important; }
-[id="cell-id=includes"],
-[id="cell-id=raw-pyroot"],
-[id="cell-id=raw-cpp"] .jp-Cell-inputWrapper,
-[id="cell-id=baseline-plot-pyroot"],
-[id="cell-id=baseline-plot-cpp"] .jp-Cell-inputWrapper,
-[id="cell-id=alignment-plot-pyroot"],
-[id="cell-id=alignment-plot-cpp"] .jp-Cell-inputWrapper,
-[id="cell-id=psd-pyroot"],
-[id="cell-id=psd-cpp"] .jp-Cell-inputWrapper,
-[id="cell-id=fom-pyroot"],
-[id="cell-id=fom-cpp"] .jp-Cell-inputWrapper,
-[id="cell-id=average-pyroot"],
-[id="cell-id=average-cpp"] .jp-Cell-inputWrapper { display:none !important; }
-</style>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const buttons = document.querySelectorAll(".code-language-switch button");
-  const pythonCells = Array.from(document.querySelectorAll(".pyroot-code-marker"))
-    .map(function (marker) { return marker.closest(".jp-MarkdownCell"); })
-    .filter(Boolean);
-  pythonCells.forEach(function (cell) { cell.classList.add("pyroot-code-cell"); });
-  const cppInputs = Array.from(document.querySelectorAll(".jp-CodeCell .jp-Cell-inputWrapper"));
-  cppInputs.forEach(function (input) { input.classList.add("cpp-code-input"); });
 
-  function selectLanguage(language) {
-    pythonCells.forEach(function (cell) { cell.hidden = language !== "python"; });
-    cppInputs.forEach(function (input) { input.hidden = language !== "cpp"; });
-    buttons.forEach(function (button) {
-      button.setAttribute("aria-pressed", String(button.dataset.codeLanguage === language));
-    });
-  }
-
-  buttons.forEach(function (button) {
-    button.addEventListener("click", function () { selectLanguage(button.dataset.codeLanguage); });
-  });
-  document.querySelector(".code-language-switch").style.display = "flex";
-  selectLanguage("python");
-});
-</script>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=method">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7900,7 +7839,11 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="pyroot-code-marker"></div>
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div>
 <div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ROOT</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">array</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span>
@@ -7994,7 +7937,11 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="pyroot-code-marker"></div>
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div>
 <div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">GetEntry</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
 <span class="n">baseline</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">adc</span><span class="p">[:</span><span class="mi">40</span><span class="p">])</span> <span class="o">/</span> <span class="mi">40</span>
 <span class="n">corrected</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">sample_count</span><span class="p">)</span>
@@ -8084,7 +8031,11 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="pyroot-code-marker"></div>
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div>
 <div class="highlight"><pre><span></span><span class="n">tree</span><span class="o">.</span><span class="n">GetEntry</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">alignment_target</span> <span class="o">=</span> <span class="n">adc</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">adc</span><span class="p">))</span>
 <span class="n">peak</span> <span class="o">=</span> <span class="n">corrected</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">corrected</span><span class="p">))</span>  <span class="c1"># event 20 的基线修正波形</span>
@@ -8150,7 +8101,11 @@ shift = 3 samples
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="pyroot-code-marker"></div>
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div>
 <div class="highlight"><pre><span></span><span class="n">aligned</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">sample_count</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sample_count</span><span class="p">):</span>
     <span class="n">source</span> <span class="o">=</span> <span class="n">i</span> <span class="o">-</span> <span class="n">shift</span>
@@ -8376,11 +8331,29 @@ FoM = 2.977; fit status = 0/0
 <li>选择一个 $Q_{\rm total}$ 区间，拟合其中的 PSD 分布，计算 FoM。</li>
 <li>比较两类平均脉冲，选择积分门；在同一 $Q_{\rm total}$ 区间内比较调整前后的 FoM，给出所选门的范围。</li>
 </ol>
-<p>进度对应第 5 章。</p>
+<p>对应第九章。</p>
 </div>
 </div>
 </div>
 </div>
 </main>
-</body>
+<script id="language-switch">for (const group of document.querySelectorAll(".code-language-switch")) {
+  const cell = group.closest(".jp-MarkdownCell");
+  const python = cell.querySelector(".pyroot-code-marker + .highlight");
+  const cpp = cell.nextElementSibling.querySelector(".jp-Cell-inputWrapper");
+  const buttons = group.querySelectorAll("button");
+  function show(language) {
+    python.hidden = language !== "python";
+    cpp.hidden = language !== "cpp";
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.codeLanguage === language));
+    }
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", () => show(button.dataset.codeLanguage));
+  }
+  show("python");
+  group.style.display = "flex";
+}
+</script></body>
 </html>

@@ -11,7 +11,7 @@
 前置教程：[LISE++ 计算射程和能损及示例代码](chapt1/energy%20loss/LISE_eloss_calculation.html)。低能粒子也可使用 [SRIM](https://www.srim.org/) 计算。
 
 - [作业 1.1：用射程和阻止本领数据计算 Bragg 曲线](chapt1/coursework1.1/1.1_bragg_curve.html)（对应第一章）
-- **作业 1.2：望远镜法粒子鉴别**（对应第一章）
+- **作业 1.2：望远镜法带电粒子鉴别**（对应第一章）
   - [实验数据：三层 Si 望远镜实验数据处理](chapt1/telescope/telescope.html)
   - [作业要求：用模拟重现望远镜粒子鉴别](chapt1/coursework1.2/1.2_telescope.html)
 
@@ -31,5 +31,5 @@
 
 ## 数字波形与粒子甄别
 
-- [作业 5.1：液体闪烁体的脉冲形状甄别](chapt5/coursework5.1/5.1_PSD.html)（对应第九章）
-- **[作业 5.2：半导体探测器前放信号的数字成形与定时](chapt5/coursework5.2/5.2_HPGe_Co60.html)**（对应第九章）。
+- [作业 5.1：液体闪烁体的脉冲形状甄别](chapt5/coursework5.1/5.1_PSD.html?v=data)（对应第九章）
+- [作业 5.2：半导体探测器前放信号的数字成形与定时](chapt5/coursework5.2/5.2_HPGe_Co60.html?v=cfd20-leading-edge)（对应第九章）

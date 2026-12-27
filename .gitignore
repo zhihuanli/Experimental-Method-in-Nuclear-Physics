@@ -3,4 +3,12 @@ test.h
 chapt10/
 
 /tutorial/**/*.ipynb
-
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+_legacy/
+_teacher/
+/Data/
+/work/
+/chapt1/telescope/*.ipynb
+/chapt1/coursework1.2/coursework1.2-revised.ipynb

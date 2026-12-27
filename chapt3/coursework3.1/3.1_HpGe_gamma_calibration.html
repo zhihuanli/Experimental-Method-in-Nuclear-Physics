@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="zh-CN">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>3.1_HpGe_gamma_calibration</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>作业 3.1：从标准源能谱提取 HPGe 探测器性能</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7793,8 +7793,8 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link href="../../assets/coursework.css?v=1" rel="stylesheet"/></head>
+<body class="jp-Notebook course-page" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><nav aria-label="课程导航" class="course-nav"><a href="../../">课程主页</a><span>·</span><a href="../../coursework.html">课程作业</a></nav>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2a9e5103">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7803,7 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="%E4%BD%9C%E4%B8%9A-3.1%EF%BC%9A%E4%BB%8E%E6%A0%87%E5%87%86%E6%BA%90%E8%83%BD%E8%B0%B1%E6%8F%90%E5%8F%96-HPGe-%E6%8E%A2%E6%B5%8B%E5%99%A8%E6%80%A7%E8%83%BD">作业 3.1：从标准源能谱提取 HPGe 探测器性能<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A-3.1%EF%BC%9A%E4%BB%8E%E6%A0%87%E5%87%86%E6%BA%90%E8%83%BD%E8%B0%B1%E6%8F%90%E5%8F%96-HPGe-%E6%8E%A2%E6%B5%8B%E5%99%A8%E6%80%A7%E8%83%BD">¶</a></h1><p>本作业利用标准源能谱中的 gamma 峰，得到探测器的能量刻度、能量分辨率和 full-energy peak efficiency。</p>
-<p><a href="../../coursework.md">课程作业</a></p>
+
 </div>
 </div>
 </div>
@@ -8092,61 +8092,7 @@ $$</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3de49977">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div aria-label="Code language" class="code-language-switch" role="group">
-<span>Code language:</span>
-<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
-<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
-</div>
-<style>
-.code-language-switch { display:none; gap:.5rem; align-items:center; margin:1rem 0; }
-.code-language-switch button { padding:.3rem .8rem; border:1px solid #b8b8b8; border-radius:4px; background:#fff; cursor:pointer; }
-.code-language-switch button[aria-pressed="true"] { color:#fff; background:#2f6f9f; border-color:#2f6f9f; }
-.pyroot-code-marker { display:none; }
-.pyroot-code-marker + .highlight {
-  margin:.5rem 0 1rem;
-  border:1px solid #d5d5d5;
-  border-radius:2px;
-  background:#f7f7f7;
-}
-.pyroot-code-marker + .highlight pre { margin:0; padding:.75rem 1rem; overflow-x:auto; }
-.pyroot-code-cell[hidden],
-.cpp-code-cell[hidden] { display:none !important; }
-</style>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const buttons = document.querySelectorAll(".code-language-switch button");
-  const pythonCells = Array.from(document.querySelectorAll(".pyroot-code-marker"))
-    .map(function (marker) { return marker.closest(".jp-MarkdownCell"); })
-    .filter(Boolean);
-  pythonCells.forEach(function (cell) { cell.classList.add("pyroot-code-cell"); });
-  const cppCells = Array.from(document.querySelectorAll(".jp-CodeCell"));
-  cppCells.forEach(function (cell) { cell.classList.add("cpp-code-cell"); });
 
-  function selectLanguage(language) {
-    pythonCells.forEach(function (cell) { cell.hidden = language !== "python"; });
-    cppCells.forEach(function (cell) { cell.hidden = language !== "cpp"; });
-    buttons.forEach(function (button) {
-      button.setAttribute("aria-pressed", String(button.dataset.codeLanguage === language));
-    });
-  }
-
-  buttons.forEach(function (button) {
-    button.addEventListener("click", function () { selectLanguage(button.dataset.codeLanguage); });
-  });
-  document.querySelector(".code-language-switch").style.display = "flex";
-  selectLanguage("python");
-});
-</script>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f16d0a77">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8164,7 +8110,11 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="pyroot-code-marker"></div>
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div>
 <div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ROOT</span>
 
@@ -8273,7 +8223,11 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="pyroot-code-marker"></div>
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div>
 <div class="highlight"><pre><span></span><span class="n">xmin867</span><span class="p">,</span> <span class="n">xmax867</span> <span class="o">=</span> <span class="mf">756.7</span><span class="p">,</span> <span class="mf">768.7</span>
 <span class="n">sideband_graph867</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TGraphErrors</span><span class="p">()</span>
 <span class="n">point</span> <span class="o">=</span> <span class="mi">0</span>
@@ -8355,7 +8309,11 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="pyroot-code-marker"></div>
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div>
 <div class="highlight"><pre><span></span><span class="n">model867</span> <span class="o">=</span> <span class="s2">"gaus(0)+[3]+[4]*(x-762.7)"</span>
 <span class="n">f867</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"f867_py"</span><span class="p">,</span> <span class="n">model867</span><span class="p">,</span> <span class="n">xmin867</span><span class="p">,</span> <span class="n">xmax867</span><span class="p">)</span>
 <span class="n">f867</span><span class="o">.</span><span class="n">SetParNames</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"sigma"</span><span class="p">,</span> <span class="s2">"b0"</span><span class="p">,</span> <span class="s2">"slope"</span><span class="p">)</span>
@@ -8451,7 +8409,11 @@ fit status = 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="pyroot-code-marker"></div>
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div>
 <div class="highlight"><pre><span></span><span class="n">residual867</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TGraph</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">point</span><span class="p">,</span> <span class="n">bin_number</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
     <span class="nb">range</span><span class="p">(</span><span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xmin867</span><span class="p">),</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xmax867</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
@@ -8521,7 +8483,11 @@ fit status = 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="pyroot-code-marker"></div>
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div>
 <div class="highlight"><pre><span></span><span class="n">calibration_for_roi</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"calibration_for_roi_py"</span><span class="p">,</span> <span class="s2">"[0]+[1]*x"</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">1300.0</span><span class="p">)</span>
 <span class="n">calibration_for_roi</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mf">39.924169</span><span class="p">,</span> <span class="mf">1.189801088</span><span class="p">)</span>
 <span class="n">width_model_for_roi</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span>
@@ -8594,7 +8560,11 @@ fit status = 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="pyroot-code-marker"></div>
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div><div class="pyroot-code-marker"></div>
 <div class="highlight"><pre><span></span><span class="n">half_bin</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">h0</span><span class="o">.</span><span class="n">GetBinWidth</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">l1</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">left_low867</span> <span class="o">+</span> <span class="n">half_bin</span><span class="p">)</span>
 <span class="n">l2</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">left_high867</span> <span class="o">-</span> <span class="n">half_bin</span><span class="p">)</span>
@@ -8729,5 +8699,23 @@ N_net = 477074.2 +/- 954.2
 </div>
 </div>
 </main>
-</body>
+<script id="language-switch">for (const group of document.querySelectorAll(".code-language-switch")) {
+  const cell = group.closest(".jp-MarkdownCell");
+  const python = cell.querySelector(".pyroot-code-marker + .highlight");
+  const cpp = cell.nextElementSibling.querySelector(".jp-Cell-inputWrapper");
+  const buttons = group.querySelectorAll("button");
+  function show(language) {
+    python.hidden = language !== "python";
+    cpp.hidden = language !== "cpp";
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.codeLanguage === language));
+    }
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", () => show(button.dataset.codeLanguage));
+  }
+  show("python");
+  group.style.display = "flex";
+}
+</script></body>
 </html>

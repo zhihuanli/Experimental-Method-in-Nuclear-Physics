@@ -1,0 +1,31 @@
+/* Shared layout for exported notebooks and standalone coursework pages. */
+html { color-scheme:light; background:white; }
+html body.course-page, html body.course-page.jp-Notebook {
+  --jp-content-font-size1:16px; --jp-code-font-size:14px;
+  --course-ink:#1f2937; --course-link:#165c86;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color:var(--course-ink); background:white; box-sizing:border-box;
+  width:100%; max-width:1140px; margin:auto; padding:26px clamp(15px,3vw,38px) 64px;
+  font-size:16px; line-height:1.75;
+}
+.course-page main {width:auto; max-width:none; padding:0; margin:0}
+.course-page .jp-Cell .jp-InputPrompt,.course-page .jp-Cell .jp-OutputPrompt {display:none}
+.course-page .jp-Cell .jp-RenderedHTMLCommon, .course-page .jp-Cell .jp-RenderedMarkdown {padding:0; color:var(--course-ink); line-height:1.75; font-size:16px}
+.course-page .jp-Cell { padding:0; margin:0 0 .55rem }
+.course-page .jp-Cell .jp-Cell-inputWrapper,.course-page .jp-Cell .jp-Cell-outputWrapper{margin:0}
+.course-page h1, .course-page .jp-RenderedHTMLCommon h1 {font-size:clamp(23px,3vw,30px);line-height:1.45; margin:.6em 0 .7em; font-weight:650; color:#192f46}
+.course-page h2, .course-page .jp-RenderedHTMLCommon h2 {font-size:23px; line-height:1.45; margin:1.3em 0 .65em; font-weight:620; color:#192f46}
+.course-page h3, .course-page .jp-RenderedHTMLCommon h3 {font-size:19px; line-height:1.5; margin:1.1em 0 .55em; font-weight:600}
+.course-page a,.course-page .jp-RenderedHTMLCommon a {color:var(--course-link)}
+.course-page nav.course-nav {display:flex; flex-wrap:wrap;gap: .4rem .8rem; font-size:15px; border:0; padding:0; margin:0 0 1rem}
+.course-page img {height:auto; max-width:100%}
+.course-page .code-language-switch {align-items:center;flex-wrap:wrap;gap:.5rem;margin:.8rem 0; font-size:14px}
+.course-page .code-language-switch button {padding:.35rem .78rem; border:1px solid #aab6c0; border-radius:4px; background:white; color:#222; cursor:pointer}
+.course-page .code-language-switch button[aria-pressed="true"] {color:#fff; background:#2f6f9f; border-color:#2f6f9f}
+.course-page .jp-Cell .highlight pre {font-size:14px; line-height:1.48; white-space:pre; padding:.6rem .85rem; margin:0; overflow:auto}
+.course-page .jp-Cell .jp-RenderedMarkdown .highlight {background:#f7f7f7; border:1px solid #d5d5d5; border-radius:2px}
+.course-page .jp-Cell .jp-Cell-inputWrapper[hidden], .course-page .highlight[hidden] {display:none!important}
+.course-page mjx-container[display="true"],.course-page math[display="block"],.course-page .MathJax_Display {overflow-x:auto; overflow-y:hidden; max-width:100%; padding-block:.25rem}
+.course-page .jp-Cell .jp-RenderedMarkdown table {display:block;overflow-x:auto;width:fit-content;max-width:100%}
+@media (max-width:650px){ .course-page .jp-Cell img {max-width:100% !important} .course-page .jp-Cell .jp-RenderedMarkdown p {overflow-wrap:anywhere} }
+

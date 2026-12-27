@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="zh-CN">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>4.1_tree_analysis</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>作业 4.1（选做）：望远镜模拟数据的 TTree 存储与关联分析</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7793,8 +7793,8 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link href="../../assets/coursework.css?v=1" rel="stylesheet"/></head>
+<body class="jp-Notebook course-page" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><nav aria-label="课程导航" class="course-nav"><a href="../../">课程主页</a><span>·</span><a href="../../coursework.html">课程作业</a></nav>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=introduction">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7802,7 +7802,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E4%BD%9C%E4%B8%9A-4.1%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89%EF%BC%9A%E6%9C%9B%E8%BF%9C%E9%95%9C%E6%A8%A1%E6%8B%9F%E6%95%B0%E6%8D%AE%E7%9A%84-TTree-%E5%AD%98%E5%82%A8%E4%B8%8E%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">作业 4.1（选做）：望远镜模拟数据的 TTree 存储与关联分析<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A-4.1%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89%EF%BC%9A%E6%9C%9B%E8%BF%9C%E9%95%9C%E6%A8%A1%E6%8B%9F%E6%95%B0%E6%8D%AE%E7%9A%84-TTree-%E5%AD%98%E5%82%A8%E4%B8%8E%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">¶</a></h1><p><a href="../../coursework.md">课程作业</a></p>
+<h1 id="%E4%BD%9C%E4%B8%9A-4.1%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89%EF%BC%9A%E6%9C%9B%E8%BF%9C%E9%95%9C%E6%A8%A1%E6%8B%9F%E6%95%B0%E6%8D%AE%E7%9A%84-TTree-%E5%AD%98%E5%82%A8%E4%B8%8E%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">作业 4.1（选做）：望远镜模拟数据的 TTree 存储与关联分析<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A-4.1%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89%EF%BC%9A%E6%9C%9B%E8%BF%9C%E9%95%9C%E6%A8%A1%E6%8B%9F%E6%95%B0%E6%8D%AE%E7%9A%84-TTree-%E5%AD%98%E5%82%A8%E4%B8%8E%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">¶</a></h1>
 <p>将<a href="../../chapt1/coursework1.2/1.2_telescope.html">作业 1.2</a>中逐粒子模拟得到的能量沉积和粒子种类保存到 ROOT 文件，再参照<a href="../../chapt1/telescope/telescope.html">实验数据：三层 Si 望远镜实验数据处理</a>进行关联分析。模拟中已知每个粒子的质量数和电荷数，可以用它们确认 PID 投影中各个峰的来源。</p>
 <p>TTree 的创建、读写与事件选择可参考 ROOT Tutorial II（<a href="../../tutorial/ROOT/ROOT_Tutorial_II_PyROOT.html">PyROOT</a> · <a href="../../tutorial/ROOT/ROOT_Tutorial_II_CPP.html">ROOT C++</a>）。</p>
 </div>
