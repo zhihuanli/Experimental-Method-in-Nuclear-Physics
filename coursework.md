@@ -22,14 +22,14 @@
 
 ## 探测器刻度与性能
 
-- [作业 3.1：从标准源能谱提取 HPGe 探测器性能](chapt3/coursework3.1/3.1_HpGe_gamma_calibration.html)（对应第三章）
+- [作业 3.1：从标准源能谱提取 HPGe 探测器性能](chapt3/coursework3.1/3.1_HpGe_gamma_calibration.html?v=lines31)（对应第三章）
 
 ## 事件数据存储与关联分析
 
 - [作业 4.1（选做）：望远镜模拟数据的 TTree 存储与关联分析](chapt4/coursework4.1/4.1_tree_analysis.html)（对应第四章）
-- [作业 4.2：⁶⁰Co 的 γ–γ 符合分析](chapt4/coursework4.2/4.2_gamma_coincidence.html)（对应第七章）
+- [作业 4.2：⁶⁰Co 的 γ–γ 符合分析](chapt4/coursework4.2/4.2_gamma_coincidence.html?v=timing)（对应第七章）
 
 ## 数字波形与粒子甄别
 
-- [作业 5.1：液体闪烁体的脉冲形状甄别](chapt5/coursework5.1/5.1_PSD.html?v=data)（对应第九章）
-- [作业 5.2：半导体探测器前放信号的数字成形与定时](chapt5/coursework5.2/5.2_HPGe_Co60.html?v=flat80)（对应第九章）
+- [作业 5.1：液体闪烁体的脉冲形状甄别](chapt5/coursework5.1/5.1_PSD.html?v=psd)（对应第九章）
+- [作业 5.2：半导体探测器前放信号的数字成形与定时](chapt5/coursework5.2/5.2_HPGe_Co60.html?v=timing)（对应第九章）

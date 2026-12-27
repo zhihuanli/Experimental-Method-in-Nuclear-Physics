@@ -7793,318 +7793,301 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><link href="../../assets/coursework.css?v=1" rel="stylesheet"/></head>
+<!-- End of mermaid configuration --><style id="code-language-style">
+.code-language-switch { display:none; gap:.5rem; align-items:center; margin:1rem 0; flex-wrap:wrap; }
+.code-language-switch button { padding:.3rem .8rem; border:1px solid #b8b8b8; border-radius:4px; background:#fff; color:#222; cursor:pointer; }
+.code-language-switch button[aria-pressed="true"] { color:#fff; background:#2f6f9f; border-color:#2f6f9f; }
+.pyroot-code-marker { display:none; }
+.pyroot-code-marker + .highlight { margin:.5rem 0 1rem; border:1px solid #d5d5d5; border-radius:2px; background:#f7f7f7; }
+.pyroot-code-marker + .highlight pre { margin:0; padding:.75rem 1rem; overflow-x:auto; }
+.pyroot-code-marker + .highlight[hidden], .jp-CodeCell .jp-Cell-inputWrapper[hidden] { display:none !important; }
+</style>
+<link href="../../assets/coursework.css?v=1" rel="stylesheet"/></head>
 <body class="jp-Notebook course-page" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><nav aria-label="课程导航" class="course-nav"><a href="../../">课程主页</a><span>·</span><a href="../../coursework.html">课程作业</a></nav>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2a9e5103">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-00">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E4%BD%9C%E4%B8%9A-3.1%EF%BC%9A%E4%BB%8E%E6%A0%87%E5%87%86%E6%BA%90%E8%83%BD%E8%B0%B1%E6%8F%90%E5%8F%96-HPGe-%E6%8E%A2%E6%B5%8B%E5%99%A8%E6%80%A7%E8%83%BD">作业 3.1：从标准源能谱提取 HPGe 探测器性能<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A-3.1%EF%BC%9A%E4%BB%8E%E6%A0%87%E5%87%86%E6%BA%90%E8%83%BD%E8%B0%B1%E6%8F%90%E5%8F%96-HPGe-%E6%8E%A2%E6%B5%8B%E5%99%A8%E6%80%A7%E8%83%BD">¶</a></h1><p>本作业利用标准源能谱中的 gamma 峰，得到探测器的能量刻度、能量分辨率和 full-energy peak efficiency。</p>
-
+<h1 id="%E4%BD%9C%E4%B8%9A-3.1%EF%BC%9A%E4%BB%8E%E6%A0%87%E5%87%86%E6%BA%90%E8%83%BD%E8%B0%B1%E6%8F%90%E5%8F%96-HPGe-%E6%8E%A2%E6%B5%8B%E5%99%A8%E6%80%A7%E8%83%BD">作业 3.1：从标准源能谱提取 HPGe 探测器性能<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A-3.1%EF%BC%9A%E4%BB%8E%E6%A0%87%E5%87%86%E6%BA%90%E8%83%BD%E8%B0%B1%E6%8F%90%E5%8F%96-HPGe-%E6%8E%A2%E6%B5%8B%E5%99%A8%E6%80%A7%E8%83%BD">¶</a></h1><p>在同一张 γ 能谱上，<strong>峰位</strong>给出道址与能量的关系，<strong>峰宽</strong>反映能量分辨率，<strong>净峰面积</strong>与标准源发出的 γ 光子数之比给出全能峰效率。</p>
+<h2 id="1.-%E6%A0%87%E5%87%86%E6%BA%90%E5%92%8C%E5%8F%82%E8%80%83%E5%B3%B0">1. 标准源和参考峰<a class="anchor-link" href="#1.-%E6%A0%87%E5%87%86%E6%BA%90%E5%92%8C%E5%8F%82%E8%80%83%E5%B3%B0">¶</a></h2><p><a href="https://www.sciencedirect.com/science/article/pii/S0168583X13003182">EURICA 阵列</a>有 12 个 Euroball Cluster，每个 Cluster 含 7 个 HPGe 晶体。标定源距探测器约 22 cm。实验先将同一 Cluster 内一次事例中各晶体测得的能量相加（add-back），再将 12 个 Cluster 的谱相加。下面得到的是该几何条件下阵列合并谱的性能。</p>
+<p><img alt="EURICA 锗探测器阵列" src="eurica.png?v=lines31" style="display:block;width:360px;max-width:100%;height:auto;margin:1rem auto"/></p>
+<p>用 ¹⁵²Eu 和 ¹³³Ba 标准源测量，开始日期为 2013 年 2 月 13 日，记录时长为 7 442 s。数据文件 <a href="gamma.root">gamma.root</a> 中的 <code>h0</code> 是已合并的道谱。横轴 $x$ 为道址，分道宽度为 0.2，ROOT 的 bin 编号与道址不同。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e614de00">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-01">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E6%A0%87%E5%87%86%E6%BA%90%E4%B8%8E%E6%B5%8B%E9%87%8F%E8%83%BD%E8%B0%B1">标准源与测量能谱<a class="anchor-link" href="#%E6%A0%87%E5%87%86%E6%BA%90%E4%B8%8E%E6%B5%8B%E9%87%8F%E8%83%BD%E8%B0%B1">¶</a></h2><p>Eurica gamma 探测阵列由 12 个 Euroball Cluster 组成，每个 Cluster 含 7 个 HPGe 晶体；标定源距探测器约 22 cm。数据已对每个 Cluster 的 7 个晶体作 add-back，再合并 12 个 Cluster，用于考察阵列的整体性能。装置详情见 <a href="https://www.sciencedirect.com/science/article/pii/S0168583X13003182">Installation and commissioning of EURICA – Euroball-RIKEN Cluster Array</a>。</p>
-<p><img alt="Eurica detector array" src="eurica.png" style="max-width:36%;"/></p>
-<p>能谱由 $^{152}$Eu 与 $^{133}$Ba 标准源测得，测量开始于 2013 年 2 月 13 日，记录时长为 7442 s。两个源的参考日期均为 1998 年 1 月 1 日；参考活度分别为 $^{152}$Eu 40.9 kBq（5%）和 $^{133}$Ba 42.2 kBq（3%）。活度衰变修正采用 $T_{1/2}(^{152}\mathrm{Eu})=13.517$ y、$T_{1/2}(^{133}\mathrm{Ba})=3849.3$ d。</p>
-<div class="source-line-grid">
-<table>
-<thead><tr><th>Nuclide</th><th><i>E</i><sub>γ</sub> (keV)</th><th><i>P</i><sub>γ</sub> (%)</th></tr></thead>
-<tbody>
-<tr><td><sup>133</sup>Ba</td><td>80.9979</td><td>34.06</td></tr>
-<tr><td><sup>152</sup>Eu</td><td>121.7817</td><td>28.41</td></tr>
-<tr><td><sup>152</sup>Eu</td><td>244.6974</td><td>7.55</td></tr>
-<tr><td><sup>133</sup>Ba</td><td>276.3989</td><td>7.164</td></tr>
-<tr><td><sup>133</sup>Ba</td><td>302.8508</td><td>18.33</td></tr>
-<tr><td><sup>152</sup>Eu</td><td>344.2785</td><td>26.59</td></tr>
-</tbody>
-</table>
-<table>
-<thead><tr><th>Nuclide</th><th><i>E</i><sub>γ</sub> (keV)</th><th><i>P</i><sub>γ</sub> (%)</th></tr></thead>
-<tbody>
-<tr><td><sup>133</sup>Ba</td><td>356.0129</td><td>62.05</td></tr>
-<tr><td><sup>152</sup>Eu</td><td>778.9045</td><td>12.93</td></tr>
-<tr><td><sup>152</sup>Eu</td><td>867.378</td><td>4.23</td></tr>
-<tr><td><sup>152</sup>Eu</td><td>964.079</td><td>14.51</td></tr>
-<tr><td><sup>152</sup>Eu</td><td>1112.076</td><td>13.67</td></tr>
-<tr><td><sup>152</sup>Eu</td><td>1408.013</td><td>20.87</td></tr>
-</tbody>
-</table>
-</div>
-<style>
-.source-line-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; align-items:start; }
-.source-line-grid table { width:100%; margin:0; }
-.source-line-grid th:nth-child(n+2), .source-line-grid td:nth-child(n+2) { text-align:right; }
-@media (max-width:720px) { .source-line-grid { grid-template-columns:1fr; } }
-</style>
-<p>能量、$P_\gamma$ 和半衰期以推荐核数据为准，可查阅 <a href="https://www.lnhb.fr/home/nuclear-data/">DDEP/LNHB recommended decay data</a>。$P_\gamma$ 是每次母核衰变发射该 gamma ray 的概率，不是源活度；较大的 $P_\gamma$ 有助于寻找强峰，但实测峰面积还受源活度和探测效率影响。</p>
-<p>本作业使用 <a href="gamma.root">gamma.root</a> 中的 <code>TH1F h0</code>。横轴尚未刻度，单位为 channel；每个 bin 宽 0.2 channel。</p>
-<p>对照标准源参考能谱与上表，先辨认较强的谱线，再利用初步线性刻度寻找其余峰。</p>
-<div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
-<img alt="Eu-152 reference spectrum" src="../calibration_method/152Eu.png" style="max-width:34%; height:auto;"/>
-<img alt="Ba-133 reference spectrum" src="../calibration_method/133Ba.png" style="max-width:37%; height:auto;"/>
+<figure class="reference-figure" style="max-width:880px;margin:1.1rem auto"><img alt="合并道谱的一部分。由相距较远的两个强峰作初步刻度，再对照其余谱线检查峰的归属。" src="standard_source_spectrum.png?v=lines31" style="width:100%;height:auto"/><figcaption>合并道谱的一部分。由相距较远的两个强峰作初步刻度，再对照其余谱线检查峰的归属。</figcaption></figure>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ced5ef5f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-02">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>三项刻度使用同一组参考谱线，分别需要峰位、峰宽和净峰面积：</p>
+<h3 id="%E6%80%8E%E6%A0%B7%E9%80%89%E6%8B%A9%E5%88%BB%E5%BA%A6%E5%B3%B0%EF%BC%9F">怎样选择刻度峰？<a class="anchor-link" href="#%E6%80%8E%E6%A0%B7%E9%80%89%E6%8B%A9%E5%88%BB%E5%BA%A6%E5%B3%B0%EF%BC%9F">¶</a></h3><p>先指认低能和高能端的强峰，例如 ¹⁵²Eu 的 121.7817 和 1408.013 keV。由初步刻度估计其他峰的位置，逐个查看局部谱、附近的弱线和两侧本底。能量刻度要覆盖测量能区，测峰宽应优先选孤立、统计量充足的峰。求效率还需要可靠的 γ 发射概率和净峰面积。</p>
+<p>下表采用 <a href="https://www.lnhb.fr/nuclides/Eu-152_tables.pdf#page=9">DDEP 的 ¹⁵²Eu 数据</a>和 <a href="https://www.lnhb.fr/nuclides/Ba-133_tables.pdf#page=4">¹³³Ba 数据</a>。$P_\gamma$ 是每次母核衰变发射该能量 γ 光子的平均数。表列每 100 次衰变的光子数，括号表示末位数字的标准不确定度。</p>
 <table>
 <thead>
 <tr>
-<th>观测量</th>
-<th>本作业采用的方法</th>
-<th>用途</th>
+<th style="text-align:left">核素</th>
+<th style="text-align:right">$E_\gamma$ (keV)</th>
+<th style="text-align:right">$100P_\gamma$</th>
+<th style="text-align:left">用途</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>峰位 $\mu$</td>
-<td>Gaussian + 本底拟合</td>
-<td>能量刻度</td>
+<td style="text-align:left">¹⁵²Eu</td>
+<td style="text-align:right">121.7817</td>
+<td style="text-align:right">28.41(13)</td>
+<td style="text-align:left">刻度</td>
 </tr>
 <tr>
-<td>$\sigma$、FWHM</td>
-<td>同一次拟合</td>
-<td>分辨率刻度</td>
+<td style="text-align:left">¹⁵²Eu</td>
+<td style="text-align:right">244.6974</td>
+<td style="text-align:right">7.55(4)</td>
+<td style="text-align:left">刻度</td>
 </tr>
 <tr>
-<td>孤立峰的 $N_{\rm net}$</td>
-<td>ROI summation 并扣除局部本底</td>
-<td>效率刻度</td>
+<td style="text-align:left">¹³³Ba</td>
+<td style="text-align:right">302.8508</td>
+<td style="text-align:right">18.31(11)</td>
+<td style="text-align:left">刻度</td>
 </tr>
 <tr>
-<td>重叠峰的各自面积</td>
-<td>fitting / deconvolution</td>
-<td>进阶分析</td>
+<td style="text-align:left">¹⁵²Eu</td>
+<td style="text-align:right">344.2785</td>
+<td style="text-align:right">26.59(12)</td>
+<td style="text-align:left">刻度</td>
+</tr>
+<tr>
+<td style="text-align:left">¹³³Ba</td>
+<td style="text-align:right">356.0129</td>
+<td style="text-align:right">62.05(19)</td>
+<td style="text-align:left">刻度</td>
+</tr>
+<tr>
+<td style="text-align:left">¹³³Ba</td>
+<td style="text-align:right">383.8485</td>
+<td style="text-align:right">8.94(6)</td>
+<td style="text-align:left">留作能量刻度核查</td>
+</tr>
+<tr>
+<td style="text-align:left">¹⁵²Eu</td>
+<td style="text-align:right">778.9045</td>
+<td style="text-align:right">12.97(6)</td>
+<td style="text-align:left">刻度</td>
+</tr>
+<tr>
+<td style="text-align:left">¹⁵²Eu</td>
+<td style="text-align:right">867.380</td>
+<td style="text-align:right">4.243(23)</td>
+<td style="text-align:left">刻度，代码示例</td>
+</tr>
+<tr>
+<td style="text-align:left">¹⁵²Eu</td>
+<td style="text-align:right">1212.948</td>
+<td style="text-align:right">1.416(9)</td>
+<td style="text-align:left">刻度</td>
+</tr>
+<tr>
+<td style="text-align:left">¹⁵²Eu</td>
+<td style="text-align:right">1408.013</td>
+<td style="text-align:right">20.85(8)</td>
+<td style="text-align:left">刻度</td>
 </tr>
 </tbody>
 </table>
-<p>方法的依赖关系是</p>
-<p>$$
-\boxed{
-\begin{aligned}
-\text{calibration-peak fits}
-&amp;\rightarrow E(ch),\ \mathrm{FWHM}(E),\\
-E_\gamma,\ E(ch),\ \mathrm{FWHM}(E)
-&amp;\rightarrow \text{ROI center and width},\\
-\text{ROI summation}
-&amp;\rightarrow N_{\rm net}\rightarrow\varepsilon(E_\gamma).
-\end{aligned}}
-$$</p>
-<p>先由峰拟合建立能量和分辨率刻度，再据此确定各参考线的 ROI。孤立峰的净面积直接由 ROI 计数扣除本底得到。</p>
+<details><summary>对照单核素的参考谱</summary>
+<img alt="¹⁵²Eu 参考谱" src="../calibration_method/152Eu.png?v=lines31" style="width:52%;height:auto"/>
+<img alt="¹³³Ba 参考谱" src="../calibration_method/133Ba.png?v=lines31" style="width:42%;height:auto"/>
+</details>
+<h3 id="%E4%B8%80%E4%B8%AA%E5%B3%B0%E9%87%8C%E5%8F%AF%E8%83%BD%E6%9C%89%E5%87%A0%E6%9D%A1%E8%B0%B1%E7%BA%BF%EF%BC%9F">一个峰里可能有几条谱线？<a class="anchor-link" href="#%E4%B8%80%E4%B8%AA%E5%B3%B0%E9%87%8C%E5%8F%AF%E8%83%BD%E6%9C%89%E5%87%A0%E6%9D%A1%E8%B0%B1%E7%BA%BF%EF%BC%9F">¶</a></h3><p>¹³³Ba 的 79.6142 和 80.9979 keV 两线相隔 1.384 keV。¹⁵²Eu 的 963.390 和 964.079 keV 两线只相隔 0.689 keV。弱线会改变强峰的峰位、宽度和面积。把整个峰区的计数都归给强线，会高估它的效率。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1f9ef339">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%B3%B0%E4%BD%8D%E3%80%81%E5%B3%B0%E5%AE%BD%E4%B8%8E%E5%B1%80%E9%83%A8%E6%9C%AC%E5%BA%95">峰位、峰宽与局部本底<a class="anchor-link" href="#%E5%B3%B0%E4%BD%8D%E3%80%81%E5%B3%B0%E5%AE%BD%E4%B8%8E%E5%B1%80%E9%83%A8%E6%9C%AC%E5%BA%95">¶</a></h2><p>孤立、近似对称的 gamma 峰可先用 Gaussian 描述：</p>
-<p>$$
-s(x)=H\exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right].
-$$</p>
-<p>在较窄的峰区间内，平滑本底可先用直线近似：</p>
-<p>$$
-b(x)=b_0+b_1(x-x_0),\qquad f(x)=s(x)+b(x).
-$$</p>
-<p>先在峰两侧选择不含峰信号的 sidebands，拟合直线，估计 $b_0$、$b_1$ 的初值；再在整个峰区间内同时拟合 Gaussian 和线性本底。此时本底参数也参与拟合。本例使用 binned Poisson likelihood 处理 histogram 计数。</p>
-<p>拟合得到峰位、标准差和半高全宽：</p>
-<p>$$
-\mu,\qquad \sigma,\qquad
-\mathrm{FWHM}=2\sqrt{2\ln2}\,\sigma\simeq2.355\sigma.
-$$</p>
-<p>除 fit status 外，还要检查 Pearson residual</p>
-<p>$$
-r_i=\frac{n_i-\nu_i}{\sqrt{\nu_i}},
-$$</p>
-<p>其中 $n_i$ 是观测计数，$\nu_i$ 是模型给出的期望计数。若 residual 在一段区域内持续偏正或偏负，应检查峰形和本底模型。</p>
-<p>后面的代码以 867.378 keV 峰为例，使用 Gaussian + linear background，并在线性纵坐标下显示峰及两侧本底。</p>
+<figure class="reference-figure" style="max-width:880px;margin:1.1rem auto"><img alt="虚线标出核数据表给出的能量。左图低于最低刻度点，能轴是线性外推，仅用于认峰。" src="reference_overlaps.png?v=lines31" style="width:100%;height:auto"/><figcaption>虚线标出核数据表给出的能量。左图低于最低刻度点，能轴是线性外推，仅用于认峰。</figcaption></figure>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c072c7fa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%AD%A4%E7%AB%8B%E5%B3%B0%E7%9A%84%E9%9D%A2%E7%A7%AF%EF%BC%9AROI-summation">孤立峰的面积：ROI summation<a class="anchor-link" href="#%E5%AD%A4%E7%AB%8B%E5%B3%B0%E7%9A%84%E9%9D%A2%E7%A7%AF%EF%BC%9AROI-summation">¶</a></h2><p>完成刻度后，由参考线能量确定 ROI 中心，由 FWHM 确定窗口宽度：</p>
+<p>混合源中还需检查 ¹³³Ba 的 276.399 keV 附近和 ¹⁵²Eu 的 1112.076 keV 附近，分别有 ¹⁵²Eu 的 275.449 和 1109.174 keV 弱线。若需要分离相邻峰，可按已知能量间距和峰宽关系联合拟合，共用局部本底。无法可靠分离时，可换用其他谱线。上表的单峰示例避开了这几组近邻线。</p>
+<h2 id="2.-%E5%B3%B0%E4%BD%8D%E3%80%81%E5%B3%B0%E5%AE%BD%E5%92%8C%E8%83%BD%E9%87%8F%E5%88%BB%E5%BA%A6">2. 峰位、峰宽和能量刻度<a class="anchor-link" href="#2.-%E5%B3%B0%E4%BD%8D%E3%80%81%E5%B3%B0%E5%AE%BD%E5%92%8C%E8%83%BD%E9%87%8F%E5%88%BB%E5%BA%A6">¶</a></h2><h3 id="%E5%B1%80%E9%83%A8%E5%B3%B0%E6%8B%9F%E5%90%88">局部峰拟合<a class="anchor-link" href="#%E5%B1%80%E9%83%A8%E5%B3%B0%E6%8B%9F%E5%90%88">¶</a></h3><p>以 867.380 keV 峰为例。先在峰的两侧选取没有明显谱峰的区间，估计连续本底。再将峰与本底放在同一拟合区间内，同时调整全部参数。对近似对称的孤立峰，先用高斯峰和线性本底</p>
 <p>$$
-ch_0=E_{\rm cal}^{-1}(E_\gamma),\qquad
-W_{ch}=\frac{\mathrm{FWHM}(E_\gamma)}{
-\left|dE_{\rm cal}/dch\right|_{ch_0}}.
+F(x)=H\exp\!\left[-\frac{(x-\mu)^2}{2\sigma_x^2}\right]+b_0+b_1(x-x_0).
 $$</p>
-<p>本例使用以下 ROI 和 sidebands：</p>
+<p>$\mu$ 是高斯中心，$\sigma_x$ 是以道址为单位的标准差，$H$ 是峰高。计数谱按各道的泊松似然拟合。模型采用每道计数为纵坐标，分道宽度为 $\Delta x$。第 $i$ 道的期望计数和 Pearson 残差为</p>
 <p>$$
-\text{peak ROI}:\quad ch_0-1.5W_{ch}&lt;ch&lt;ch_0+1.5W_{ch},
+\nu_i=\frac{1}{\Delta x}\int_{x_i^-}^{x_i^+} F(x)\,dx,\qquad
+r_i=\frac{n_i-\nu_i}{\sqrt{\nu_i}} .
 $$</p>
-<p>$$
-\text{left sideband}:\quad ch_0-3W_{ch}&lt;ch&lt;ch_0-2W_{ch},
-\qquad
-\text{right sideband}:\quad ch_0+2W_{ch}&lt;ch&lt;ch_0+3W_{ch}.
-$$</p>
-<p>窗口宽度可根据谱形调整，sidebands 应避开邻峰和明显变化的本底。</p>
-<p>设 peak ROI 的 gross counts 为 $G$，左右 sideband 的总计数分别为 $L$、$R$，包含的 bin 数分别为 $m_L$、$m_R$，peak ROI 含 $n$ 个 bins。对关于 peak 对称的窗口，linear continuum 在 peak ROI 下的计数估计为</p>
-<p>$$
-B=\frac{n}{2}\left(\frac{L}{m_L}+\frac{R}{m_R}\right),
-$$</p>
-<p>因此</p>
-<p>$$
-\boxed{N_{\rm net}=G-B.}
-$$</p>
-<p>若三个区域互不重叠，且 bin counts 服从 Poisson statistics，则</p>
-<p>$$
-\boxed{
-u^2(N_{\rm net})=
-G+\left(\frac{n}{2m_L}\right)^2L
-+\left(\frac{n}{2m_R}\right)^2R.
-}
-$$</p>
-<p>第一项来自 peak ROI 的计数涨落，后两项来自用 sidebands 估计本底的计数涨落。</p>
-<p>本作业对孤立峰采用 ROI summation。重叠峰的各自面积不能用单个 ROI 区分，需要多峰拟合。</p>
+<p>先检查拟合状态和协方差，再看残差是否围绕零无规律地散布。若峰的低能侧仍有系统偏差，应检查拖尾、邻峰和本底形状。峰下的台阶若归入本底，计算净峰面积时要扣掉。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e42075f4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%83%BD%E9%87%8F%E3%80%81%E5%88%86%E8%BE%A8%E7%8E%87%E4%B8%8E%E6%95%88%E7%8E%87%E5%88%BB%E5%BA%A6">能量、分辨率与效率刻度<a class="anchor-link" href="#%E8%83%BD%E9%87%8F%E3%80%81%E5%88%86%E8%BE%A8%E7%8E%87%E4%B8%8E%E6%95%88%E7%8E%87%E5%88%BB%E5%BA%A6">¶</a></h2><h3 id="%E8%83%BD%E9%87%8F%E5%88%BB%E5%BA%A6">能量刻度<a class="anchor-link" href="#%E8%83%BD%E9%87%8F%E5%88%BB%E5%BA%A6">¶</a></h3><p>用各参考线的 centroid $ch_i$ 与已知能量 $E_i$ 拟合</p>
-<p>$$E(ch)=a_0+a_1ch.$$</p>
-<p>先由两个相隔较远、指认可靠的 peak 建立粗略线性关系，再据此定位其余参考线。最终用 calibration residual</p>
-<p>$$\Delta E_i=E_{i,\mathrm{ref}}-E_{\mathrm{cal}}(ch_i)$$</p>
-<p>检查刻度；只有 residual 呈现系统曲率时才考虑加入 $a_2ch^2$。把刻度应用到完整 histogram 后，变换前后的总计数应保持一致。</p>
-<h3 id="%E8%83%BD%E9%87%8F%E5%88%86%E8%BE%A8%E7%8E%87">能量分辨率<a class="anchor-link" href="#%E8%83%BD%E9%87%8F%E5%88%86%E8%BE%A8%E7%8E%87">¶</a></h3><p>由能量刻度的局部斜率把 channel 上的 width 换算为</p>
-<p>$$
-FWHM(E)=2\sqrt{2\ln2}\left|\frac{dE}{dch}\right|\sigma_{ch}
-\approx2.355\left|\frac{dE}{dch}\right|\sigma_{ch}.
-$$</p>
-<p>Gaussian peak 满足 $FWHM=2.355\sigma_E$，因此 FWHM 与 $\sigma_E$ 具有相同的能量依赖。如果载流子数目的统计涨落占主导，则 $\sigma_E^2\propto E$，从而 $\sigma_E$ 和 FWHM 均正比于 $\sqrt{E}$。</p>
-<p>实际 HPGe 还包含电子学噪声和电荷收集等贡献，这些近似独立的贡献在方差层面相加，因此常用</p>
-<p>$$FWHM(E)=\sqrt{A+BE+CE^2}$$</p>
-<p>其中 $A$、$BE$ 和 $CE^2$ 分别概括电子学噪声、载流子统计和随能量增长的电荷收集等贡献。当 $BE$ 项占主导时，公式回到 $FWHM\propto\sqrt{E}$；完整曲线在有限能区内可能外观上接近直线，但这不是 FWHM 的一般线性规律。得到的 $FWHM(E)$ 既描述探测器分辨率，也可作为全谱选取 peak ROI 与 sidebands 的自然尺度。</p>
-<p><img alt="a typical HPGe resolution curve" src="../calibration_method/width.png" style="max-width:38%;"/></p>
+<figure class="reference-figure" style="max-width:880px;margin:1.1rem auto"><img alt="1408.013 keV 峰。加入低能拖尾后，低能一侧的残差减小，高斯中心移动约 0.14 keV。残差仍有结构。" src="reference_peak_shape.png?v=lines31" style="width:100%;height:auto"/><figcaption>1408.013 keV 峰。加入低能拖尾后，低能一侧的残差减小，高斯中心移动约 0.14 keV。残差仍有结构。</figcaption></figure>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7993d8bf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-06">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Full-energy-peak-efficiency">Full-energy peak efficiency<a class="anchor-link" href="#Full-energy-peak-efficiency">¶</a></h3><p>把参考活度 $A_0$ 从日期 $t_0$ 修正到测量日期 $t$：</p>
+<p>实际分析会针对峰区选择模型。<a href="https://www.ortec-online.com/-/media/ametekortec/manuals/a/a66-mnl.pdf?la=en&amp;revision=dd63bfec-f5cd-4579-8201-e81a52f7fb78">GammaVision 手册第 5、6 章</a>介绍了不同本底及单峰、多重峰的处理。<a href="https://arxiv.org/pdf/2208.03424#page=5">MAJORANA 的 HPGe 分析</a>给出了含低能拖尾和台阶项的峰形实例。本作业保留简单模型，利用残差判断它能达到的精度。</p>
+<h3 id="%E8%83%BD%E9%87%8F%E5%88%BB%E5%BA%A6">能量刻度<a class="anchor-link" href="#%E8%83%BD%E9%87%8F%E5%88%BB%E5%BA%A6">¶</a></h3><p>用已确认的谱线能量与峰位拟合 $E(x)=a_0+a_1x$。画出每条线的残差 $\delta E_i=E_{\gamma,i}-E(\mu_i)$。若残差随能量有系统弯曲，再加入 $a_2x^2$，用未参与拟合的谱线检查预测值。</p>
+<p>将道谱换成能谱时，对每个分道的左右边界作 $x\to E(x)$ 变换，保留该道的计数和误差。分别核对普通分道及上下溢计数。非线性刻度会使能量分道宽度随能量变化。</p>
+<h3 id="%E8%83%BD%E9%87%8F%E5%88%86%E8%BE%A8%E7%8E%87">能量分辨率<a class="anchor-link" href="#%E8%83%BD%E9%87%8F%E5%88%86%E8%BE%A8%E7%8E%87">¶</a></h3><p>对高斯峰，用峰位处的刻度斜率换算半高全宽，得到绝对宽度 $W$ 和相对能量分辨率 $R$。</p>
 <p>$$
-A(t)=A_0\,2^{-(t-t_0)/T_{1/2}}.
+W_i=2\sqrt{2\ln2}\,\left|E'(\mu_i)\right|\sigma_{x,i},
+\qquad R_i=\frac{W_i}{E_{\gamma,i}}\times100\%.
 $$</p>
-<p>对每条已知参考线，由最终刻度确定 ROI 并扣除局域本底，再用 net peak area 计算</p>
+<p>用经验式描述 $W$ 随能量的变化。取 $u=E/(1000\,\mathrm{keV})$，$W$ 以 keV 表示。</p>
 <p>$$
-\boxed{
-\varepsilon(E_\gamma)=
-\frac{N_{\rm net}}{A(t)P_\gamma t_{\rm live}}.
-}
+W(E)=\sqrt{A+Bu+Cu^2}.
 $$</p>
-<p>若输入量相互独立，且 live time 的误差可忽略，单个效率点的相对误差为</p>
+<p>常数项、一次项和二次项可分别描述电子学噪声、载流子统计涨落和随能量成比例的幅度展宽。合并谱还受晶体间增益差异及 add-back 的影响，单凭这条曲线不能分离各项来源。若载流子统计涨落占主导，则 $W^2$ 近似正比于 $E$。</p>
+<h2 id="3.-%E5%87%80%E5%B3%B0%E9%9D%A2%E7%A7%AF%E5%92%8C%E5%85%A8%E8%83%BD%E5%B3%B0%E6%95%88%E7%8E%87">3. 净峰面积和全能峰效率<a class="anchor-link" href="#3.-%E5%87%80%E5%B3%B0%E9%9D%A2%E7%A7%AF%E5%92%8C%E5%85%A8%E8%83%BD%E5%B3%B0%E6%95%88%E7%8E%87">¶</a></h2><h3 id="%E9%80%89%E5%8F%96%E5%B3%B0%E5%8C%BA%E4%B8%8E%E6%9C%AC%E5%BA%95%E5%8C%BA">选取峰区与本底区<a class="anchor-link" href="#%E9%80%89%E5%8F%96%E5%B3%B0%E5%8C%BA%E4%B8%8E%E6%9C%AC%E5%BA%95%E5%8C%BA">¶</a></h3><p>对每条孤立谱线，用能量刻度确定峰区中心，用分辨率曲线估算峰宽占几个分道。</p>
 <p>$$
+x_c=E^{-1}(E_\gamma),\qquad
+w=\frac{W(E_\gamma)}{|E'(x_c)|\,\Delta x}.
+$$</p>
+<p>以包含 $x_c$ 的分道 $k$ 为中心，取左右对称的峰区和两个本底区。示例取 $a=\lfloor1.5w\rfloor$、$b=\lceil2w\rceil$、$c=\lfloor3w\rfloor$。各区间都包含端点。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">区间</th>
+<th style="text-align:left">分道编号</th>
+<th style="text-align:left">计数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">左本底区</td>
+<td style="text-align:left">$k-c$ 到 $k-b$</td>
+<td style="text-align:left">$L$</td>
+</tr>
+<tr>
+<td style="text-align:left">峰区（ROI）</td>
+<td style="text-align:left">$k-a$ 到 $k+a$</td>
+<td style="text-align:left">$G$</td>
+</tr>
+<tr>
+<td style="text-align:left">右本底区</td>
+<td style="text-align:left">$k+b$ 到 $k+c$</td>
+<td style="text-align:left">$U$</td>
+</tr>
+</tbody>
+</table>
+<p>对于局部线性本底和对称的等宽分道，用两个本底区的平均每道计数估算峰下本底。固定各区间，将三组计数视为独立泊松变量，可得</p>
+<p>$$
+\alpha=\frac{2a+1}{2(c-b+1)},\quad
+B=\alpha(L+U),\quad N_{\mathrm{net}}=G-B ,
+$$</p>
+<p>$$
+u_{\mathrm{stat}}(N_{\mathrm{net}})=\sqrt{G+\alpha^2(L+U)}.
+$$</p>
+<p>选择窗口时要查看本底区是否含有峰尾或邻峰。若移动本底区导致左右不对称，应按两侧的平均道址和平均计数插值估计本底。改变峰区宽度可以检查截断峰尾带来的影响，上式只包含计数涨落。</p>
+<h3 id="%E6%B4%BB%E5%BA%A6%E4%BF%AE%E6%AD%A3%E4%B8%8E%E6%95%88%E7%8E%87">活度修正与效率<a class="anchor-link" href="#%E6%B4%BB%E5%BA%A6%E4%BF%AE%E6%AD%A3%E4%B8%8E%E6%95%88%E7%8E%87">¶</a></h3><p>参考日期为 1998 年 1 月 1 日。到测量开始时已过 5 522 天。核数据与上表取自同一来源。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">核素</th>
+<th style="text-align:right">参考活度</th>
+<th style="text-align:right">半衰期 (年)</th>
+<th style="text-align:right">测量开始时的活度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">¹⁵²Eu</td>
+<td style="text-align:right">40.9 kBq（5%）</td>
+<td style="text-align:right">13.522(16)</td>
+<td style="text-align:right">18.84 kBq</td>
+</tr>
+<tr>
+<td style="text-align:left">¹³³Ba</td>
+<td style="text-align:right">42.2 kBq（3%）</td>
+<td style="text-align:right">10.539(6)</td>
+<td style="text-align:right">15.61 kBq</td>
+</tr>
+</tbody>
+</table>
+<p>测量期间的活度变化可忽略。以 Bq 和秒为单位，发射光子数按 $A(t)P_\gamma t_{\mathrm{live}}$ 估算。</p>
+<p>$$
+A(t)=A_{\mathrm{ref}}\,2^{-\Delta t/T_{1/2}},\qquad
+\varepsilon_{\mathrm{app}}(E_\gamma)=\frac{N_{\mathrm{net}}}{A(t)\,P_\gamma\,t_{\mathrm{live}}} .
+$$</p>
+<p>文件只提供合并谱。计算中把题给的 7 442 s 当作活时间。实验中应核对采集记录。如果给出的是实时间，还需确定活时间或相应的死时间修正，避免重复校正。</p>
+<p>同一光子在多个晶体中沉积的能量可以通过 add-back 恢复。一次级联发出的不同光子也可能同时被记录，使计数移出或移入某个峰，这是真符合相加。这里没有校正真符合相加及源封装等衰减，所得为该测量条件下的<strong>表观全能峰效率</strong>。</p>
+<p>在参考能区内用经验函数描述效率，令 $z=\ln(E/100\,\mathrm{keV})$。</p>
+<p>$$
+\varepsilon_{\mathrm{fit}}(E)=
+\exp\!\left[p_0+p_1z+p_2z^2-p_3(100\,\mathrm{keV}/E)^3\right],\quad p_3\ge0.
+$$</p>
+<p>相对残差取 $100(\varepsilon_{\mathrm{app}}/\varepsilon_{\mathrm{fit}}-1)\%$。若净面积、发射概率与活度相互独立，忽略活时间不确定度，单个效率点满足</p>
+<p>$
 \left(\frac{u_\varepsilon}{\varepsilon}\right)^2=
-\left(\frac{u_N}{N_{\rm net}}\right)^2+
-\left(\frac{u_A}{A(t)}\right)^2+
-\left(\frac{u_P}{P_\gamma}\right)^2.
-$$</p>
-<p>同一标准源的活度误差会同时移动该源的全部 efficiency 点，是相关的 normalization uncertainty，不是彼此独立的 point-to-point fluctuation。</p>
-<p>若尚未修正 dead time、true-coincidence summing、源几何、衰减与自吸收，这里得到的是该测量设置下的 apparent full-energy peak efficiency。实例暂把题目给出的 7442 s 作为 $t_{\rm live}$；若采集记录区分 real time 与 live time，应使用 live time。</p>
-<p>HPGe 的 efficiency 在低能端会因端帽、死层和源封装材料的吸收而下降，在中间能区达到最大值后再随能量升高而下降。令</p>
-<p>$$u=\ln\!\left(\frac{E}{100\ \mathrm{keV}}\right),$$</p>
-<p>本作业采用经验函数</p>
-<p>$$
-\varepsilon(E)=\exp\!\left[
-p_0+p_1u+p_2u^2-p_3\left(\frac{100\ \mathrm{keV}}{E}\right)^3
-\right],\qquad p_3\ge0.
-$$</p>
-<p>效率图的横、纵坐标均采用线性刻度，并检查相对 residual。本数据最低参考能量为 81 keV，更低能区没有刻度点约束。</p>
-<p><img alt="a typical HPGe full-energy peak efficiency curve" src="../calibration_method/eff.png" style="max-width:38%;"/></p>
+\left(\frac{u_N}{N_{\mathrm{net}}}\right)^2+
+\left(\frac{u_P}{P_\gamma}\right)^2+
+\left(\frac{u_A}{A(t)}\right)^2.
+$</p>
+<p>同一源的活度误差会使该源各点一起升降。拟合时需要考虑这种相关性。示例将共同的活度误差与逐点误差分开，使用源证书上的百分数前应确认其覆盖因子。</p>
+<details><summary>典型 HPGe 峰宽与效率曲线（供对照）</summary>
+<img alt="峰宽曲线示例" src="../calibration_method/width.png?v=lines31" style="width:45%;height:auto"/>
+<img alt="全能峰效率曲线示例" src="../calibration_method/eff.png?v=lines31" style="width:45%;height:auto"/>
+</details>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fbb10521">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-07">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%BF%9B%E9%98%B6%EF%BC%9A%E5%A4%8D%E6%9D%82%E6%9C%AC%E5%BA%95%E4%B8%8E%E9%87%8D%E5%8F%A0%E5%B3%B0">进阶：复杂本底与重叠峰<a class="anchor-link" href="#%E8%BF%9B%E9%98%B6%EF%BC%9A%E5%A4%8D%E6%9D%82%E6%9C%AC%E5%BA%95%E4%B8%8E%E9%87%8D%E5%8F%A0%E5%B3%B0">¶</a></h2><p>linear background 只是在窄区间内对 smooth continuum 的一阶近似。实际 gamma spectrum 还可能包含 Compton continuum 或 edge、邻近 peak、低能 tail 和电子学响应。</p>
-<ul>
-<li>若 peak 前后的 background level 存在明显 step，可在 linear term 上加入 $\frac{S}{2}\operatorname{erfc}[(x-\mu)/(\sqrt2\sigma)]$；只有 residual 明显改善时才需要增加参数。本数据的 1408 keV peak 试算没有得到实质改善，因此主分析仍采用 linear background。</li>
-<li>非 Gaussian peak 可在响应函数中加入 low-energy tail。</li>
-</ul>
-<p><a href="https://www.ortec-online.com/-/media/ametekortec/manuals/a/a66-mnl.pdf?la=en">ORTEC GammaVision 用户手册</a>以 straight-line background 作为基本 ROI/singlet 处理，并在谱形需要时提供 stepped 或 parabolic background。<a href="https://wulixb.iphy.ac.cn/pdf-content/10.7498/aps.73.20231980.pdf">肖石良等（2024）</a>对更复杂的在线 gamma spectrum 分别加入低能 tail、<code>erfc</code> step、polynomial background 和 Compton-edge response；单个 <code>erfc</code> 项不能解释所有本底结构。</p>
-<h3 id="Multiplet">Multiplet<a class="anchor-link" href="#Multiplet">¶</a></h3><p>多个峰重叠时，可把整个区域的计数密度写为</p>
-<p>$$
-f(x)=b(x)+\sum_k N_k p_k(x),\qquad \int p_k(x)\,dx=1,
-$$</p>
-<p>对每个 bin 积分得到期望计数后进行拟合，此时 $N_k$ 表示第 $k$ 个峰的面积。$C$ 是拟合返回的参数 covariance matrix，单个面积误差为 $u(N_k)=\sqrt{C_{kk}}$，即该面积参数的拟合误差；计算总面积或强度比时还要保留非对角项 $C_{ij}$。若两个面积高度相关，说明各峰强度不易分别确定。已知能量和 $\mathrm{FWHM}(E)$ 可用于约束峰位和峰宽。</p>
-<h3 id="%E7%BB%99%E5%AE%9A%E8%83%BD%E9%87%8F%E5%A4%84%E7%9A%84%E6%95%88%E7%8E%87%E6%9B%B2%E7%BA%BF%E8%AF%AF%E5%B7%AE">给定能量处的效率曲线误差<a class="anchor-link" href="#%E7%BB%99%E5%AE%9A%E8%83%BD%E9%87%8F%E5%A4%84%E7%9A%84%E6%95%88%E7%8E%87%E6%9B%B2%E7%BA%BF%E8%AF%AF%E5%B7%AE">¶</a></h3><p>给定能量处的效率曲线误差由拟合参数的 covariance 传播得到。计算方法见<a href="../../chapt2/linearfit_error%20band.html">加权拟合与拟合结果的误差传播</a>。本例曲线拟合的权重未计入活度的相关误差，因此该误差还不包含活度归一化和模型选择的影响。</p>
+<h2 id="4.-%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B">4. 代码示例<a class="anchor-link" href="#4.-%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B">¶</a></h2><p>以下各段按顺序运行，用 ¹⁵²Eu 的 867.380 keV 峰说明分析过程。在运行目录中放置 <code>gamma.root</code>。</p>
+<h3 id="%E8%AF%BB%E5%8F%96%E9%81%93%E8%B0%B1">读取道谱<a class="anchor-link" href="#%E8%AF%BB%E5%8F%96%E9%81%93%E8%B0%B1">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=94256ec6">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E4%BD%9C%E4%B8%9A%E8%A6%81%E6%B1%82">作业要求<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A%E8%A6%81%E6%B1%82">¶</a></h2><ol>
-<li>对照标准源谱线，在完整能谱中指认参考峰。用 Gaussian + linear background 拟合孤立峰，提取峰位、$\sigma$ 和 FWHM，并检查 residual。</li>
-<li>用峰位与已知能量建立线性能量刻度；若残差有系统曲率，再比较二次函数。将选定刻度应用到完整能谱，检查总计数是否保持不变。</li>
-<li>将各峰的宽度换算为 keV，绘制 FWHM–$E_\gamma$ 曲线，用 $\sqrt{A+BE+CE^2}$ 拟合并检查 residual。</li>
-<li>由能量与分辨率刻度确定各参考线的 ROI，扣除本底得到净峰面积及其计数误差。修正标准源活度后，计算 apparent full-energy peak efficiency，绘制效率曲线与相对 residual；横纵坐标均使用线性刻度。</li>
-</ol>
-<p>进度对应第 3 章。</p>
-<h2 id="%E5%AE%9E%E4%BE%8B%E4%BB%A3%E7%A0%81">实例代码<a class="anchor-link" href="#%E5%AE%9E%E4%BE%8B%E4%BB%A3%E7%A0%81">¶</a></h2><p>以下用 867.378 keV 峰分步说明峰位、峰宽和净面积的提取。先拟合峰位与峰宽；完成能量和分辨率刻度后，再用刻度曲线确定 ROI 并求净面积。批量处理参考线的代码见<a href="../code/HpGe_gamma_calibration_code.html">完整实例</a>。</p>
-</div>
-</div>
-</div>
-</div>
-
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f16d0a77">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E8%AF%BB%E5%8F%96%E5%B9%B6%E6%9F%A5%E7%9C%8B%E8%83%BD%E8%B0%B1">读取并查看能谱<a class="anchor-link" href="#%E8%AF%BB%E5%8F%96%E5%B9%B6%E6%9F%A5%E7%9C%8B%E8%83%BD%E8%B0%B1">¶</a></h3><p>先打开文件并取得 <code>h0</code>。<code>%jsroot on</code>（PyROOT）和 <code>//%jsroot on</code>（ROOT C++）开启 notebook 中的交互式图形。完整谱使用对数纵坐标，以便同时观察强峰与弱峰。</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b1b6b64">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-08">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8114,30 +8097,27 @@ $$</p>
 <span>Code language:</span>
 <button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
 <button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
-</div><div class="pyroot-code-marker"></div>
-<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">ROOT</span>
-
-<span class="o">%</span><span class="n">jsroot</span> <span class="n">on</span>
-<span class="n">ROOT</span><span class="o">.</span><span class="n">gStyle</span><span class="o">.</span><span class="n">SetOptStat</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-
-<span class="c1"># TFile.Open 打开 ROOT 文件；Get 取得其中名为 h0 的 histogram。</span>
-<span class="n">input_file</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TFile</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="s2">"gamma.root"</span><span class="p">,</span> <span class="s2">"READ"</span><span class="p">)</span>
-<span class="n">h0</span> <span class="o">=</span> <span class="n">input_file</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s2">"h0"</span><span class="p">)</span>
-
-<span class="n">c_spectrum</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"c_spectrum_py"</span><span class="p">,</span> <span class="s2">"h0"</span><span class="p">,</span> <span class="mi">850</span><span class="p">,</span> <span class="mi">480</span><span class="p">)</span>
-<span class="n">c_spectrum</span><span class="o">.</span><span class="n">SetLogy</span><span class="p">()</span>
-<span class="n">h0</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">"^</span><span class="si">{152}</span><span class="s2">Eu + ^</span><span class="si">{133}</span><span class="s2">Ba spectrum;channel;counts / bin"</span><span class="p">)</span>
-<span class="n">h0</span><span class="o">.</span><span class="n">GetXaxis</span><span class="p">()</span><span class="o">.</span><span class="n">SetRangeUser</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">1300</span><span class="p">)</span>
-<span class="n">h0</span><span class="o">.</span><span class="n">SetMinimum</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
-<span class="n">h0</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"hist"</span><span class="p">)</span>
-<span class="n">c_spectrum</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
-<span class="n">c_spectrum</span><span class="o">.</span><span class="n">SaveAs</span><span class="p">(</span><span class="s2">"standard_source_spectrum.png"</span><span class="p">)</span>
+</div>
+<div class="pyroot-code-marker"></div>
+<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ROOT</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">R</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">array</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span>
+<span class="n">R</span><span class="o">.</span><span class="n">gStyle</span><span class="o">.</span><span class="n">SetOptStat</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">TFile</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="s2">"gamma.root"</span><span class="p">)</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s2">"h0"</span><span class="p">)</span>
+<span class="n">nbins</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">GetNbinsX</span><span class="p">()</span>
+<span class="n">dx</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">GetBinWidth</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">nbins</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">h</span><span class="o">.</span><span class="n">Integral</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nbins</span><span class="p">),</span> <span class="n">h</span><span class="o">.</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">nbins</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"raw"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">990</span><span class="p">,</span> <span class="mi">445</span><span class="p">)</span>
+<span class="n">raw</span><span class="o">.</span><span class="n">SetLogy</span><span class="p">()</span>
+<span class="n">h</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">"EURICA  |  ^</span><span class="si">{152}</span><span class="s2">Eu + ^</span><span class="si">{133}</span><span class="s2">Ba;Channel;Counts / bin"</span><span class="p">)</span>
+<span class="n">h</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"hist"</span><span class="p">)</span>
+<span class="n">raw</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=488dd2dc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=raw">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8145,79 +8125,49 @@ $$</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-c++"><pre><span></span><span class="c1">//%jsroot on</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"TCanvas.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"TFile.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"TF1.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"TFitResultPtr.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"TGraph.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"TGraphErrors.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"TH1.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"TLine.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"TStyle.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
+<div class="highlight hl-c++"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TFile.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TH1.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TGraphErrors.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TCanvas.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TF1.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TFitResult.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TStyle.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TString.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iomanip&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
-
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdexcept&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
 <span class="n">gStyle</span><span class="o">-&gt;</span><span class="n">SetOptStat</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-
-<span class="c1">// TFile::Open 打开 ROOT 文件；Get 取得其中名为 h0 的 histogram。</span>
-<span class="k">auto</span><span class="w"> </span><span class="n">inputFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TFile</span><span class="o">::</span><span class="n">Open</span><span class="p">(</span><span class="s">"gamma.root"</span><span class="p">,</span><span class="w"> </span><span class="s">"READ"</span><span class="p">);</span>
-<span class="k">auto</span><span class="w"> </span><span class="n">h0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">dynamic_cast</span><span class="o">&lt;</span><span class="n">TH1</span><span class="o">*&gt;</span><span class="p">(</span><span class="n">inputFile</span><span class="o">-&gt;</span><span class="n">Get</span><span class="p">(</span><span class="s">"h0"</span><span class="p">));</span>
-
-<span class="k">auto</span><span class="w"> </span><span class="n">cSpectrum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TCanvas</span><span class="p">(</span><span class="s">"cSpectrum"</span><span class="p">,</span><span class="w"> </span><span class="s">"h0"</span><span class="p">,</span><span class="w"> </span><span class="mi">850</span><span class="p">,</span><span class="w"> </span><span class="mi">480</span><span class="p">);</span>
-<span class="n">cSpectrum</span><span class="o">-&gt;</span><span class="n">SetLogy</span><span class="p">();</span>
-<span class="n">h0</span><span class="o">-&gt;</span><span class="n">SetTitle</span><span class="p">(</span><span class="s">"^{152}Eu + ^{133}Ba spectrum;channel;counts / bin"</span><span class="p">);</span>
-<span class="n">h0</span><span class="o">-&gt;</span><span class="n">GetXaxis</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">SetRangeUser</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">1300</span><span class="p">);</span>
-<span class="n">h0</span><span class="o">-&gt;</span><span class="n">SetMinimum</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span>
-<span class="n">h0</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"hist"</span><span class="p">);</span>
-<span class="n">cSpectrum</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">();</span>
-<span class="n">cSpectrum</span><span class="o">-&gt;</span><span class="n">SaveAs</span><span class="p">(</span><span class="s">"standard_source_spectrum.png"</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">file31</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TFile</span><span class="o">::</span><span class="n">Open</span><span class="p">(</span><span class="s">"gamma.root"</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">file31</span><span class="o">-&gt;</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">TH1</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"h0"</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">nbins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">GetNbinsX</span><span class="p">();</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">GetBinWidth</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %.2f %.0f %.0f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">nbins</span><span class="p">,</span><span class="n">dx</span><span class="p">,</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">Integral</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">nbins</span><span class="p">),</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">nbins</span><span class="o">+</span><span class="mi">1</span><span class="p">));</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TCanvas</span><span class="p">(</span><span class="s">"raw"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="mi">990</span><span class="p">,</span><span class="w"> </span><span class="mi">445</span><span class="p">);</span>
+<span class="n">raw</span><span class="o">-&gt;</span><span class="n">SetLogy</span><span class="p">();</span>
+<span class="n">h</span><span class="o">-&gt;</span><span class="n">SetTitle</span><span class="p">(</span><span class="s">"EURICA  |  ^{152}Eu + ^{133}Ba;Channel;Counts / bin"</span><span class="p">);</span>
+<span class="n">h</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"hist"</span><span class="p">);</span>
+<span class="n">raw</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">();</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d989837e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><img alt="code-generated standard-source spectrum" src="standard_source_spectrum.png" style="max-width:58%;"/></p>
+<h3 id="%E7%94%A8%E4%B8%A4%E4%BE%A7%E6%9C%AC%E5%BA%95%E4%BC%B0%E8%AE%A1%E5%88%9D%E5%80%BC">用两侧本底估计初值<a class="anchor-link" href="#%E7%94%A8%E4%B8%A4%E4%BE%A7%E6%9C%AC%E5%BA%95%E4%BC%B0%E8%AE%A1%E5%88%9D%E5%80%BC">¶</a></h3><p>选择 $756.6\le x\le768.6$，暂时排除距估计峰位 762.6 不超过 3.0 的中心区。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8aa1e63d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5%EF%BC%9A%E6%8B%9F%E5%90%88-867.378-keV-%E5%B3%B0">第一阶段：拟合 867.378 keV 峰<a class="anchor-link" href="#%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5%EF%BC%9A%E6%8B%9F%E5%90%88-867.378-keV-%E5%B3%B0">¶</a></h3><p>多参数 fit 从给定初值开始搜索。初值偏离数据太远时，minimizer 可能进入错误的 local minimum 或不能稳定收敛。可以先从谱图估计参数量级，再让拟合确定参数。下图说明不同初值可能影响搜索路径。</p>
-<p><img alt="local and global minima in a fit objective" src="../code/minimum.png" style="max-width:38%;"/></p>
-<p>先查看峰及两侧本底。左右 sidebands 的直线拟合给出 $b_0$ 与 slope 的初值；峰顶计数减去本底可估计峰高 $H$，峰的位置和宽度可估计 $\mu$、$\sigma$。用 parameter limits 限定峰高、宽度等参数的物理范围。</p>
-<p>本例会用到 <code>SetParameter</code> 设置初值、<code>SetParLimits</code> 设置允许范围、<code>GetParameter</code> / <code>GetParError</code> 读取结果，以及 <code>Integral</code> 计算每个 bin 的模型期望。</p>
-<p>fit option <code>LIRSQN</code> 中，<code>L</code> 选择 binned Poisson likelihood，<code>I</code> 使用函数在每个 bin 内的平均值，即积分除以 bin 宽，<code>R</code> 使用 <code>TF1</code> 的局部范围，<code>S</code> 返回参数误差、covariance 等完整拟合结果，<code>Q</code> 关闭详细输出，<code>N</code> 不自动把函数附着到 histogram 或绘图。</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0b98ea20">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="%E5%85%88%E6%8B%9F%E5%90%88-sidebands">先拟合 sidebands<a class="anchor-link" href="#%E5%85%88%E6%8B%9F%E5%90%88-sidebands">¶</a></h4><p>先排除峰所在的区间，用左右 sidebands 拟合直线，给下一步的峰与本底联合拟合提供初值。</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=303f3dca">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8227,29 +8177,27 @@ $$</p>
 <span>Code language:</span>
 <button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
 <button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
-</div><div class="pyroot-code-marker"></div>
-<div class="highlight"><pre><span></span><span class="n">xmin867</span><span class="p">,</span> <span class="n">xmax867</span> <span class="o">=</span> <span class="mf">756.7</span><span class="p">,</span> <span class="mf">768.7</span>
-<span class="n">sideband_graph867</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TGraphErrors</span><span class="p">()</span>
-<span class="n">point</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">bin_number</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xmin867</span><span class="p">),</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xmax867</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">GetBinCenter</span><span class="p">(</span><span class="n">bin_number</span><span class="p">)</span>
-    <span class="k">if</span> <span class="mf">759.7</span> <span class="o">&lt;</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mf">765.7</span><span class="p">:</span>       <span class="c1"># exclude the visible peak</span>
-        <span class="k">continue</span>
-    <span class="n">count</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">bin_number</span><span class="p">)</span>
-    <span class="n">sideband_graph867</span><span class="o">.</span><span class="n">SetPoint</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
-    <span class="n">sideband_graph867</span><span class="o">.</span><span class="n">SetPointError</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)))</span>
-    <span class="n">point</span> <span class="o">+=</span> <span class="mi">1</span>
-
-<span class="n">background_seed867</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span>
-    <span class="s2">"background_seed867_py"</span><span class="p">,</span> <span class="s2">"[0]+[1]*(x-762.7)"</span><span class="p">,</span> <span class="n">xmin867</span><span class="p">,</span> <span class="n">xmax867</span>
-<span class="p">)</span>
-<span class="n">background_seed867</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="mf">5.8e3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
-<span class="n">sideband_graph867</span><span class="o">.</span><span class="n">Fit</span><span class="p">(</span><span class="n">background_seed867</span><span class="p">,</span> <span class="s2">"RQN"</span><span class="p">)</span>
+</div>
+<div class="pyroot-code-marker"></div>
+<div class="highlight"><pre><span></span><span class="n">x0</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="mf">762.6</span><span class="p">,</span> <span class="mf">756.6</span><span class="p">,</span> <span class="mf">768.6</span>
+<span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">lo</span><span class="o">+</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span> <span class="n">h</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">hi</span><span class="o">-</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">side</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">TGraphErrors</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">GetBinCenter</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">h</span><span class="o">.</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">x0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">3.0</span><span class="p">:</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">side</span><span class="o">.</span><span class="n">GetN</span><span class="p">()</span>
+        <span class="n">side</span><span class="o">.</span><span class="n">SetPoint</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">side</span><span class="o">.</span><span class="n">SetPointError</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+<span class="n">line</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"line"</span><span class="p">,</span> <span class="s2">"[0]+[1]*(x-762.6)"</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
+<span class="n">seed</span> <span class="o">=</span> <span class="n">side</span><span class="o">.</span><span class="n">Fit</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="s2">"QRSN"</span><span class="p">)</span>
+<span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">seed</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"sidebands"</span><span class="p">)</span>
+<span class="n">b0</span><span class="p">,</span> <span class="n">b1</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">line</span><span class="o">.</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=64ce49da">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bg">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8257,53 +8205,49 @@ $$</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-c++"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">xmin867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">756.7</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">xmax867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">768.7</span><span class="p">;</span>
-<span class="k">auto</span><span class="w"> </span><span class="n">sidebandGraph867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TGraphErrors</span><span class="p">();</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">sidebandPoint867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">bin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xmin867</span><span class="p">);</span><span class="w"> </span><span class="n">bin</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xmax867</span><span class="p">);</span><span class="w"> </span><span class="o">++</span><span class="n">bin</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">GetBinCenter</span><span class="p">(</span><span class="n">bin</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">759.7</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">765.7</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="w">  </span><span class="c1">// exclude the visible peak</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">bin</span><span class="p">);</span>
-<span class="w">    </span><span class="n">sidebandGraph867</span><span class="o">-&gt;</span><span class="n">SetPoint</span><span class="p">(</span><span class="n">sidebandPoint867</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
-<span class="w">    </span><span class="n">sidebandGraph867</span><span class="o">-&gt;</span><span class="n">SetPointError</span><span class="p">(</span>
-<span class="w">        </span><span class="n">sidebandPoint867</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)));</span>
-<span class="w">    </span><span class="o">++</span><span class="n">sidebandPoint867</span><span class="p">;</span>
+<div class="highlight hl-c++"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">x0</span><span class="o">=</span><span class="mf">762.6</span><span class="p">,</span><span class="w"> </span><span class="n">lo</span><span class="o">=</span><span class="mf">756.6</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="o">=</span><span class="mf">768.6</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">first</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">lo</span><span class="o">+</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">last</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">hi</span><span class="o">-</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">side</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">TGraphErrors</span><span class="p">();</span>
+<span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="o">=</span><span class="n">first</span><span class="p">;</span><span class="n">k</span><span class="o">&lt;=</span><span class="n">last</span><span class="p">;</span><span class="o">++</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">GetBinCenter</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">k</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">x0</span><span class="p">)</span><span class="o">&lt;=</span><span class="mf">3.</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="n">side</span><span class="o">-&gt;</span><span class="n">GetN</span><span class="p">();</span>
+<span class="w">    </span><span class="n">side</span><span class="o">-&gt;</span><span class="n">SetPoint</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="n">side</span><span class="o">-&gt;</span><span class="n">SetPointError</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">));</span>
 <span class="p">}</span>
-
-<span class="k">auto</span><span class="w"> </span><span class="n">backgroundSeed867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TF1</span><span class="p">(</span>
-<span class="w">    </span><span class="s">"backgroundSeed867"</span><span class="p">,</span><span class="w"> </span><span class="s">"[0]+[1]*(x-762.7)"</span><span class="p">,</span><span class="w"> </span><span class="n">xmin867</span><span class="p">,</span><span class="w"> </span><span class="n">xmax867</span><span class="p">);</span>
-<span class="n">backgroundSeed867</span><span class="o">-&gt;</span><span class="n">SetParameters</span><span class="p">(</span><span class="mf">5.8e3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
-<span class="n">sidebandGraph867</span><span class="o">-&gt;</span><span class="n">Fit</span><span class="p">(</span><span class="n">backgroundSeed867</span><span class="p">,</span><span class="w"> </span><span class="s">"RQN"</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">line</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">TF1</span><span class="p">(</span><span class="s">"line"</span><span class="p">,</span><span class="s">"[0]+[1]*(x-762.6)"</span><span class="p">,</span><span class="n">lo</span><span class="p">,</span><span class="n">hi</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">seed</span><span class="o">=</span><span class="n">side</span><span class="o">-&gt;</span><span class="n">Fit</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="s">"QRSN"</span><span class="p">);</span>
+<span class="k">if</span><span class="p">(</span><span class="kt">int</span><span class="p">(</span><span class="n">seed</span><span class="p">))</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="s">"sidebands"</span><span class="p">);</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">b0</span><span class="o">=</span><span class="n">line</span><span class="o">-&gt;</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">b1</span><span class="o">=</span><span class="n">line</span><span class="o">-&gt;</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c3013fe">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><img alt="linear fit to sidebands near the 867.378 keV peak" src="fit_867_background.png" style="max-width:52%;"/></p>
+<figure class="reference-figure" style="max-width:660px;margin:1.1rem auto"><img alt="用峰两侧的计数估计本底直线。" src="fit_867_background.png?v=lines31" style="width:100%;height:auto"/><figcaption>用峰两侧的计数估计本底直线。</figcaption></figure>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6498876c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="%E5%90%8C%E6%97%B6%E6%8B%9F%E5%90%88%E5%B3%B0%E4%B8%8E%E6%9C%AC%E5%BA%95">同时拟合峰与本底<a class="anchor-link" href="#%E5%90%8C%E6%97%B6%E6%8B%9F%E5%90%88%E5%B3%B0%E4%B8%8E%E6%9C%AC%E5%BA%95">¶</a></h4><p>用 sideband fit 初始化本底，再在完整区间内同时拟合 Gaussian 与 linear background。此时 <code>b0</code> 和 <code>slope</code> 没有固定，会与 peak parameters 一起由数据确定。</p>
+<h3 id="%E5%90%8C%E6%97%B6%E6%8B%9F%E5%90%88%E5%B3%B0%E5%92%8C%E6%9C%AC%E5%BA%95">同时拟合峰和本底<a class="anchor-link" href="#%E5%90%8C%E6%97%B6%E6%8B%9F%E5%90%88%E5%B3%B0%E5%92%8C%E6%9C%AC%E5%BA%95">¶</a></h3><p><a href="https://root.cern.ch/doc/master/classTH1.html">ROOT 的 TH1::Fit</a> 中，<code>L</code> 使用泊松似然，<code>I</code> 对模型作分道内平均，<code>R</code> 取函数的定义区间，<code>S</code> 返回拟合结果。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7253bbe7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-15">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8313,34 +8257,23 @@ $$</p>
 <span>Code language:</span>
 <button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
 <button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
-</div><div class="pyroot-code-marker"></div>
-<div class="highlight"><pre><span></span><span class="n">model867</span> <span class="o">=</span> <span class="s2">"gaus(0)+[3]+[4]*(x-762.7)"</span>
-<span class="n">f867</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"f867_py"</span><span class="p">,</span> <span class="n">model867</span><span class="p">,</span> <span class="n">xmin867</span><span class="p">,</span> <span class="n">xmax867</span><span class="p">)</span>
-<span class="n">f867</span><span class="o">.</span><span class="n">SetParNames</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"sigma"</span><span class="p">,</span> <span class="s2">"b0"</span><span class="p">,</span> <span class="s2">"slope"</span><span class="p">)</span>
-<span class="n">f867</span><span class="o">.</span><span class="n">SetParameter</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">4.5e4</span><span class="p">)</span>                                <span class="c1"># peak height</span>
-<span class="n">f867</span><span class="o">.</span><span class="n">SetParameter</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">762.7</span><span class="p">)</span>                               <span class="c1"># centroid</span>
-<span class="n">f867</span><span class="o">.</span><span class="n">SetParameter</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span>                                 <span class="c1"># sigma</span>
-<span class="n">f867</span><span class="o">.</span><span class="n">SetParameter</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">background_seed867</span><span class="o">.</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># b0 from sidebands</span>
-<span class="n">f867</span><span class="o">.</span><span class="n">SetParameter</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">background_seed867</span><span class="o">.</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># slope from sidebands</span>
-<span class="n">f867</span><span class="o">.</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0e7</span><span class="p">)</span>
-<span class="n">f867</span><span class="o">.</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">760.5</span><span class="p">,</span> <span class="mf">765.0</span><span class="p">)</span>
-<span class="n">f867</span><span class="o">.</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span>
-
-<span class="n">result867</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">Fit</span><span class="p">(</span><span class="n">f867</span><span class="p">,</span> <span class="s2">"LIRSQN"</span><span class="p">)</span>
-
-<span class="n">mean867</span> <span class="o">=</span> <span class="n">f867</span><span class="o">.</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">sigma867</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">f867</span><span class="o">.</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
-<span class="n">fwhm867</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">2.0</span><span class="p">))</span> <span class="o">*</span> <span class="n">sigma867</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"centroid = </span><span class="si">{</span><span class="n">mean867</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">f867</span><span class="o">.</span><span class="n">GetParError</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> channel"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sigma    = </span><span class="si">{</span><span class="n">sigma867</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">f867</span><span class="o">.</span><span class="n">GetParError</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> channel"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FWHM     = </span><span class="si">{</span><span class="n">fwhm867</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> channel"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fit status = </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">result867</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</div>
+<div class="pyroot-code-marker"></div>
+<div class="highlight"><pre><span></span><span class="n">example</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"p867"</span><span class="p">,</span> <span class="s2">"gaus(0)+[3]+[4]*(x-762.6)"</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
+<span class="n">height</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">x0</span><span class="p">))</span> <span class="o">-</span> <span class="n">b0</span>
+<span class="n">example</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="mf">.8</span><span class="p">,</span> <span class="n">b0</span><span class="p">,</span> <span class="n">b1</span><span class="p">)</span>
+<span class="n">example</span><span class="o">.</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="o">*</span><span class="n">height</span><span class="p">)</span>
+<span class="n">example</span><span class="o">.</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">x0</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">x0</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">example</span><span class="o">.</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">.2</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">)</span>
+<span class="n">fit</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">Fit</span><span class="p">(</span><span class="n">example</span><span class="p">,</span> <span class="s2">"LIRSQN"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"status, covariance"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">fit</span><span class="p">),</span> <span class="n">fit</span><span class="o">.</span><span class="n">CovMatrixStatus</span><span class="p">())</span>
+<span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">example</span><span class="o">.</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">example</span><span class="o">.</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"centroid, sigma, FWHM (ch)"</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">8</span><span class="o">*</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="o">*</span><span class="n">sigma</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b4098361">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=single">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8348,62 +8281,34 @@ $$</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-c++"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">f867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TF1</span><span class="p">(</span>
-<span class="w">    </span><span class="s">"f867"</span><span class="p">,</span><span class="w"> </span><span class="s">"gaus(0)+[3]+[4]*(x-762.7)"</span><span class="p">,</span><span class="w"> </span><span class="n">xmin867</span><span class="p">,</span><span class="w"> </span><span class="n">xmax867</span><span class="p">);</span>
-<span class="n">f867</span><span class="o">-&gt;</span><span class="n">SetParNames</span><span class="p">(</span><span class="s">"height"</span><span class="p">,</span><span class="w"> </span><span class="s">"mean"</span><span class="p">,</span><span class="w"> </span><span class="s">"sigma"</span><span class="p">,</span><span class="w"> </span><span class="s">"b0"</span><span class="p">,</span><span class="w"> </span><span class="s">"slope"</span><span class="p">);</span>
-<span class="n">f867</span><span class="o">-&gt;</span><span class="n">SetParameter</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.5e4</span><span class="p">);</span><span class="w">                              </span><span class="c1">// peak height</span>
-<span class="n">f867</span><span class="o">-&gt;</span><span class="n">SetParameter</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">762.7</span><span class="p">);</span><span class="w">                             </span><span class="c1">// centroid</span>
-<span class="n">f867</span><span class="o">-&gt;</span><span class="n">SetParameter</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">);</span><span class="w">                               </span><span class="c1">// sigma</span>
-<span class="n">f867</span><span class="o">-&gt;</span><span class="n">SetParameter</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">backgroundSeed867</span><span class="o">-&gt;</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span><span class="w"> </span><span class="c1">// b0 from sidebands</span>
-<span class="n">f867</span><span class="o">-&gt;</span><span class="n">SetParameter</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">backgroundSeed867</span><span class="o">-&gt;</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// slope from sidebands</span>
-<span class="n">f867</span><span class="o">-&gt;</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e7</span><span class="p">);</span>
-<span class="n">f867</span><span class="o">-&gt;</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">760.5</span><span class="p">,</span><span class="w"> </span><span class="mf">765.0</span><span class="p">);</span>
-<span class="n">f867</span><span class="o">-&gt;</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">);</span>
-
-<span class="n">TFitResultPtr</span><span class="w"> </span><span class="n">result867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">Fit</span><span class="p">(</span><span class="n">f867</span><span class="p">,</span><span class="w"> </span><span class="s">"LIRSQN"</span><span class="p">);</span>
-
-<span class="kt">double</span><span class="w"> </span><span class="n">mean867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f867</span><span class="o">-&gt;</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">sigma867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">f867</span><span class="o">-&gt;</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">fwhm867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">log</span><span class="p">(</span><span class="mf">2.0</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">sigma867</span><span class="p">;</span>
-
-<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">fixed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">setprecision</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
-<span class="w">          </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"centroid = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">mean867</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" +/- "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">f867</span><span class="o">-&gt;</span><span class="n">GetParError</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="w">          </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" channel</span><span class="se">\n</span><span class="s">sigma    = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">sigma867</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" +/- "</span>
-<span class="w">          </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">f867</span><span class="o">-&gt;</span><span class="n">GetParError</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" channel</span><span class="se">\n</span><span class="s">FWHM     = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">fwhm867</span>
-<span class="w">          </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" channel</span><span class="se">\n</span><span class="s">fit status = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">result867</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<div class="highlight hl-c++"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">example</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">TF1</span><span class="p">(</span><span class="s">"p867"</span><span class="p">,</span><span class="s">"gaus(0)+[3]+[4]*(x-762.6)"</span><span class="p">,</span><span class="n">lo</span><span class="p">,</span><span class="n">hi</span><span class="p">);</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">height</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">x0</span><span class="p">))</span><span class="o">-</span><span class="n">b0</span><span class="p">;</span>
+<span class="n">example</span><span class="o">-&gt;</span><span class="n">SetParameters</span><span class="p">(</span><span class="n">height</span><span class="p">,</span><span class="n">x0</span><span class="p">,</span><span class="mf">.8</span><span class="p">,</span><span class="n">b0</span><span class="p">,</span><span class="n">b1</span><span class="p">);</span>
+<span class="n">example</span><span class="o">-&gt;</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="o">*</span><span class="n">height</span><span class="p">);</span>
+<span class="n">example</span><span class="o">-&gt;</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">x0</span><span class="mi">-1</span><span class="p">,</span><span class="n">x0</span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+<span class="n">example</span><span class="o">-&gt;</span><span class="n">SetParLimits</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mf">.2</span><span class="p">,</span><span class="mf">1.6</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">fit</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">Fit</span><span class="p">(</span><span class="n">example</span><span class="p">,</span><span class="s">"LIRSQN"</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"status, covariance %d %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="kt">int</span><span class="p">(</span><span class="n">fit</span><span class="p">),</span><span class="n">fit</span><span class="o">-&gt;</span><span class="n">CovMatrixStatus</span><span class="p">());</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">mu</span><span class="o">=</span><span class="n">example</span><span class="o">-&gt;</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">sigma</span><span class="o">=</span><span class="n">example</span><span class="o">-&gt;</span><span class="n">GetParameter</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"centroid, sigma, FWHM (ch) %.5f %.5f %.5f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">mu</span><span class="p">,</span><span class="n">sigma</span><span class="p">,</span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">8</span><span class="o">*</span><span class="n">std</span><span class="o">::</span><span class="n">log</span><span class="p">(</span><span class="mf">2.</span><span class="p">))</span><span class="o">*</span><span class="n">sigma</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7e14a8c2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-17">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="highlight"><pre><span></span>centroid = 762.6016 +/- 0.0015 channel
-sigma    = 0.8180 +/- 0.0014 channel
-FWHM     = 1.9263 channel
-fit status = 0
-</pre></div>
+<h3 id="%E6%A3%80%E6%9F%A5%E6%AE%8B%E5%B7%AE">检查残差<a class="anchor-link" href="#%E6%A3%80%E6%9F%A5%E6%AE%8B%E5%B7%AE">¶</a></h3><p>用与拟合相同的分道平均计算期望计数。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=37db73d3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="Fit-%E4%B8%8E-residual-%E5%9B%BE">Fit 与 residual 图<a class="anchor-link" href="#Fit-%E4%B8%8E-residual-%E5%9B%BE">¶</a></h4><p>用 <code>TF1::Integral</code> 对每个 bin 积分后除以 bin 宽，得到与 fit option <code>I</code> 一致的期望计数。上图显示数据、总模型和拟合本底，下图显示 Pearson residual。</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff3e7957">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-18">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8413,24 +8318,31 @@ fit status = 0
 <span>Code language:</span>
 <button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
 <button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
-</div><div class="pyroot-code-marker"></div>
-<div class="highlight"><pre><span></span><span class="n">residual867</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TGraph</span><span class="p">()</span>
-<span class="k">for</span> <span class="n">point</span><span class="p">,</span> <span class="n">bin_number</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
-    <span class="nb">range</span><span class="p">(</span><span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xmin867</span><span class="p">),</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xmax867</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<span class="p">):</span>
-    <span class="n">low</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">GetBinLowEdge</span><span class="p">(</span><span class="n">bin_number</span><span class="p">)</span>
-    <span class="n">width</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">GetBinWidth</span><span class="p">(</span><span class="n">bin_number</span><span class="p">)</span>
-    <span class="n">expected</span> <span class="o">=</span> <span class="n">f867</span><span class="o">.</span><span class="n">Integral</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">low</span> <span class="o">+</span> <span class="n">width</span><span class="p">)</span> <span class="o">/</span> <span class="n">width</span>
-    <span class="n">observed</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">bin_number</span><span class="p">)</span>
-    <span class="n">residual867</span><span class="o">.</span><span class="n">SetPoint</span><span class="p">(</span>
-        <span class="n">point</span><span class="p">,</span> <span class="n">h0</span><span class="o">.</span><span class="n">GetBinCenter</span><span class="p">(</span><span class="n">bin_number</span><span class="p">),</span>
-        <span class="p">(</span><span class="n">observed</span> <span class="o">-</span> <span class="n">expected</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span>
-    <span class="p">)</span>
+</div>
+<div class="pyroot-code-marker"></div>
+<div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">TGraph</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="mf">756.6</span><span class="o">+</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span> <span class="n">h</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="mf">768.6</span><span class="o">-</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">GetBinCenter</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">nu</span> <span class="o">=</span> <span class="n">example</span><span class="o">.</span><span class="n">Integral</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">x</span><span class="o">+</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">dx</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">AddPoint</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">-</span><span class="n">nu</span><span class="p">)</span><span class="o">/</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">nu</span><span class="p">))</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">TCanvas</span><span class="p">(</span><span class="s2">"view"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">820</span><span class="p">,</span> <span class="mi">630</span><span class="p">)</span>
+<span class="n">view</span><span class="o">.</span><span class="n">Divide</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">view</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">zoom</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">Clone</span><span class="p">(</span><span class="s2">"zoom"</span><span class="p">)</span>
+<span class="n">zoom</span><span class="o">.</span><span class="n">GetXaxis</span><span class="p">()</span><span class="o">.</span><span class="n">SetRangeUser</span><span class="p">(</span><span class="mf">756.6</span><span class="p">,</span> <span class="mf">768.6</span><span class="p">)</span>
+<span class="n">zoom</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">"867.380 keV;Channel;Counts / bin"</span><span class="p">)</span>
+<span class="n">zoom</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"E"</span><span class="p">)</span>
+<span class="n">example</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"same"</span><span class="p">)</span>
+<span class="n">view</span><span class="o">.</span><span class="n">cd</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">SetTitle</span><span class="p">(</span><span class="s2">";Channel;Pearson residual"</span><span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">SetMarkerStyle</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="s2">"AP"</span><span class="p">)</span>
+<span class="n">view</span><span class="o">.</span><span class="n">Draw</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2bc56d2e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=resid">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8438,46 +8350,58 @@ fit status = 0
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-c++"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">residual867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TGraph</span><span class="p">();</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">point867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">bin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xmin867</span><span class="p">);</span><span class="w"> </span><span class="n">bin</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xmax867</span><span class="p">);</span><span class="w"> </span><span class="o">++</span><span class="n">bin</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">GetBinLowEdge</span><span class="p">(</span><span class="n">bin</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">GetBinWidth</span><span class="p">(</span><span class="n">bin</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">expected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f867</span><span class="o">-&gt;</span><span class="n">Integral</span><span class="p">(</span><span class="n">low</span><span class="p">,</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">width</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">width</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">observed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">bin</span><span class="p">);</span>
-<span class="w">    </span><span class="n">residual867</span><span class="o">-&gt;</span><span class="n">SetPoint</span><span class="p">(</span>
-<span class="w">        </span><span class="n">point867</span><span class="o">++</span><span class="p">,</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">GetBinCenter</span><span class="p">(</span><span class="n">bin</span><span class="p">),</span>
-<span class="w">        </span><span class="p">(</span><span class="n">observed</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">expected</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">expected</span><span class="p">));</span>
+<div class="highlight hl-c++"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">res</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">TGraph</span><span class="p">();</span>
+<span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="mf">756.6</span><span class="o">+</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="n">k</span><span class="o">&lt;=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="mf">768.6</span><span class="o">-</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">GetBinCenter</span><span class="p">(</span><span class="n">k</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">nu</span><span class="o">=</span><span class="n">example</span><span class="o">-&gt;</span><span class="n">Integral</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="n">x</span><span class="o">+</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="n">dx</span><span class="p">;</span>
+<span class="w">    </span><span class="n">res</span><span class="o">-&gt;</span><span class="n">AddPoint</span><span class="p">(</span><span class="n">x</span><span class="p">,(</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">GetBinContent</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">-</span><span class="n">nu</span><span class="p">)</span><span class="o">/</span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">nu</span><span class="p">));</span>
 <span class="p">}</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">view</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">TCanvas</span><span class="p">(</span><span class="s">"view"</span><span class="p">,</span><span class="s">""</span><span class="p">,</span><span class="mi">820</span><span class="p">,</span><span class="mi">630</span><span class="p">);</span>
+<span class="n">view</span><span class="o">-&gt;</span><span class="n">Divide</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">);</span>
+<span class="n">view</span><span class="o">-&gt;</span><span class="n">cd</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">zoom</span><span class="o">=</span><span class="p">(</span><span class="n">TH1</span><span class="o">*</span><span class="p">)</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">Clone</span><span class="p">(</span><span class="s">"zoom"</span><span class="p">);</span>
+<span class="n">zoom</span><span class="o">-&gt;</span><span class="n">GetXaxis</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">SetRangeUser</span><span class="p">(</span><span class="mf">756.6</span><span class="p">,</span><span class="mf">768.6</span><span class="p">);</span>
+<span class="n">zoom</span><span class="o">-&gt;</span><span class="n">SetTitle</span><span class="p">(</span><span class="s">"867.380 keV;Channel;Counts / bin"</span><span class="p">);</span>
+<span class="n">zoom</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"E"</span><span class="p">);</span>
+<span class="n">example</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"same"</span><span class="p">);</span>
+<span class="n">view</span><span class="o">-&gt;</span><span class="n">cd</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="n">res</span><span class="o">-&gt;</span><span class="n">SetTitle</span><span class="p">(</span><span class="s">";Channel;Pearson residual"</span><span class="p">);</span>
+<span class="n">res</span><span class="o">-&gt;</span><span class="n">SetMarkerStyle</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span>
+<span class="n">res</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"AP"</span><span class="p">);</span>
+<span class="n">view</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">();</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae069d19">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-20">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><img alt="867.378 keV local peak fit and residual" src="fit_867_linear.png" style="max-width:52%;"/></p>
+<figure class="reference-figure" style="max-width:880px;margin:1.1rem auto"><img alt="高斯中心为 762.602，标准差为 0.818 道址单位。图中 D 是泊松偏差。虽然峰顶附近的曲线看似吻合，残差仍成组偏离零。" src="fit_867_linear.png?v=lines31" style="width:100%;height:auto"/><figcaption>高斯中心为 762.602，标准差为 0.818 道址单位。图中 D 是泊松偏差。虽然峰顶附近的曲线看似吻合，残差仍成组偏离零。</figcaption></figure>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8bb75571">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-21">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5%EF%BC%9A%E7%94%B1%E5%85%A8%E5%B1%80%E5%88%BB%E5%BA%A6%E7%A1%AE%E5%AE%9A-ROI-%E5%B9%B6%E6%B1%82%E9%9D%A2%E7%A7%AF">第二阶段：由全局刻度确定 ROI 并求面积<a class="anchor-link" href="#%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5%EF%BC%9A%E7%94%B1%E5%85%A8%E5%B1%80%E5%88%BB%E5%BA%A6%E7%A1%AE%E5%AE%9A-ROI-%E5%B9%B6%E6%B1%82%E9%9D%A2%E7%A7%AF">¶</a></h3><p><code>GetX</code> 用已知 $E_\gamma$ 反求 channel；<code>Derivative</code> 把 keV 中的 FWHM 换回 channel。为使示例可独立运行，下面暂用给定参数构造两条全局刻度曲线；完成作业时应换成自己得到的 <code>calibration</code> 和 <code>width_model</code>。</p>
+<details><summary>拟合没有找到合适的解时</summary>
+<p>检查峰位、峰高、宽度初值和参数边界，改变初值后重新拟合。若结果稳定但仍有系统残差，应检查峰形和本底。</p>
+<img alt="拟合目标函数的局部极小与全局极小" src="../code/minimum.png?v=lines31" style="width:380px;max-width:100%;height:auto"/>
+</details>
+<h3 id="%E4%BB%8E%E5%88%BB%E5%BA%A6%E6%9B%B2%E7%BA%BF%E7%A1%AE%E5%AE%9A%E7%AA%97%E5%8F%A3">从刻度曲线确定窗口<a class="anchor-link" href="#%E4%BB%8E%E5%88%BB%E5%BA%A6%E6%9B%B2%E7%BA%BF%E7%A1%AE%E5%AE%9A%E7%AA%97%E5%8F%A3">¶</a></h3><p>下面代入九条谱线的参考刻度，演示从峰位和峰宽到整数分道的换算。多条谱线的处理过程见<a href="../code/HpGe_gamma_calibration_code.html?v=lines31">批量拟合与刻度检验</a>。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=626eea30">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-22">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8487,31 +8411,23 @@ fit status = 0
 <span>Code language:</span>
 <button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
 <button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
-</div><div class="pyroot-code-marker"></div>
-<div class="highlight"><pre><span></span><span class="n">calibration_for_roi</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"calibration_for_roi_py"</span><span class="p">,</span> <span class="s2">"[0]+[1]*x"</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">1300.0</span><span class="p">)</span>
-<span class="n">calibration_for_roi</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mf">39.924169</span><span class="p">,</span> <span class="mf">1.189801088</span><span class="p">)</span>
-<span class="n">width_model_for_roi</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span>
-    <span class="s2">"width_model_for_roi_py"</span><span class="p">,</span>
-    <span class="s2">"sqrt([0]+[1]*x+[2]*x*x)"</span><span class="p">,</span> <span class="mf">70.0</span><span class="p">,</span> <span class="mf">1450.0</span>
-<span class="p">)</span>
-<span class="n">width_model_for_roi</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="mf">2.83349</span><span class="p">,</span> <span class="mf">0.002312</span><span class="p">,</span> <span class="mf">6.5270e-7</span><span class="p">)</span>
-
-<span class="n">energy867</span> <span class="o">=</span> <span class="mf">867.378</span>
-<span class="n">center867</span> <span class="o">=</span> <span class="n">calibration_for_roi</span><span class="o">.</span><span class="n">GetX</span><span class="p">(</span><span class="n">energy867</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">1300.0</span><span class="p">)</span>
-<span class="n">kev_per_channel867</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">calibration_for_roi</span><span class="o">.</span><span class="n">Derivative</span><span class="p">(</span><span class="n">center867</span><span class="p">))</span>
-<span class="n">fwhm867_for_area</span> <span class="o">=</span> <span class="n">width_model_for_roi</span><span class="o">.</span><span class="n">Eval</span><span class="p">(</span><span class="n">energy867</span><span class="p">)</span> <span class="o">/</span> <span class="n">kev_per_channel867</span>
-
-<span class="n">left_low867</span> <span class="o">=</span> <span class="n">center867</span> <span class="o">-</span> <span class="mf">3.0</span><span class="o">*</span><span class="n">fwhm867_for_area</span>
-<span class="n">left_high867</span> <span class="o">=</span> <span class="n">center867</span> <span class="o">-</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">fwhm867_for_area</span>
-<span class="n">roi_low867</span> <span class="o">=</span> <span class="n">center867</span> <span class="o">-</span> <span class="mf">1.5</span><span class="o">*</span><span class="n">fwhm867_for_area</span>
-<span class="n">roi_high867</span> <span class="o">=</span> <span class="n">center867</span> <span class="o">+</span> <span class="mf">1.5</span><span class="o">*</span><span class="n">fwhm867_for_area</span>
-<span class="n">right_low867</span> <span class="o">=</span> <span class="n">center867</span> <span class="o">+</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">fwhm867_for_area</span>
-<span class="n">right_high867</span> <span class="o">=</span> <span class="n">center867</span> <span class="o">+</span> <span class="mf">3.0</span><span class="o">*</span><span class="n">fwhm867_for_area</span>
+</div>
+<div class="pyroot-code-marker"></div>
+<div class="highlight"><pre><span></span><span class="c1"># E 为 keV，width 的自变量也以 keV 输入</span>
+<span class="n">cal</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"cal"</span><span class="p">,</span> <span class="s2">"pol1"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2500</span><span class="p">)</span>
+<span class="n">cal</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="o">-</span><span class="mf">39.89674986</span><span class="p">,</span> <span class="mf">1.189744096</span><span class="p">)</span>
+<span class="n">width</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">TF1</span><span class="p">(</span><span class="s2">"width"</span><span class="p">,</span> <span class="s2">"sqrt([0]+[1]*x/1000.+[2]*(x/1000.)^2)"</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">1410</span><span class="p">)</span>
+<span class="n">width</span><span class="o">.</span><span class="n">SetParameters</span><span class="p">(</span><span class="mf">2.719995</span><span class="p">,</span> <span class="mf">2.651601</span><span class="p">,</span> <span class="mf">.396073</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">cal</span><span class="o">.</span><span class="n">GetX</span><span class="p">(</span><span class="mf">867.380</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2500</span><span class="p">)</span>
+<span class="n">k0</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">w</span> <span class="o">=</span> <span class="n">width</span><span class="o">.</span><span class="n">Eval</span><span class="p">(</span><span class="mf">867.380</span><span class="p">)</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">cal</span><span class="o">.</span><span class="n">Derivative</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">/</span> <span class="n">dx</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">1.5</span><span class="o">*</span><span class="n">w</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">w</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">w</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k0</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6fad6847">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=w">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8519,42 +8435,33 @@ fit status = 0
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-c++"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">calibrationForRoi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TF1</span><span class="p">(</span><span class="s">"calibrationForRoi"</span><span class="p">,</span><span class="w"> </span><span class="s">"[0]+[1]*x"</span><span class="p">,</span><span class="w"> </span><span class="mf">40.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1300.0</span><span class="p">);</span>
-<span class="n">calibrationForRoi</span><span class="o">-&gt;</span><span class="n">SetParameters</span><span class="p">(</span><span class="mf">-39.924169</span><span class="p">,</span><span class="w"> </span><span class="mf">1.189801088</span><span class="p">);</span>
-<span class="k">auto</span><span class="w"> </span><span class="n">widthModelForRoi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TF1</span><span class="p">(</span>
-<span class="w">    </span><span class="s">"widthModelForRoi"</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"sqrt([0]+[1]*x+[2]*x*x)"</span><span class="p">,</span><span class="w"> </span><span class="mf">70.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1450.0</span><span class="p">);</span>
-<span class="n">widthModelForRoi</span><span class="o">-&gt;</span><span class="n">SetParameters</span><span class="p">(</span><span class="mf">2.83349</span><span class="p">,</span><span class="w"> </span><span class="mf">0.002312</span><span class="p">,</span><span class="w"> </span><span class="mf">6.5270e-7</span><span class="p">);</span>
-
-<span class="kt">double</span><span class="w"> </span><span class="n">energy867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">867.378</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">center867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">calibrationForRoi</span><span class="o">-&gt;</span><span class="n">GetX</span><span class="p">(</span><span class="n">energy867</span><span class="p">,</span><span class="w"> </span><span class="mf">40.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1300.0</span><span class="p">);</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">kevPerChannel867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">calibrationForRoi</span><span class="o">-&gt;</span><span class="n">Derivative</span><span class="p">(</span><span class="n">center867</span><span class="p">));</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">fwhm867ForArea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">widthModelForRoi</span><span class="o">-&gt;</span><span class="n">Eval</span><span class="p">(</span><span class="n">energy867</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">kevPerChannel867</span><span class="p">;</span>
-
-<span class="kt">double</span><span class="w"> </span><span class="n">leftLow867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">center867</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.0</span><span class="o">*</span><span class="n">fwhm867ForArea</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">leftHigh867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">center867</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0</span><span class="o">*</span><span class="n">fwhm867ForArea</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">roiLow867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">center867</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.5</span><span class="o">*</span><span class="n">fwhm867ForArea</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">roiHigh867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">center867</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.5</span><span class="o">*</span><span class="n">fwhm867ForArea</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">rightLow867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">center867</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">2.0</span><span class="o">*</span><span class="n">fwhm867ForArea</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">rightHigh867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">center867</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">3.0</span><span class="o">*</span><span class="n">fwhm867ForArea</span><span class="p">;</span>
+<div class="highlight hl-c++"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">cal</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">TF1</span><span class="p">(</span><span class="s">"cal"</span><span class="p">,</span><span class="s">"pol1"</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">2500</span><span class="p">);</span>
+<span class="n">cal</span><span class="o">-&gt;</span><span class="n">SetParameters</span><span class="p">(</span><span class="mf">-39.89674986</span><span class="p">,</span><span class="mf">1.189744096</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">widthModel</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">TF1</span><span class="p">(</span><span class="s">"width"</span><span class="p">,</span><span class="s">"sqrt([0]+[1]*x/1000.+[2]*(x/1000.)^2)"</span><span class="p">,</span><span class="mi">120</span><span class="p">,</span><span class="mi">1410</span><span class="p">);</span>
+<span class="n">widthModel</span><span class="o">-&gt;</span><span class="n">SetParameters</span><span class="p">(</span><span class="mf">2.719995</span><span class="p">,</span><span class="mf">2.651601</span><span class="p">,</span><span class="mf">.396073</span><span class="p">);</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">xc</span><span class="o">=</span><span class="n">cal</span><span class="o">-&gt;</span><span class="n">GetX</span><span class="p">(</span><span class="mf">867.380</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">2500</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">k0</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">xc</span><span class="p">);</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">w</span><span class="o">=</span><span class="n">widthModel</span><span class="o">-&gt;</span><span class="n">Eval</span><span class="p">(</span><span class="mf">867.380</span><span class="p">)</span><span class="o">/</span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">cal</span><span class="o">-&gt;</span><span class="n">Derivative</span><span class="p">(</span><span class="n">xc</span><span class="p">))</span><span class="o">/</span><span class="n">dx</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">floor</span><span class="p">(</span><span class="mf">1.5</span><span class="o">*</span><span class="n">w</span><span class="p">),</span><span class="w"> </span><span class="n">b</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">ceil</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">w</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">floor</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">w</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%.6f %d %.4f %d %d %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">xc</span><span class="p">,</span><span class="n">k0</span><span class="p">,</span><span class="n">w</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">c</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9a1c7e42">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-24">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="%E7%A7%AF%E5%88%86%E5%B9%B6%E6%89%A3%E9%99%A4%E6%9C%AC%E5%BA%95">积分并扣除本底<a class="anchor-link" href="#%E7%A7%AF%E5%88%86%E5%B9%B6%E6%89%A3%E9%99%A4%E6%9C%AC%E5%BA%95">¶</a></h4><p><code>FindBin</code> 把窗口边界换成 bin number；<code>TH1::Integral</code> 累加选中 bins 的计数，与前面 <code>TF1::Integral</code> 的函数积分不同。边界移动半个 bin，用于按 bin center 选择窗口内的 bins。</p>
+<h3 id="%E7%A7%AF%E5%88%86%E5%B9%B6%E6%89%A3%E9%99%A4%E6%9C%AC%E5%BA%95">积分并扣除本底<a class="anchor-link" href="#%E7%A7%AF%E5%88%86%E5%B9%B6%E6%89%A3%E9%99%A4%E6%9C%AC%E5%BA%95">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ccff66b4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-25">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8564,38 +8471,21 @@ fit status = 0
 <span>Code language:</span>
 <button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
 <button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
-</div><div class="pyroot-code-marker"></div>
-<div class="highlight"><pre><span></span><span class="n">half_bin</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">h0</span><span class="o">.</span><span class="n">GetBinWidth</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">l1</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">left_low867</span> <span class="o">+</span> <span class="n">half_bin</span><span class="p">)</span>
-<span class="n">l2</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">left_high867</span> <span class="o">-</span> <span class="n">half_bin</span><span class="p">)</span>
-<span class="n">p1</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">roi_low867</span> <span class="o">+</span> <span class="n">half_bin</span><span class="p">)</span>
-<span class="n">p2</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">roi_high867</span> <span class="o">-</span> <span class="n">half_bin</span><span class="p">)</span>
-<span class="n">r1</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">right_low867</span> <span class="o">+</span> <span class="n">half_bin</span><span class="p">)</span>
-<span class="n">r2</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">FindBin</span><span class="p">(</span><span class="n">right_high867</span> <span class="o">-</span> <span class="n">half_bin</span><span class="p">)</span>
-
-<span class="n">left867</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">Integral</span><span class="p">(</span><span class="n">l1</span><span class="p">,</span> <span class="n">l2</span><span class="p">)</span>
-<span class="n">gross867</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">Integral</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">)</span>
-<span class="n">right867</span> <span class="o">=</span> <span class="n">h0</span><span class="o">.</span><span class="n">Integral</span><span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="n">r2</span><span class="p">)</span>
-<span class="n">m_left867</span> <span class="o">=</span> <span class="n">l2</span> <span class="o">-</span> <span class="n">l1</span> <span class="o">+</span> <span class="mi">1</span>
-<span class="n">n_roi867</span> <span class="o">=</span> <span class="n">p2</span> <span class="o">-</span> <span class="n">p1</span> <span class="o">+</span> <span class="mi">1</span>
-<span class="n">m_right867</span> <span class="o">=</span> <span class="n">r2</span> <span class="o">-</span> <span class="n">r1</span> <span class="o">+</span> <span class="mi">1</span>
-
-<span class="n">weight_left867</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">n_roi867</span><span class="o">/</span><span class="n">m_left867</span>
-<span class="n">weight_right867</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">n_roi867</span><span class="o">/</span><span class="n">m_right867</span>
-<span class="n">background_count867</span> <span class="o">=</span> <span class="n">weight_left867</span><span class="o">*</span><span class="n">left867</span> <span class="o">+</span> <span class="n">weight_right867</span><span class="o">*</span><span class="n">right867</span>
-<span class="n">net867</span> <span class="o">=</span> <span class="n">gross867</span> <span class="o">-</span> <span class="n">background_count867</span>
-<span class="n">net_error867</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
-    <span class="n">gross867</span> <span class="o">+</span> <span class="n">weight_left867</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">left867</span> <span class="o">+</span> <span class="n">weight_right867</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">right867</span>
-<span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"G = </span><span class="si">{</span><span class="n">gross867</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"B = </span><span class="si">{</span><span class="n">background_count867</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"N_net = </span><span class="si">{</span><span class="n">net867</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">net_error867</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</div>
+<div class="pyroot-code-marker"></div>
+<div class="highlight"><pre><span></span><span class="n">G</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">Integral</span><span class="p">(</span><span class="n">k0</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="n">k0</span><span class="o">+</span><span class="n">a</span><span class="p">)</span>
+<span class="n">L</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">Integral</span><span class="p">(</span><span class="n">k0</span><span class="o">-</span><span class="n">c</span><span class="p">,</span> <span class="n">k0</span><span class="o">-</span><span class="n">b</span><span class="p">)</span>
+<span class="n">U</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">Integral</span><span class="p">(</span><span class="n">k0</span><span class="o">+</span><span class="n">b</span><span class="p">,</span> <span class="n">k0</span><span class="o">+</span><span class="n">c</span><span class="p">)</span>
+<span class="n">alpha</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">a</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="o">-</span><span class="n">b</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">alpha</span><span class="o">*</span><span class="p">(</span><span class="n">L</span><span class="o">+</span><span class="n">U</span><span class="p">)</span>
+<span class="n">net</span> <span class="o">=</span> <span class="n">G</span><span class="o">-</span><span class="n">B</span>
+<span class="n">un</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">G</span><span class="o">+</span><span class="n">alpha</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">L</span><span class="o">+</span><span class="n">U</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">net</span><span class="p">,</span> <span class="n">un</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6ffdc98a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=sum">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8603,97 +8493,172 @@ fit status = 0
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-c++"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">halfBin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="o">*</span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">GetBinWidth</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">l1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">leftLow867</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">halfBin</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">l2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">leftHigh867</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">halfBin</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">p1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">roiLow867</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">halfBin</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">roiHigh867</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">halfBin</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">r1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">rightLow867</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">halfBin</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">r2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">FindBin</span><span class="p">(</span><span class="n">rightHigh867</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">halfBin</span><span class="p">);</span>
-
-<span class="kt">double</span><span class="w"> </span><span class="n">left867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">Integral</span><span class="p">(</span><span class="n">l1</span><span class="p">,</span><span class="w"> </span><span class="n">l2</span><span class="p">);</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">gross867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">Integral</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span><span class="w"> </span><span class="n">p2</span><span class="p">);</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">right867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h0</span><span class="o">-&gt;</span><span class="n">Integral</span><span class="p">(</span><span class="n">r1</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">mLeft867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">l1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">nRoi867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">mRight867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-
-<span class="kt">double</span><span class="w"> </span><span class="n">weightLeft867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="o">*</span><span class="n">nRoi867</span><span class="o">/</span><span class="n">mLeft867</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">weightRight867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="o">*</span><span class="n">nRoi867</span><span class="o">/</span><span class="n">mRight867</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">backgroundCount867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">weightLeft867</span><span class="o">*</span><span class="n">left867</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">weightRight867</span><span class="o">*</span><span class="n">right867</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">net867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gross867</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">backgroundCount867</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">netError867</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span>
-<span class="w">    </span><span class="n">gross867</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">weightLeft867</span><span class="o">*</span><span class="n">weightLeft867</span><span class="o">*</span><span class="n">left867</span>
-<span class="w">    </span><span class="o">+</span><span class="w"> </span><span class="n">weightRight867</span><span class="o">*</span><span class="n">weightRight867</span><span class="o">*</span><span class="n">right867</span><span class="p">);</span>
-
-<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">fixed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">setprecision</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="w">          </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"G = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">gross867</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span>
-<span class="w">          </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">setprecision</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"B = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">backgroundCount867</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span>
-<span class="w">          </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"N_net = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">net867</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" +/- "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">netError867</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<div class="highlight hl-c++"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">G</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">Integral</span><span class="p">(</span><span class="n">k0</span><span class="o">-</span><span class="n">a</span><span class="p">,</span><span class="n">k0</span><span class="o">+</span><span class="n">a</span><span class="p">);</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">L</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">Integral</span><span class="p">(</span><span class="n">k0</span><span class="o">-</span><span class="n">c</span><span class="p">,</span><span class="n">k0</span><span class="o">-</span><span class="n">b</span><span class="p">);</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">U</span><span class="o">=</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">Integral</span><span class="p">(</span><span class="n">k0</span><span class="o">+</span><span class="n">b</span><span class="p">,</span><span class="n">k0</span><span class="o">+</span><span class="n">c</span><span class="p">);</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">alpha</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">a</span><span class="o">+</span><span class="mf">1.</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">c</span><span class="o">-</span><span class="n">b</span><span class="o">+</span><span class="mi">1</span><span class="p">));</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">B</span><span class="o">=</span><span class="n">alpha</span><span class="o">*</span><span class="p">(</span><span class="n">L</span><span class="o">+</span><span class="n">U</span><span class="p">);</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">net</span><span class="o">=</span><span class="n">G</span><span class="o">-</span><span class="n">B</span><span class="p">;</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">un</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">G</span><span class="o">+</span><span class="n">alpha</span><span class="o">*</span><span class="n">alpha</span><span class="o">*</span><span class="p">(</span><span class="n">L</span><span class="o">+</span><span class="n">U</span><span class="p">));</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%.0f %.1f %.1f %.2f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">G</span><span class="p">,</span><span class="n">B</span><span class="p">,</span><span class="n">net</span><span class="p">,</span><span class="n">un</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f2be6f1a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-27">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="highlight"><pre><span></span>G = 648546
-B = 171471.8
-N_net = 477074.2 +/- 954.2
+<figure class="reference-figure" style="max-width:740px;margin:1.1rem auto"><img alt="峰区 29 个分道，两个本底区各 10 个分道。峰区计数 648 546，估计本底 171 787.3，净计数 476 758.7 ± 947.4。" src="roi_867_integration.png?v=lines31" style="width:100%;height:auto"/><figcaption>峰区 29 个分道，两个本底区各 10 个分道。峰区计数 648 546，估计本底 171 787.3，净计数 476 758.7 ± 947.4。</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-28">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="%E8%AE%A1%E7%AE%97%E8%AF%A5%E5%B3%B0%E7%9A%84%E6%95%88%E7%8E%87">计算该峰的效率<a class="anchor-link" href="#%E8%AE%A1%E7%AE%97%E8%AF%A5%E5%B3%B0%E7%9A%84%E6%95%88%E7%8E%87">¶</a></h3><p>这条线每 100 次衰变发射 4.243 个 γ 光子，计算时取 $P_\gamma=0.04243$。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-29">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div aria-label="Code language" class="code-language-switch" role="group">
+<span>Code language:</span>
+<button aria-pressed="true" data-code-language="python" type="button">Python / PyROOT</button>
+<button aria-pressed="false" data-code-language="cpp" type="button">ROOT C++</button>
+</div>
+<div class="pyroot-code-marker"></div>
+<div class="highlight"><pre><span></span><span class="n">activity</span> <span class="o">=</span> <span class="mi">40900</span> <span class="o">*</span> <span class="mi">2</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">5522</span><span class="o">/</span><span class="p">(</span><span class="mf">365.25</span><span class="o">*</span><span class="mf">13.522</span><span class="p">))</span>
+<span class="n">eff</span> <span class="o">=</span> <span class="n">net</span> <span class="o">/</span> <span class="p">(</span><span class="n">activity</span> <span class="o">*</span> <span class="mi">7442</span> <span class="o">*</span> <span class="mf">.04243</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A (Bq), apparent efficiency (%)"</span><span class="p">,</span> <span class="n">activity</span><span class="p">,</span> <span class="mi">100</span><span class="o">*</span><span class="n">eff</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=eg">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-c++"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">activity</span><span class="o">=</span><span class="mi">40900</span><span class="o">*</span><span class="n">std</span><span class="o">::</span><span class="n">pow</span><span class="p">(</span><span class="mf">2.</span><span class="p">,</span><span class="mi">-5522</span><span class="o">/</span><span class="p">(</span><span class="mf">365.25</span><span class="o">*</span><span class="mf">13.522</span><span class="p">));</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">eff</span><span class="o">=</span><span class="n">net</span><span class="o">/</span><span class="p">(</span><span class="n">activity</span><span class="o">*</span><span class="mi">7442</span><span class="o">*</span><span class="mf">.04243</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"A (Bq), apparent efficiency (%%) %.3f %.5f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">activity</span><span class="p">,</span><span class="mi">100</span><span class="o">*</span><span class="n">eff</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c766d83d">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-31">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><img alt="calibration-defined ROI and sidebands for the 867.378 keV peak" src="roi_867_integration.png" style="max-width:58%;"/></p>
+<p>得到 867.380 keV 的表观全能峰效率约为 <strong>8.01%</strong>。</p>
+<h2 id="5.-%E7%BB%93%E6%9E%9C%E5%8F%82%E8%80%83">5. 结果参考<a class="anchor-link" href="#5.-%E7%BB%93%E6%9E%9C%E5%8F%82%E8%80%83">¶</a></h2><h3 id="%E8%83%BD%E9%87%8F%E5%88%BB%E5%BA%A6">能量刻度<a class="anchor-link" href="#%E8%83%BD%E9%87%8F%E5%88%BB%E5%BA%A6">¶</a></h3><p>示例对九条线等权拟合，避免把单峰拟合给出的很小统计误差当作总误差。线性刻度为</p>
+<p>$$
+E(x)/\mathrm{keV}=-39.89675+1.1897441\,x.
+$$</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=062f4ed7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-32">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E6%9C%80%E7%BB%88%E7%BB%93%E6%9E%9C%E5%8F%82%E8%80%83">最终结果参考<a class="anchor-link" href="#%E6%9C%80%E7%BB%88%E7%BB%93%E6%9E%9C%E5%8F%82%E8%80%83">¶</a></h2><style>
-.result-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0 1.5rem; }
-.result-grid figure { margin:0; padding:.6rem; border:1px solid #ddd; background:#fff; }
-.result-grid img { display:block; width:100%; height:auto; }
-.result-grid figcaption { margin-top:.5rem; font-size:.92rem; line-height:1.4; }
-@media (max-width:720px) { .result-grid { grid-template-columns:1fr; } }
-</style>
-<h3 id="%E8%83%BD%E9%87%8F%E5%88%BB%E5%BA%A6">能量刻度<a class="anchor-link" href="#%E8%83%BD%E9%87%8F%E5%88%BB%E5%BA%A6">¶</a></h3><div class="result-grid">
-<figure>
-<img alt="calibrated gamma spectrum" src="reference_calibrated_spectrum.png"/>
-<figcaption>将最终刻度关系应用于原始 histogram 后得到的能量谱；变换前后总计数一致。</figcaption>
-</figure>
-<figure>
-<img alt="energy calibration and residuals" src="reference_energy_calibration.png"/>
-<figcaption>线性与二次刻度关系及其 calibration residual。</figcaption>
-</figure>
+<figure class="reference-figure" style="max-width:880px;margin:1.1rem auto"><img alt="方框为未参与拟合的 383.8485 keV 核查线。该线在线性和二次刻度下的残差分别为 −0.015 和 −0.026 keV。" src="reference_energy_calibration.png?v=lines31" style="width:100%;height:auto"/><figcaption>方框为未参与拟合的 383.8485 keV 核查线。该线在线性和二次刻度下的残差分别为 −0.015 和 −0.026 keV。</figcaption></figure>
 </div>
-<h3 id="%E5%B3%B0%E5%AE%BD%E4%B8%8E%E6%95%88%E7%8E%87">峰宽与效率<a class="anchor-link" href="#%E5%B3%B0%E5%AE%BD%E4%B8%8E%E6%95%88%E7%8E%87">¶</a></h3><div class="result-grid">
-<figure>
-<img alt="FWHM versus energy and residuals" src="reference_fwhm.png"/>
-<figcaption>FWHM–$E_\gamma$ 曲线及 residual；经验函数为 $\sqrt{A+BE+CE^2}$。</figcaption>
-</figure>
-<figure>
-<img alt="apparent full-energy peak efficiency and residuals" src="reference_efficiency.png"/>
-<figcaption>由 ROI summation 得到的 apparent full-energy peak efficiency 及相对 residual；横纵坐标均为 linear scale。</figcaption>
-</figure>
 </div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-33">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>二次项把九个刻度点的最大绝对残差从 0.091 keV 降到 0.059 keV，但留出的核查线没有改善。示例采用线性式。一条核查线只能检验其所在能区。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-34">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<figure class="reference-figure" style="max-width:880px;margin:1.1rem auto"><img alt="刻度后的部分能谱。变换前后普通分道均为 145 418 110 个计数，另有上溢 64 740 个，下溢为零。" src="reference_calibrated_spectrum.png?v=lines31" style="width:100%;height:auto"/><figcaption>刻度后的部分能谱。变换前后普通分道均为 145 418 110 个计数，另有上溢 64 740 个，下溢为零。</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-35">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="%E5%B3%B0%E5%AE%BD%E4%B8%8E%E6%95%88%E7%8E%87">峰宽与效率<a class="anchor-link" href="#%E5%B3%B0%E5%AE%BD%E4%B8%8E%E6%95%88%E7%8E%87">¶</a></h3><p>在 867.380 keV 处，拟合峰宽换算为 2.291 keV，相对能量分辨率约为 0.264%。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-36">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<figure class="reference-figure" style="max-width:880px;margin:1.1rem auto"><img alt="合并谱的高斯半高全宽与拟合残差。在 1408.013 keV 处，FWHM 约为 2.71 keV。" src="reference_fwhm.png?v=lines31" style="width:100%;height:auto"/><figcaption>合并谱的高斯半高全宽与拟合残差。在 1408.013 keV 处，FWHM 约为 2.71 keV。</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-37">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<figure class="reference-figure" style="max-width:880px;margin:1.1rem auto"><img alt="由净峰面积求得的表观全能峰效率及相对残差。点误差只包括计数统计和 γ 发射概率的不确定度。" src="reference_efficiency.png?v=lines31" style="width:100%;height:auto"/><figcaption>由净峰面积求得的表观全能峰效率及相对残差。点误差只包括计数统计和 γ 发射概率的不确定度。</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=text-38">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>曲线反映了效率随能量变化的趋势。个别点的相对偏差约 3%，明显超过图中的误差。应进一步检查峰面积对窗口选择的敏感性、源活度和真符合相加。</p>
+<h2 id="%E4%BD%9C%E4%B8%9A%E8%A6%81%E6%B1%82">作业要求<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A%E8%A6%81%E6%B1%82">¶</a></h2><ol>
+<li>在合并道谱中指认参考峰。对所选孤立峰拟合高斯峰和局部本底，给出峰位、标准差及半高全宽，结合残差检查拟合结果。</li>
+<li>建立能量刻度，用未参与拟合的 383.8485 keV 谱线核查。根据残差判断是否需要二次项。将刻度应用到完整道谱，核对变换前后的计数。</li>
+<li>将峰宽换算为 keV，给出相对能量分辨率。绘制 $W(E)$，拟合峰宽曲线并检查残差。</li>
+<li>根据能量刻度和峰宽曲线选择积分区间，求净峰面积及计数不确定度。修正源活度，计算表观全能峰效率，用线性坐标绘制效率曲线和相对残差。</li>
+</ol>
 </div>
 </div>
 </div>
@@ -8717,5 +8682,32 @@ N_net = 477074.2 +/- 954.2
   show("python");
   group.style.display = "flex";
 }
-</script></body>
+</script>
+<script id="math-offline">if(!window.MathJax){
+      const formulas={"$x$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>x<\/mi><annotation encoding=\"application/x-tex\">x<\/annotation><\/semantics><\/math>", "$P_\\gamma$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>P<\/mi><mi>γ<\/mi><\/msub><annotation encoding=\"application/x-tex\">P_\\gamma<\/annotation><\/semantics><\/math>", "$E_\\gamma$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>E<\/mi><mi>γ<\/mi><\/msub><annotation encoding=\"application/x-tex\">E_\\gamma<\/annotation><\/semantics><\/math>", "$100P_\\gamma$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>100<\/mn><msub><mi>P<\/mi><mi>γ<\/mi><\/msub><\/mrow><annotation encoding=\"application/x-tex\">100P_\\gamma<\/annotation><\/semantics><\/math>", "$$\nF(x)=H\\exp\\!\\left[-\\frac{(x-\\mu)^2}{2\\sigma_x^2}\\right]+b_0+b_1(x-x_0).\n$$": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo>=<\/mo><mi>H<\/mi><mrow><mi>exp<\/mi><mo>&#8289;<\/mo><\/mrow><mspace width=\"-0.167em\"><\/mspace><mrow><mo stretchy=\"true\" form=\"prefix\">[<\/mo><mi>−<\/mi><mfrac><mrow><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mi>μ<\/mi><msup><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mn>2<\/mn><\/msup><\/mrow><mrow><mn>2<\/mn><msubsup><mi>σ<\/mi><mi>x<\/mi><mn>2<\/mn><\/msubsup><\/mrow><\/mfrac><mo stretchy=\"true\" form=\"postfix\">]<\/mo><\/mrow><mo>+<\/mo><msub><mi>b<\/mi><mn>0<\/mn><\/msub><mo>+<\/mo><msub><mi>b<\/mi><mn>1<\/mn><\/msub><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><msub><mi>x<\/mi><mn>0<\/mn><\/msub><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mi>.<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\nF(x)=H\\exp\\!\\left[-\\frac{(x-\\mu)^2}{2\\sigma_x^2}\\right]+b_0+b_1(x-x_0).\n<\/annotation><\/semantics><\/math>", "$\\mu$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>μ<\/mi><annotation encoding=\"application/x-tex\">\\mu<\/annotation><\/semantics><\/math>", "$\\sigma_x$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><annotation encoding=\"application/x-tex\">\\sigma_x<\/annotation><\/semantics><\/math>", "$H$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>H<\/mi><annotation encoding=\"application/x-tex\">H<\/annotation><\/semantics><\/math>", "$\\Delta x$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">Δ<\/mi><mi>x<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\\Delta x<\/annotation><\/semantics><\/math>", "$i$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>i<\/mi><annotation encoding=\"application/x-tex\">i<\/annotation><\/semantics><\/math>", "$$\n\\nu_i=\\frac{1}{\\Delta x}\\int_{x_i^-}^{x_i^+} F(x)\\,dx,\\qquad\nr_i=\\frac{n_i-\\nu_i}{\\sqrt{\\nu_i}} .\n$$": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>ν<\/mi><mi>i<\/mi><\/msub><mo>=<\/mo><mfrac><mn>1<\/mn><mrow><mi mathvariant=\"normal\">Δ<\/mi><mi>x<\/mi><\/mrow><\/mfrac><msubsup><mo>∫<\/mo><msubsup><mi>x<\/mi><mi>i<\/mi><mo>−<\/mo><\/msubsup><msubsup><mi>x<\/mi><mi>i<\/mi><mo>+<\/mo><\/msubsup><\/msubsup><mi>F<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mspace width=\"0.167em\"><\/mspace><mi>d<\/mi><mi>x<\/mi><mo>,<\/mo><mspace width=\"2.0em\"><\/mspace><msub><mi>r<\/mi><mi>i<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><msub><mi>n<\/mi><mi>i<\/mi><\/msub><mo>−<\/mo><msub><mi>ν<\/mi><mi>i<\/mi><\/msub><\/mrow><msqrt><msub><mi>ν<\/mi><mi>i<\/mi><\/msub><\/msqrt><\/mfrac><mi>.<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\n\\nu_i=\\frac{1}{\\Delta x}\\int_{x_i^-}^{x_i^+} F(x)\\,dx,\\qquad\nr_i=\\frac{n_i-\\nu_i}{\\sqrt{\\nu_i}} .\n<\/annotation><\/semantics><\/math>", "$E(x)=a_0+a_1x$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo>=<\/mo><msub><mi>a<\/mi><mn>0<\/mn><\/msub><mo>+<\/mo><msub><mi>a<\/mi><mn>1<\/mn><\/msub><mi>x<\/mi><\/mrow><annotation encoding=\"application/x-tex\">E(x)=a_0+a_1x<\/annotation><\/semantics><\/math>", "$\\delta E_i=E_{\\gamma,i}-E(\\mu_i)$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>δ<\/mi><msub><mi>E<\/mi><mi>i<\/mi><\/msub><mo>=<\/mo><msub><mi>E<\/mi><mrow><mi>γ<\/mi><mo>,<\/mo><mi>i<\/mi><\/mrow><\/msub><mo>−<\/mo><mi>E<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><msub><mi>μ<\/mi><mi>i<\/mi><\/msub><mo stretchy=\"false\" form=\"postfix\">)<\/mo><\/mrow><annotation encoding=\"application/x-tex\">\\delta E_i=E_{\\gamma,i}-E(\\mu_i)<\/annotation><\/semantics><\/math>", "$a_2x^2$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>a<\/mi><mn>2<\/mn><\/msub><msup><mi>x<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">a_2x^2<\/annotation><\/semantics><\/math>", "$x\\to E(x)$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>→<\/mo><mi>E<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><\/mrow><annotation encoding=\"application/x-tex\">x\\to E(x)<\/annotation><\/semantics><\/math>", "$W$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>W<\/mi><annotation encoding=\"application/x-tex\">W<\/annotation><\/semantics><\/math>", "$R$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>R<\/mi><annotation encoding=\"application/x-tex\">R<\/annotation><\/semantics><\/math>", "$$\nW_i=2\\sqrt{2\\ln2}\\,\\left|E'(\\mu_i)\\right|\\sigma_{x,i},\n\\qquad R_i=\\frac{W_i}{E_{\\gamma,i}}\\times100\\%.\n$$": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>W<\/mi><mi>i<\/mi><\/msub><mo>=<\/mo><mn>2<\/mn><msqrt><mrow><mn>2<\/mn><mrow><mi>ln<\/mi><mo>&#8289;<\/mo><\/mrow><mn>2<\/mn><\/mrow><\/msqrt><mspace width=\"0.167em\"><\/mspace><mrow><mo stretchy=\"true\" form=\"prefix\">|<\/mo><msup><mi>E<\/mi><mo>′<\/mo><\/msup><mo stretchy=\"false\" form=\"prefix\">(<\/mo><msub><mi>μ<\/mi><mi>i<\/mi><\/msub><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo stretchy=\"true\" form=\"postfix\">|<\/mo><\/mrow><msub><mi>σ<\/mi><mrow><mi>x<\/mi><mo>,<\/mo><mi>i<\/mi><\/mrow><\/msub><mo>,<\/mo><mspace width=\"2.0em\"><\/mspace><msub><mi>R<\/mi><mi>i<\/mi><\/msub><mo>=<\/mo><mfrac><msub><mi>W<\/mi><mi>i<\/mi><\/msub><msub><mi>E<\/mi><mrow><mi>γ<\/mi><mo>,<\/mo><mi>i<\/mi><\/mrow><\/msub><\/mfrac><mo>×<\/mo><mn>100<\/mn><mi>%<\/mi><mi>.<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\nW_i=2\\sqrt{2\\ln2}\\,\\left|E&#39;(\\mu_i)\\right|\\sigma_{x,i},\n\\qquad R_i=\\frac{W_i}{E_{\\gamma,i}}\\times100\\%.\n<\/annotation><\/semantics><\/math>", "$u=E/(1000\\,\\mathrm{keV})$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u<\/mi><mo>=<\/mo><mi>E<\/mi><mi>/<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mn>1000<\/mn><mspace width=\"0.167em\"><\/mspace><mrow><mi mathvariant=\"normal\">k<\/mi><mi mathvariant=\"normal\">e<\/mi><mi mathvariant=\"normal\">V<\/mi><\/mrow><mo stretchy=\"false\" form=\"postfix\">)<\/mo><\/mrow><annotation encoding=\"application/x-tex\">u=E/(1000\\,\\mathrm{keV})<\/annotation><\/semantics><\/math>", "$$\nW(E)=\\sqrt{A+Bu+Cu^2}.\n$$": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>E<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo>=<\/mo><msqrt><mrow><mi>A<\/mi><mo>+<\/mo><mi>B<\/mi><mi>u<\/mi><mo>+<\/mo><mi>C<\/mi><msup><mi>u<\/mi><mn>2<\/mn><\/msup><\/mrow><\/msqrt><mi>.<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\nW(E)=\\sqrt{A+Bu+Cu^2}.\n<\/annotation><\/semantics><\/math>", "$W^2$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msup><mi>W<\/mi><mn>2<\/mn><\/msup><annotation encoding=\"application/x-tex\">W^2<\/annotation><\/semantics><\/math>", "$E$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>E<\/mi><annotation encoding=\"application/x-tex\">E<\/annotation><\/semantics><\/math>", "$$\nx_c=E^{-1}(E_\\gamma),\\qquad\nw=\\frac{W(E_\\gamma)}{|E'(x_c)|\\,\\Delta x}.\n$$": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>x<\/mi><mi>c<\/mi><\/msub><mo>=<\/mo><msup><mi>E<\/mi><mrow><mi>−<\/mi><mn>1<\/mn><\/mrow><\/msup><mo stretchy=\"false\" form=\"prefix\">(<\/mo><msub><mi>E<\/mi><mi>γ<\/mi><\/msub><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo>,<\/mo><mspace width=\"2.0em\"><\/mspace><mi>w<\/mi><mo>=<\/mo><mfrac><mrow><mi>W<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><msub><mi>E<\/mi><mi>γ<\/mi><\/msub><mo stretchy=\"false\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"false\" form=\"prefix\">|<\/mo><msup><mi>E<\/mi><mo>′<\/mo><\/msup><mo stretchy=\"false\" form=\"prefix\">(<\/mo><msub><mi>x<\/mi><mi>c<\/mi><\/msub><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo stretchy=\"false\" form=\"prefix\">|<\/mo><mspace width=\"0.167em\"><\/mspace><mi mathvariant=\"normal\">Δ<\/mi><mi>x<\/mi><\/mrow><\/mfrac><mi>.<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\nx_c=E^{-1}(E_\\gamma),\\qquad\nw=\\frac{W(E_\\gamma)}{|E&#39;(x_c)|\\,\\Delta x}.\n<\/annotation><\/semantics><\/math>", "$x_c$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>x<\/mi><mi>c<\/mi><\/msub><annotation encoding=\"application/x-tex\">x_c<\/annotation><\/semantics><\/math>", "$k$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>k<\/mi><annotation encoding=\"application/x-tex\">k<\/annotation><\/semantics><\/math>", "$a=\\lfloor1.5w\\rfloor$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>=<\/mo><mo stretchy=\"false\" form=\"prefix\">⌊<\/mo><mn>1.5<\/mn><mi>w<\/mi><mo stretchy=\"false\" form=\"postfix\">⌋<\/mo><\/mrow><annotation encoding=\"application/x-tex\">a=\\lfloor1.5w\\rfloor<\/annotation><\/semantics><\/math>", "$b=\\lceil2w\\rceil$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b<\/mi><mo>=<\/mo><mo stretchy=\"false\" form=\"prefix\">⌈<\/mo><mn>2<\/mn><mi>w<\/mi><mo stretchy=\"false\" form=\"postfix\">⌉<\/mo><\/mrow><annotation encoding=\"application/x-tex\">b=\\lceil2w\\rceil<\/annotation><\/semantics><\/math>", "$c=\\lfloor3w\\rfloor$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>c<\/mi><mo>=<\/mo><mo stretchy=\"false\" form=\"prefix\">⌊<\/mo><mn>3<\/mn><mi>w<\/mi><mo stretchy=\"false\" form=\"postfix\">⌋<\/mo><\/mrow><annotation encoding=\"application/x-tex\">c=\\lfloor3w\\rfloor<\/annotation><\/semantics><\/math>", "$k-c$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k<\/mi><mo>−<\/mo><mi>c<\/mi><\/mrow><annotation encoding=\"application/x-tex\">k-c<\/annotation><\/semantics><\/math>", "$k-b$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k<\/mi><mo>−<\/mo><mi>b<\/mi><\/mrow><annotation encoding=\"application/x-tex\">k-b<\/annotation><\/semantics><\/math>", "$L$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>L<\/mi><annotation encoding=\"application/x-tex\">L<\/annotation><\/semantics><\/math>", "$k-a$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k<\/mi><mo>−<\/mo><mi>a<\/mi><\/mrow><annotation encoding=\"application/x-tex\">k-a<\/annotation><\/semantics><\/math>", "$k+a$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k<\/mi><mo>+<\/mo><mi>a<\/mi><\/mrow><annotation encoding=\"application/x-tex\">k+a<\/annotation><\/semantics><\/math>", "$G$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>G<\/mi><annotation encoding=\"application/x-tex\">G<\/annotation><\/semantics><\/math>", "$k+b$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k<\/mi><mo>+<\/mo><mi>b<\/mi><\/mrow><annotation encoding=\"application/x-tex\">k+b<\/annotation><\/semantics><\/math>", "$k+c$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k<\/mi><mo>+<\/mo><mi>c<\/mi><\/mrow><annotation encoding=\"application/x-tex\">k+c<\/annotation><\/semantics><\/math>", "$U$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>U<\/mi><annotation encoding=\"application/x-tex\">U<\/annotation><\/semantics><\/math>", "$$\n\\alpha=\\frac{2a+1}{2(c-b+1)},\\quad\nB=\\alpha(L+U),\\quad N_{\\mathrm{net}}=G-B ,\n$$": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>α<\/mi><mo>=<\/mo><mfrac><mrow><mn>2<\/mn><mi>a<\/mi><mo>+<\/mo><mn>1<\/mn><\/mrow><mrow><mn>2<\/mn><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>c<\/mi><mo>−<\/mo><mi>b<\/mi><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"false\" form=\"postfix\">)<\/mo><\/mrow><\/mfrac><mo>,<\/mo><mspace width=\"1.0em\"><\/mspace><mi>B<\/mi><mo>=<\/mo><mi>α<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>L<\/mi><mo>+<\/mo><mi>U<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo>,<\/mo><mspace width=\"1.0em\"><\/mspace><msub><mi>N<\/mi><mrow><mi mathvariant=\"normal\">n<\/mi><mi mathvariant=\"normal\">e<\/mi><mi mathvariant=\"normal\">t<\/mi><\/mrow><\/msub><mo>=<\/mo><mi>G<\/mi><mo>−<\/mo><mi>B<\/mi><mo>,<\/mo><\/mrow><annotation encoding=\"application/x-tex\">\n\\alpha=\\frac{2a+1}{2(c-b+1)},\\quad\nB=\\alpha(L+U),\\quad N_{\\mathrm{net}}=G-B ,\n<\/annotation><\/semantics><\/math>", "$$\nu_{\\mathrm{stat}}(N_{\\mathrm{net}})=\\sqrt{G+\\alpha^2(L+U)}.\n$$": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>u<\/mi><mrow><mi mathvariant=\"normal\">s<\/mi><mi mathvariant=\"normal\">t<\/mi><mi mathvariant=\"normal\">a<\/mi><mi mathvariant=\"normal\">t<\/mi><\/mrow><\/msub><mo stretchy=\"false\" form=\"prefix\">(<\/mo><msub><mi>N<\/mi><mrow><mi mathvariant=\"normal\">n<\/mi><mi mathvariant=\"normal\">e<\/mi><mi mathvariant=\"normal\">t<\/mi><\/mrow><\/msub><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo>=<\/mo><msqrt><mrow><mi>G<\/mi><mo>+<\/mo><msup><mi>α<\/mi><mn>2<\/mn><\/msup><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>L<\/mi><mo>+<\/mo><mi>U<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><\/mrow><\/msqrt><mi>.<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\nu_{\\mathrm{stat}}(N_{\\mathrm{net}})=\\sqrt{G+\\alpha^2(L+U)}.\n<\/annotation><\/semantics><\/math>", "$A(t)P_\\gamma t_{\\mathrm{live}}$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>t<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><msub><mi>P<\/mi><mi>γ<\/mi><\/msub><msub><mi>t<\/mi><mrow><mi mathvariant=\"normal\">l<\/mi><mi mathvariant=\"normal\">i<\/mi><mi mathvariant=\"normal\">v<\/mi><mi mathvariant=\"normal\">e<\/mi><\/mrow><\/msub><\/mrow><annotation encoding=\"application/x-tex\">A(t)P_\\gamma t_{\\mathrm{live}}<\/annotation><\/semantics><\/math>", "$$\nA(t)=A_{\\mathrm{ref}}\\,2^{-\\Delta t/T_{1/2}},\\qquad\n\\varepsilon_{\\mathrm{app}}(E_\\gamma)=\\frac{N_{\\mathrm{net}}}{A(t)\\,P_\\gamma\\,t_{\\mathrm{live}}} .\n$$": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>t<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo>=<\/mo><msub><mi>A<\/mi><mrow><mi mathvariant=\"normal\">r<\/mi><mi mathvariant=\"normal\">e<\/mi><mi mathvariant=\"normal\">f<\/mi><\/mrow><\/msub><mspace width=\"0.167em\"><\/mspace><msup><mn>2<\/mn><mrow><mi>−<\/mi><mi mathvariant=\"normal\">Δ<\/mi><mi>t<\/mi><mi>/<\/mi><msub><mi>T<\/mi><mrow><mn>1<\/mn><mi>/<\/mi><mn>2<\/mn><\/mrow><\/msub><\/mrow><\/msup><mo>,<\/mo><mspace width=\"2.0em\"><\/mspace><msub><mi>ε<\/mi><mrow><mi mathvariant=\"normal\">a<\/mi><mi mathvariant=\"normal\">p<\/mi><mi mathvariant=\"normal\">p<\/mi><\/mrow><\/msub><mo stretchy=\"false\" form=\"prefix\">(<\/mo><msub><mi>E<\/mi><mi>γ<\/mi><\/msub><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo>=<\/mo><mfrac><msub><mi>N<\/mi><mrow><mi mathvariant=\"normal\">n<\/mi><mi mathvariant=\"normal\">e<\/mi><mi mathvariant=\"normal\">t<\/mi><\/mrow><\/msub><mrow><mi>A<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>t<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mspace width=\"0.167em\"><\/mspace><msub><mi>P<\/mi><mi>γ<\/mi><\/msub><mspace width=\"0.167em\"><\/mspace><msub><mi>t<\/mi><mrow><mi mathvariant=\"normal\">l<\/mi><mi mathvariant=\"normal\">i<\/mi><mi mathvariant=\"normal\">v<\/mi><mi mathvariant=\"normal\">e<\/mi><\/mrow><\/msub><\/mrow><\/mfrac><mi>.<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\nA(t)=A_{\\mathrm{ref}}\\,2^{-\\Delta t/T_{1/2}},\\qquad\n\\varepsilon_{\\mathrm{app}}(E_\\gamma)=\\frac{N_{\\mathrm{net}}}{A(t)\\,P_\\gamma\\,t_{\\mathrm{live}}} .\n<\/annotation><\/semantics><\/math>", "$z=\\ln(E/100\\,\\mathrm{keV})$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>z<\/mi><mo>=<\/mo><mrow><mi>ln<\/mi><mo>&#8289;<\/mo><\/mrow><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>E<\/mi><mi>/<\/mi><mn>100<\/mn><mspace width=\"0.167em\"><\/mspace><mrow><mi mathvariant=\"normal\">k<\/mi><mi mathvariant=\"normal\">e<\/mi><mi mathvariant=\"normal\">V<\/mi><\/mrow><mo stretchy=\"false\" form=\"postfix\">)<\/mo><\/mrow><annotation encoding=\"application/x-tex\">z=\\ln(E/100\\,\\mathrm{keV})<\/annotation><\/semantics><\/math>", "$$\n\\varepsilon_{\\mathrm{fit}}(E)=\n\\exp\\!\\left[p_0+p_1z+p_2z^2-p_3(100\\,\\mathrm{keV}/E)^3\\right],\\quad p_3\\ge0.\n$$": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>ε<\/mi><mrow><mi mathvariant=\"normal\">f<\/mi><mi mathvariant=\"normal\">i<\/mi><mi mathvariant=\"normal\">t<\/mi><\/mrow><\/msub><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>E<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mo>=<\/mo><mrow><mi>exp<\/mi><mo>&#8289;<\/mo><\/mrow><mspace width=\"-0.167em\"><\/mspace><mrow><mo stretchy=\"true\" form=\"prefix\">[<\/mo><msub><mi>p<\/mi><mn>0<\/mn><\/msub><mo>+<\/mo><msub><mi>p<\/mi><mn>1<\/mn><\/msub><mi>z<\/mi><mo>+<\/mo><msub><mi>p<\/mi><mn>2<\/mn><\/msub><msup><mi>z<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><msub><mi>p<\/mi><mn>3<\/mn><\/msub><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mn>100<\/mn><mspace width=\"0.167em\"><\/mspace><mrow><mi mathvariant=\"normal\">k<\/mi><mi mathvariant=\"normal\">e<\/mi><mi mathvariant=\"normal\">V<\/mi><\/mrow><mi>/<\/mi><mi>E<\/mi><msup><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mn>3<\/mn><\/msup><mo stretchy=\"true\" form=\"postfix\">]<\/mo><\/mrow><mo>,<\/mo><mspace width=\"1.0em\"><\/mspace><msub><mi>p<\/mi><mn>3<\/mn><\/msub><mo>≥<\/mo><mn>0<\/mn><mi>.<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\n\\varepsilon_{\\mathrm{fit}}(E)=\n\\exp\\!\\left[p_0+p_1z+p_2z^2-p_3(100\\,\\mathrm{keV}/E)^3\\right],\\quad p_3\\ge0.\n<\/annotation><\/semantics><\/math>", "$100(\\varepsilon_{\\mathrm{app}}/\\varepsilon_{\\mathrm{fit}}-1)\\%$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>100<\/mn><mo stretchy=\"false\" form=\"prefix\">(<\/mo><msub><mi>ε<\/mi><mrow><mi mathvariant=\"normal\">a<\/mi><mi mathvariant=\"normal\">p<\/mi><mi mathvariant=\"normal\">p<\/mi><\/mrow><\/msub><mi>/<\/mi><msub><mi>ε<\/mi><mrow><mi mathvariant=\"normal\">f<\/mi><mi mathvariant=\"normal\">i<\/mi><mi mathvariant=\"normal\">t<\/mi><\/mrow><\/msub><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mi>%<\/mi><\/mrow><annotation encoding=\"application/x-tex\">100(\\varepsilon_{\\mathrm{app}}/\\varepsilon_{\\mathrm{fit}}-1)\\%<\/annotation><\/semantics><\/math>", "$756.6\\le x\\le768.6$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>756.6<\/mn><mo>≤<\/mo><mi>x<\/mi><mo>≤<\/mo><mn>768.6<\/mn><\/mrow><annotation encoding=\"application/x-tex\">756.6\\le x\\le768.6<\/annotation><\/semantics><\/math>", "$P_\\gamma=0.04243$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>P<\/mi><mi>γ<\/mi><\/msub><mo>=<\/mo><mn>0.04243<\/mn><\/mrow><annotation encoding=\"application/x-tex\">P_\\gamma=0.04243<\/annotation><\/semantics><\/math>", "$$\nE(x)/\\mathrm{keV}=-39.89675+1.1897441\\,x.\n$$": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><mi>/<\/mi><mrow><mi mathvariant=\"normal\">k<\/mi><mi mathvariant=\"normal\">e<\/mi><mi mathvariant=\"normal\">V<\/mi><\/mrow><mo>=<\/mo><mi>−<\/mi><mn>39.89675<\/mn><mo>+<\/mo><mn>1.1897441<\/mn><mspace width=\"0.167em\"><\/mspace><mi>x<\/mi><mi>.<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\nE(x)/\\mathrm{keV}=-39.89675+1.1897441\\,x.\n<\/annotation><\/semantics><\/math>", "$W(E)$": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W<\/mi><mo stretchy=\"false\" form=\"prefix\">(<\/mo><mi>E<\/mi><mo stretchy=\"false\" form=\"postfix\">)<\/mo><\/mrow><annotation encoding=\"application/x-tex\">W(E)<\/annotation><\/semantics><\/math>"};
+      const markup=/\$\$[\s\S]+?\$\$|\$[^$\n]+\$/g;
+      for(const region of document.querySelectorAll('.jp-RenderedMarkdown')){
+        const walker=document.createTreeWalker(region,NodeFilter.SHOW_TEXT);
+        const nodes=[];
+        while(walker.nextNode()){
+          const n=walker.currentNode;
+          if(n.data.includes('$')&&!n.parentElement.closest('code,pre,script,style')) nodes.push(n);
+        }
+        for(const n of nodes){
+          const parts=document.createDocumentFragment();
+          let pos=0;
+          for(const found of n.data.matchAll(markup)){
+            if(!formulas[found[0]])continue;
+            parts.append(n.data.slice(pos,found.index));
+            const math=document.createElement('template');
+            math.innerHTML=formulas[found[0]];
+            parts.append(math.content);
+            pos=found.index+found[0].length;
+          }
+          parts.append(n.data.slice(pos));
+          n.replaceWith(parts);
+        }
+      }
+    }</script>
+</body>
 </html>
