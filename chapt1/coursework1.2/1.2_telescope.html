@@ -7841,6 +7841,11 @@ $$</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.-%E7%94%A8%E7%9B%B8%E5%90%8C%E5%AE%9E%E9%AA%8C%E8%AE%BE%E7%BD%AE%E6%A8%A1%E6%8B%9F-$%5E%7B4,6,8%7D%5Cmathrm%7BHe%7D$">2. 用相同实验设置模拟 $^{4,6,8}\mathrm{He}$<a class="anchor-link" href="#2.-%E7%94%A8%E7%9B%B8%E5%90%8C%E5%AE%9E%E9%AA%8C%E8%AE%BE%E7%BD%AE%E6%A8%A1%E6%8B%9F-$%5E%7B4,6,8%7D%5Cmathrm%7BHe%7D$">¶</a></h2><p>采用实验中的三层 Si 厚度：$1000\,\mu\mathrm{m}$、$500\,\mu\mathrm{m}$、$1000\,\mu\mathrm{m}$。在 $0&lt;\varepsilon\leq35$ MeV/u 范围内取一系列 $^{4,6,8}\mathrm{He}$ 入射能量，令总能量为 $E=A\varepsilon$，逐层计算 $\Delta E_1$、$\Delta E_2$、$\Delta E_3$ 和剩余能量。</p>
 <p>根据每层后的剩余能量区分停止与穿透。参照实验数据处理页，画出 $\Delta E_1$–$\Delta E_2$ 和 $\Delta E_2$–$\Delta E_3$ 关联图，分别显示停止在 D2 和穿透 D2 的粒子，并找出两条分支相接的穿透点。用剩余射程解释分支的变化，再与实验图比较条带位置和形状。</p>
+<h3 id="he-preview">预期效果</h3>
+<figure style="max-width:1000px;margin:1.25rem auto 1.65rem;text-align:center">
+<a href="he_branches.png"><img src="he_branches.png" alt="氦同位素在三层硅望远镜中的两组能损关联与穿透点" style="display:block;width:100%;height:auto" loading="lazy"/></a>
+<figcaption style="margin:.5rem auto 0;font-size:.94em;line-height:1.65;color:#425367"><b>氦同位素的穿透点。</b>左图的圆点表示刚好穿透 D2，右图的圆点表示刚好穿透 D3。对同一种粒子，上支对应在该层停止，下支对应穿透该层。</figcaption>
+</figure>
 </div>
 </div>
 </div>
@@ -7857,6 +7862,10 @@ $^{7,9,10}\mathrm{Be}$、$^{10,11,12}\mathrm{B}$、
 $^{11,12,13,14}\mathrm{C}$、$^{12,13,14,15}\mathrm{N}$、
 $^{14,15,16,17,18}\mathrm{O}$。</p>
 <p>把这些粒子画入总的 $\Delta E_1$–$\Delta E_2$ 和 $\Delta E_2$–$\Delta E_3$ 鉴别图，并用模拟中的 $(Z,A)$ 标签确定各条带的对应关系。与<a href="../telescope/telescope.html">已刻度实验数据</a>比较，判断实验中的主要粒子带，并指出不能可靠分辨的区域。</p>
+<figure style="max-width:1000px;margin:1.25rem auto 1.65rem;text-align:center">
+<a href="telescope_ideal.png"><img src="telescope_ideal.png" alt="氢至氧的 29 种核素在理想分辨率下的二维粒子鉴别谱" style="display:block;width:100%;height:auto" loading="lazy"/></a>
+<figcaption style="margin:.5rem auto 0;font-size:.94em;line-height:1.65;color:#425367"><b>理想能损。</b>左图为 D1 与 D2 的能损关联，右图为 D2 与 D3 的能损关联。各核素使用相同的每核子能量网格，图中计数仅反映模拟抽样。</figcaption>
+</figure><p style="font-size:.92em;color:#425367">参考图采用 LISE++ 的硅中阻止本领或射程表，氮、氧采用 Geant4 的 ICRU73 数据。其余同位素按第 1 节的质量数关系估算。</p>
 </div>
 </div>
 </div>
@@ -7873,6 +7882,15 @@ $^{14,15,16,17,18}\mathrm{O}$。</p>
 $$</p>
 <p>其中 $\sigma_0$ 表示近似与能量无关的基线和电子学噪声，$rE$ 表示相对响应变化。先完成理想能量的逐层计算，再给每层读出加入均值为零、标准差为 $\sigma(E)$ 的高斯涨落。读出涨落不改变传入下一层的粒子剩余能量。</p>
 <p>从 $\sigma_0=0.5$ MeV、$r=1\%$ 开始，在 $\sigma_0=0$–$1.0$ MeV、$r=0$–$2\%$ 的范围内改变参数。比较加入分辨率前后的鉴别图，选择一组能大致表现实验条带宽度的参数，并说明哪些同位素仍能分开。这里不要求精确拟合。</p>
+<h3 id="pid-preview">预期效果与实验数据</h3>
+<figure style="max-width:1000px;margin:1.25rem auto 1.65rem;text-align:center">
+<a href="telescope_resolution.png"><img src="telescope_resolution.png" alt="加入 0.5 MeV 常数项和 1% 相对项后的模拟粒子带" style="display:block;width:100%;height:auto" loading="lazy"/></a>
+<figcaption style="margin:.5rem auto 0;font-size:.94em;line-height:1.65;color:#425367"><b>加入读出涨落后的模拟谱。</b>各层均取 $\sigma_0=0.5$ MeV、$r=1\%$。</figcaption>
+</figure>
+<figure style="max-width:1000px;margin:1.25rem auto 1.65rem;text-align:center">
+<a href="telescope_data.png"><img src="telescope_data.png" alt="已刻度实验数据中的两组相邻硅探测器能损关联" style="display:block;width:100%;height:auto" loading="lazy"/></a>
+<figcaption style="margin:.5rem auto 0;font-size:.94em;line-height:1.65;color:#425367"><b>已刻度的实验谱。</b>坐标范围与模拟谱相同，可直接对照条带的位置、宽度和转折处。</figcaption>
+</figure>
 </div>
 </div>
 </div>
