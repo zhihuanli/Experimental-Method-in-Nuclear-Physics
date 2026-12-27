@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>作业 2.2：中心极限定理——从 Landau 到 Gaussian</title>
+<style>
+    :root {
+      color-scheme: light;
+      --ink: #202124;
+      --line: #d9dde3;
+      --accent: #174ea6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font: 17px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main {
+      width: min(980px, calc(100% - 36px));
+      margin: 48px auto 80px;
+    }
+    h1, h2 { line-height: 1.35; }
+    h1 { margin: 0 0 18px; font-size: 2rem; }
+    h2 {
+      margin: 54px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.45rem;
+    }
+    p { margin: 10px 0; }
+    ol, ul { padding-left: 1.5em; }
+    li { margin: 8px 0; }
+    a { color: var(--accent); }
+    code {
+      padding: 0.08em 0.32em;
+      border-radius: 4px;
+      background: #f1f3f4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+    .lead { color: #3c4043; font-size: 1.04em; }
+    .equation, .table-wrap { overflow-x: auto; }
+    .equation { text-align: center; }
+    .figure {
+      margin: 22px auto 30px;
+      text-align: center;
+    }
+    .figure img {
+      width: min(100%, 900px);
+      height: auto;
+      border: 1px solid #eceff1;
+    }
+    .caption {
+      margin-top: 6px;
+      color: #5f6368;
+      font-size: 0.92em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94em;
+    }
+    th, td {
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8f9fa; }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      main { margin-top: 26px; }
+      h1 { font-size: 1.65rem; }
+    }
+  pre.sample {background:#f7f7f7; padding:.7em 1em; font-size:14px; border:1px solid #e1e5ea; line-height:1.5; overflow:auto}
+    pre.sample code {background:none; padding:0; font-size:inherit}
+    .code-language-switch {display:flex}
+    .code-language-switch button {cursor:pointer}
+    .code-language-switch button:focus-visible {outline:2px solid #153f70; outline-offset:3px}
+    @media(max-width:560px){.figure{margin:16px 0} .lead{font-size:1em}}
+  </style>
+<script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link href="../../assets/coursework.css?v=1" rel="stylesheet"/></head>
+<body class="course-page"><nav aria-label="课程导航" class="course-nav"><a href="../../">课程主页</a><span>·</span><a href="../../coursework.html">课程作业</a></nav>
+<main>
+<h1>作业 2.2：中心极限定理——从 Landau 到 Gaussian</h1>
+<p class="lead">带电粒子穿过薄探测器时，少数碰撞会带来很大的能量损失，使能损分布在高能端出现长尾。探测器变厚后，总能损分布的形状会怎样变化？</p>
+<h2>抽样方法</h2>
+<p>把探测器分成 \(N\) 个等厚的薄层。假设粒子经过各层时速度变化很小，各层的能量损失 \(X_i\) 相互独立且服从相同的分布。每个事例抽样 \(N\) 次，将各层能损相加，得到粒子的总能损</p>
+<div class="equation">\[S_N=X_1+X_2+\cdots+X_N.\]</div>
+<p>用截断的 Landau 分布模拟单层能损。调用 <a href="https://root.cern.ch/doc/master/classTRandom.html">ROOT 的 <code>Landau(5, 1)</code></a> 抽样，能量用任意单位表示。只接受 \(0&lt;X_i&lt;40\) 的结果，超出范围就重新抽样。这里的 5 和 1 分别是位置参数和尺度参数。</p>
+<p><strong>为什么要截断？</strong> 理想 Landau 分布的高能尾很长，方差不收敛。截断后的分布具有有限的均值和方差，满足本题使用中心极限定理的条件。</p>
+<p>下面的函数每调用一次，返回一层的能量损失。随机数发生器只初始化一次。</p>
+<div class="code-language-switch" role="group" aria-label="Code language">
+<span>Code language:</span>
+<button type="button" data-code-language="python" aria-controls="s-py" aria-pressed="true">Python / PyROOT</button>
+<button type="button" data-code-language="cpp" aria-controls="s-cpp" aria-pressed="false">ROOT C++</button>
+</div>
+<pre id="s-py" class="sample"><code>import ROOT
+rng = ROOT.TRandom3(2200)
+
+def loss():
+    while True:
+        x = rng.Landau(5., 1.)
+        if 0 &lt; x &lt; 40:
+            return x
+
+x = loss()</code></pre>
+<pre id="s-cpp" class="sample" hidden><code>TRandom3 rng(2200);
+
+double loss() {
+    double x;
+    do {
+        x = rng.Landau(5., 1.);
+    } while (x &lt;= 0 || x &gt;= 40);
+    return x;
+}
+
+double x = loss();</code></pre>
+<h2>作业要求</h2>
+<ol>
+<li>模拟 \(10^5\) 个粒子，分别画出 \(N=1,\,2,\,5,\,10,\,20,\,100\) 时的总能损分布。比较峰位、宽度和高能端的形状。</li>
+<li>用单层的抽样结果求出均值 \(\mu\) 和标准差 \(\sigma\)。计算各组 \(S_N\) 的均值和标准差，检验它们是否分别接近 \(N\mu\) 和 \(\sqrt{N}\,\sigma\)。</li>
+<li>对每个事例的总能损作标准化
+<div class="equation">\[Z_N=\frac{S_N-N\mu}{\sqrt{N}\,\sigma}.\]</div>
+把各组 \(Z_N\) 的分布归一化为概率密度，与标准高斯分布画在一起。结合图形说明层数增加时，分布怎样逐渐接近高斯分布。</li>
+</ol>
+<p>可参考<a href="../2.centerlimit.html">中心极限定理示例</a>中的累加方法。本题先保留各层能损之和，再用单层的均值和标准差进行标准化。</p>
+<h2>参考效果</h2>
+<figure class="figure">
+<a href="landau_sums.png"><img src="landau_sums.png" width="1260" height="800" alt="1、5、20 和 100 层的总能损分布及具有相同均值和标准差的高斯曲线"/></a>
+<figcaption class="caption">蓝色直方图为总能损分布，红线为具有相同均值和标准差的高斯分布，已按事例数和分道宽度归一。</figcaption>
+</figure>
+<figure class="figure">
+<a href="landau_standardized.png"><img src="landau_standardized.png" width="1050" height="530" alt="四种厚度的标准化总能损分布与标准高斯分布的比较"/></a>
+<figcaption class="caption">标准化后，各组可以直接比较峰形与两侧的对称性。红色虚线为标准高斯分布。</figcaption>
+</figure>
+</main>
+<script>
+const choices=document.querySelectorAll("[data-code-language]");
+for (const choice of choices) {
+  choice.addEventListener("click", () => {
+    for (const item of choices) {
+      item.setAttribute("aria-pressed", String(item===choice));
+      document.getElementById(item.getAttribute("aria-controls")).hidden=item!==choice;
+    }
+  });
+}
+</script>
+</body>
+</html>

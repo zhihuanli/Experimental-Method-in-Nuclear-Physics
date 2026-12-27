@@ -18,7 +18,7 @@
 ## 计数统计与误差分析
 
 - [作业 2.1：相邻事件时间间隔](chapt2/coursework2.1/2.1_Statistical_Distribution.html)（对应第二章）
-- **作业 2.2：中心极限定理——从 Landau 到 Gaussian**（对应第二章）。参考[中心极限定理示例](chapt2/2.centerlimit.html)，从截断的 Landau 分布抽样，表示粒子在薄探测器中的能量损失；将多个独立抽样的能量损失相加，表示厚度逐步增加的探测器，比较总能量损失分布并验证其逐步过渡到 Gaussian 分布。
+- [作业 2.2：中心极限定理——从 Landau 到 Gaussian](chapt2/coursework2.2/2.2_Landau_Gaussian.html)（对应第二章）
 
 ## 探测器刻度与性能
 
