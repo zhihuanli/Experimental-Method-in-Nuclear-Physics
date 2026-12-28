@@ -7858,11 +7858,11 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="%E4%BD%9C%E4%B8%9A%E8%A6%81%E6%B1%82">作业要求<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A%E8%A6%81%E6%B1%82">¶</a></h2><ol>
-<li>按上述结构保存作业 1.2 的模拟数据。重新打开文件，用 <code>Print()</code> 查看 tree 结构，检查 entry 数是否与保存的模拟粒子数一致。</li>
-<li>参照实验数据处理页，依次重复各项能量关联分析：D1–D2 关联；D2 停止与穿透事例的叠加和分别显示；D2–D3 关联；薄探测器近似下的 PID；有限厚度经验 PID；最后作 PID 参数的一维投影。将实验页的 <code>dE1</code>、<code>dE2</code>、<code>dE3</code> 对应到 <code>e[0]</code>、<code>e[1]</code>、<code>e[2]</code>，并比较模拟与实验中的条带和穿透点。</li>
-<li>对“进阶：PID 参数的一维投影”中的每个峰，用已保存的 <code>A</code>、<code>Z</code> 分别选择粒子，将各核素的投影叠加到总投影上，标明峰与粒子种类的对应关系。如果不同核素的峰重叠，也应在图中说明。</li>
+<li>按上述结构保存作业 1.2 的模拟数据。重新打开文件，用 <code>Print()</code> 查看树的结构。</li>
+<li>画出 D1–D2 和 D2–D3 能量关联图。在 D1–D2 图中分别画出停止在 D2 和穿透 D2 的粒子，再将两组事例叠加显示。分别用薄探测器近似和有限厚度经验公式计算粒子鉴别参数（PID），画出 PID 与能量的二维分布及其在 PID 轴上的投影。将实验页的 <code>dE1</code>、<code>dE2</code>、<code>dE3</code> 对应到 <code>e[0]</code>、<code>e[1]</code>、<code>e[2]</code>，并比较模拟与实验中的条带和穿透点。</li>
+<li>按 <code>A</code> 和 <code>Z</code> 选取各核素，将它们的 PID 谱叠加在总谱上。标出各峰对应的核素和峰重叠的区域。</li>
 </ol>
-<p>本题的模拟记录不含入射位置和 hit 信息，因此不作实验页中的 D1 位置图，也不套用实验数据的 hit 筛选条件。能量关联与 PID 分析沿用作业 1.2 的探测器设置和分辨率处理。</p>
+<p>沿用作业 1.2 的探测器厚度和能量分辨率。对 D1、D2 读出均为正的事例，D3 读出为零表示粒子停止在 D2，D3 读出为正表示粒子穿透 D2。</p>
 <p>进度对应第 4 章。</p>
 </div>
 </div>

@@ -7815,8 +7815,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E6%96%B9%E6%B3%95">方法<a class="anchor-link" href="#%E6%96%B9%E6%B3%95">¶</a></h2><p>液体有机闪烁体中，中子主要通过反冲质子沉积能量，gamma 主要通过电子沉积能量。中子脉冲的慢成分占比通常更大，因此可用脉冲尾部积分与总积分的比值进行脉冲形状甄别（PSD）。</p>
-<p>处理时先修正每条波形的基线，再统一脉冲的时间位置，最后计算积分和 PSD。</p>
+<h2 id="%E6%96%B9%E6%B3%95">方法<a class="anchor-link" href="#%E6%96%B9%E6%B3%95">¶</a></h2><p>在有机液体闪烁体中，快中子主要通过反冲质子产生闪烁光，γ 射线主要通过次级电子产生闪烁光。中子脉冲的慢成分占比通常更大，因此可用脉冲尾部积分与总积分的比值进行脉冲形状甄别（PSD）。</p>
+<p>先扣除基线并对齐脉冲，再计算总积分、尾部积分和 PSD。</p>
 </div>
 </div>
 </div>
@@ -7924,7 +7924,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E5%9F%BA%E7%BA%BF%E4%BF%AE%E6%AD%A3">基线修正<a class="anchor-link" href="#%E5%9F%BA%E7%BA%BF%E4%BF%AE%E6%AD%A3">¶</a></h3><p>原始波形叠加了约 1665 ADC 的基线偏置，各次记录的偏置略有不同。积分前要减去每条波形自己的基线，否则偏置会随积分门长度累加到电荷中。</p>
+<h3 id="%E5%9F%BA%E7%BA%BF%E4%BF%AE%E6%AD%A3">基线修正<a class="anchor-link" href="#%E5%9F%BA%E7%BA%BF%E4%BF%AE%E6%AD%A3">¶</a></h3><p>原始波形的基线约为 1665 个 ADC 道，各次记录略有差异。积分前要减去每条波形自己的基线，否则偏置会随积分门长度累加到电荷中。</p>
 <p>用脉冲到来前的 40 个采样点估计基线，再从整条波形中减去它：</p>
 <p>$$b=\frac{1}{40}\sum_{i=0}^{39}y_i,\qquad y'_i=y_i-b.$$</p>
 </div>
@@ -8017,9 +8017,9 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="%E6%97%B6%E9%97%B4%E5%AF%B9%E9%BD%90">时间对齐<a class="anchor-link" href="#%E6%97%B6%E9%97%B4%E5%AF%B9%E9%BD%90">¶</a></h3><p>触发时刻相对于采样时钟会有变化，因此脉冲在各条记录中的位置并不完全相同。若直接使用固定积分门，同一个门的边界会落在不同的脉冲部位，尾部积分随之改变，给 PSD 带来额外的变化。时间对齐使积分门相对于脉冲的位置一致。</p>
-<p>通常应以脉冲前沿的 CFD（constant-fraction discriminator）定时位置作为时间起点。对于前沿形状相近、幅度不同的脉冲，CFD 可以减小幅度变化引起的定时偏移；数字处理中可用前沿达到固定幅度比例的位置确定时间参考。<a href="https://www.ortec-online.com/-/media/ametekortec/other/fast-timing-discriminator-introduction.pdf">CFD 定时简介</a></p>
-<p>这组液体闪烁体（LS）脉冲的上升沿很快、上升时间近似不变，主要形状差异在下降尾部。因此，前沿参考点到峰顶的时间间隔近似固定；峰顶又比较尖锐，找最大采样点就能方便地完成本例的积分门对齐。这是针对这组波形的简化，不替代精密时间测量中的 CFD 定时。</p>
-<p>若峰顶较宽、噪声较大，最大采样点容易跳动；若上升时间随事例变化，即使峰顶重合，脉冲前沿也可能没有对齐。一般情况下应使用适合该探测器脉冲的前沿定时方法，而不能直接照用峰顶对齐。</p>
+<p>可用恒比定时（CFD）确定脉冲前沿的参考时刻。对于前沿形状相近、幅度不同的脉冲，CFD 可以减小幅度变化引起的定时偏移；数字处理中可用前沿达到固定幅度比例的位置确定时间参考。<a href="https://www.ortec-online.com/-/media/ametekortec/other/fast-timing-discriminator-introduction.pdf">CFD 定时简介</a></p>
+<p>这组液体闪烁体（LS）脉冲的上升沿很快、上升时间近似不变，主要形状差异在下降尾部。因此，前沿参考点到峰顶的时间间隔近似固定；峰顶又比较尖锐，找最大采样点就能方便地完成本例的积分门对齐。</p>
+<p>若峰顶较宽、噪声较大，最大采样点容易跳动；若上升时间随事例变化，即使峰顶重合，脉冲前沿也可能没有对齐。</p>
 <p>取第一条波形的峰位 $k_0$ 为参考，找出当前波形的峰位 $k_{\max}$。减去常数基线不改变最大点的位置。</p>
 </div>
 </div>
@@ -8201,7 +8201,7 @@ PSD=\frac{Q_{\rm tail}}{Q_{\rm total}}.$$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="%E7%94%B5%E8%8D%B7%E7%A7%AF%E5%88%86%E4%B8%8E-PSD-%E4%BA%8C%E7%BB%B4%E5%9B%BE">电荷积分与 PSD 二维图<a class="anchor-link" href="#%E7%94%B5%E8%8D%B7%E7%A7%AF%E5%88%86%E4%B8%8E-PSD-%E4%BA%8C%E7%BB%B4%E5%9B%BE">¶</a></h3><p>对每条处理后的波形，在两个积分门内分别求和，再用 $Q_{\rm tail}/Q_{\rm total}$ 计算 PSD。每条波形在二维图中贡献一个事例：左图比较尾部积分与总积分，右图比较尾部占比与总积分。</p>
-<p>以下示例取 total gate 为 $[50,240)$、tail gate 为 $[72,240)$，长度分别为 380 ns 和 336 ns。在相近的 $Q_{\rm total}$ 下，中子脉冲的尾部占比更大，因此形成上方条带；gamma 位于下方。</p>
+<p>以下示例取 total gate 为 $[50,240)$、tail gate 为 $[72,240)$，长度分别为 380 ns 和 336 ns。在相近的 $Q_{\rm total}$ 下，中子脉冲的尾部占比更大，因此形成上方条带；γ 射线事例形成下方条带。</p>
 </div>
 </div>
 </div>
@@ -8239,7 +8239,7 @@ tail gate: [72, 240), 336 ns
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E5%9B%BA%E5%AE%9A-$Q_%7B%5Crm-total%7D$-%E5%8C%BA%E9%97%B4%E8%AE%A1%E7%AE%97-FoM">固定 $Q_{\rm total}$ 区间计算 FoM<a class="anchor-link" href="#%E5%9B%BA%E5%AE%9A-$Q_%7B%5Crm-total%7D$-%E5%8C%BA%E9%97%B4%E8%AE%A1%E7%AE%97-FoM">¶</a></h3><p>PSD 条带的位置和宽度随脉冲总积分变化，需要在相近的脉冲大小下比较分离效果。选择 $40000\le Q_{\rm total}&lt;60000$ 的事例，将其 PSD 填入一维直方图，再对 gamma 和 neutron 两个峰分别作 Gaussian fit。</p>
+<h3 id="%E5%9B%BA%E5%AE%9A-$Q_%7B%5Crm-total%7D$-%E5%8C%BA%E9%97%B4%E8%AE%A1%E7%AE%97-FoM">固定 $Q_{\rm total}$ 区间计算 FoM<a class="anchor-link" href="#%E5%9B%BA%E5%AE%9A-$Q_%7B%5Crm-total%7D$-%E5%8C%BA%E9%97%B4%E8%AE%A1%E7%AE%97-FoM">¶</a></h3><p>PSD 条带的位置和宽度随脉冲总积分变化，需要在相近的脉冲大小下比较分离效果。选择 $40000\le Q_{\rm total}&lt;60000$ 的事例，将其 PSD 填入一维直方图，分别用高斯函数拟合 γ 峰和中子峰。</p>
 <p>用拟合得到的峰位 $\mu$ 和 $FWHM=2.355\sigma$ 计算</p>
 <p>$$FoM=\frac{|\mu_n-\mu_\gamma|}{FWHM_n+FWHM_\gamma}.$$</p>
 <p>两峰相距越远、各自越窄，FoM 越大。左图标出所选总积分区间，右图给出该区间的 PSD 分布及拟合。</p>
@@ -8273,7 +8273,7 @@ FoM = 2.977; fit status = 0/0
 <img alt="selected Q total interval" src="fom_region.png" style="width:47%;"/>
 <img alt="PSD projection and Gaussian fits" src="fom_projection.png" style="width:47%;"/>
 </div>
-<p>该示例得到 $FoM\approx2.98$。这个数值只对应所选 $Q_{\rm total}$ 区间和积分门；不能直接当作整个二维分布的单一性能指标。</p>
+<p>该示例得到 $FoM\approx2.98$。这一结果对应所选 $Q_{\rm total}$ 区间和积分门。</p>
 </div>
 </div>
 </div>
@@ -8290,7 +8290,7 @@ FoM = 2.977; fit status = 0/0
 <p>归一化使每条波形在 total gate 内的面积都为 1，避免大脉冲主导平均值；逐点平均减小随机涨落，留下较清楚的脉冲形状。上图比较两类平均波形，下图给出差值 $D_i=\bar u_n(i)-\bar u_\gamma(i)$。</p>
 <p>差值为正的尾部表示中子脉冲在这里占有更大的面积比例。将差值在 tail gate 内求和，恰好得到两组事例平均 PSD 的差：</p>
 <p>$$\sum_{i=t_1}^{t_2-1}D_i=\overline{PSD}_n-\overline{PSD}_\gamma.$$</p>
-<p>这说明了尾部积分为什么能够甄别两类脉冲。平均波形帮助选择尾部区间，但门也不能无限延长：脉冲回到基线后的采样点主要增加噪声，最终门宽仍通过 FoM 比较。</p>
+<p>这说明了尾部积分为什么能够甄别两类脉冲。脉冲回到基线后，继续延长积分门主要增加噪声。可用 FoM 比较不同门宽的甄别效果。</p>
 </div>
 </div>
 </div>
@@ -8329,7 +8329,7 @@ FoM = 2.977; fit status = 0/0
 <h2 id="%E4%BD%9C%E4%B8%9A%E8%A6%81%E6%B1%82">作业要求<a class="anchor-link" href="#%E4%BD%9C%E4%B8%9A%E8%A6%81%E6%B1%82">¶</a></h2><ol>
 <li>参照上述方法处理全部波形，完成基线修正和时间对齐，绘制 $Q_{\rm tail}$–$Q_{\rm total}$ 与 $PSD$–$Q_{\rm total}$ 关联图。</li>
 <li>选择一个 $Q_{\rm total}$ 区间，拟合其中的 PSD 分布，计算 FoM。</li>
-<li>比较两类平均脉冲，选择积分门；在同一 $Q_{\rm total}$ 区间内比较调整前后的 FoM，给出所选门的范围。</li>
+<li>根据两类脉冲的平均波形选择积分门。在同一 $Q_{\rm total}$ 区间内比较调整前后的 FoM，给出所选门的范围。</li>
 </ol>
 <p>对应第九章。</p>
 </div>

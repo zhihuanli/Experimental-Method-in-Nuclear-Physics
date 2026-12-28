@@ -7828,7 +7828,7 @@ E_{\rm out}=E(R_{\rm out}),\qquad
 \Delta E=E_{\rm in}-E_{\rm out}.
 $$</p>
 <p>当 $R_{\rm out}=0$ 时，粒子已停止，直接令 $E_{\rm out}=0$；有剩余射程时再用 $E(R)$ 求出射能量。</p>
-<p>将上述关系写成接收 $(Z,A)$、入射能量和硅厚度的函数，供后面的三层探测器模拟调用。检查 $t=0$ 时能量沉积为零、厚度超过射程时粒子完全停止。列出 10、100、200 MeV 的 $^{4}\mathrm{He}$、$^{12}\mathrm{C}$、$^{16}\mathrm{O}$ 在 Si 中的射程。</p>
+<p>编写函数，根据粒子的 $(Z,A)$、入射能量和硅层厚度，计算沉积能量和出射能量。列出 10、100、200 MeV 的 $^{4}\mathrm{He}$、$^{12}\mathrm{C}$、$^{16}\mathrm{O}$ 在 Si 中的射程。</p>
 </div>
 </div>
 </div>
@@ -7840,7 +7840,7 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.-%E7%94%A8%E7%9B%B8%E5%90%8C%E5%AE%9E%E9%AA%8C%E8%AE%BE%E7%BD%AE%E6%A8%A1%E6%8B%9F-$%5E%7B4,6,8%7D%5Cmathrm%7BHe%7D$">2. 用相同实验设置模拟 $^{4,6,8}\mathrm{He}$<a class="anchor-link" href="#2.-%E7%94%A8%E7%9B%B8%E5%90%8C%E5%AE%9E%E9%AA%8C%E8%AE%BE%E7%BD%AE%E6%A8%A1%E6%8B%9F-$%5E%7B4,6,8%7D%5Cmathrm%7BHe%7D$">¶</a></h2><p>采用实验中的三层 Si 厚度：$1000\,\mu\mathrm{m}$、$500\,\mu\mathrm{m}$、$1000\,\mu\mathrm{m}$。在 $0&lt;\varepsilon\leq35$ MeV/u 范围内取一系列 $^{4,6,8}\mathrm{He}$ 入射能量，令总能量为 $E=A\varepsilon$，逐层计算 $\Delta E_1$、$\Delta E_2$、$\Delta E_3$ 和剩余能量。</p>
-<p>根据每层后的剩余能量区分停止与穿透。参照实验数据处理页，画出 $\Delta E_1$–$\Delta E_2$ 和 $\Delta E_2$–$\Delta E_3$ 关联图，分别显示停止在 D2 和穿透 D2 的粒子，并找出两条分支相接的穿透点。用剩余射程解释分支的变化，再与实验图比较条带位置和形状。</p>
+<p>画出 $\Delta E_1$–$\Delta E_2$ 和 $\Delta E_2$–$\Delta E_3$ 关联图。在第一张图中区分停止在 D2 和穿透 D2 的粒子，在第二张图中区分停止在 D3 和穿透 D3 的粒子。标出各自的穿透点，用剩余射程解释两条分支的走向，并与实验结果比较。</p>
 <h3 id="he-preview">预期效果</h3>
 <figure style="max-width:1000px;margin:1.25rem auto 1.65rem;text-align:center">
 <a href="he_branches.png"><img src="he_branches.png" alt="氦同位素在三层硅望远镜中的两组能损关联与穿透点" style="display:block;width:100%;height:auto" loading="lazy"/></a>
@@ -7876,13 +7876,13 @@ $^{14,15,16,17,18}\mathrm{O}$。</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-%E6%8E%A2%E6%B5%8B%E5%99%A8%E5%88%86%E8%BE%A8%E5%AF%B9%E7%B2%92%E5%AD%90%E9%89%B4%E5%88%AB%E7%9A%84%E5%BD%B1%E5%93%8D">4. 探测器分辨对粒子鉴别的影响<a class="anchor-link" href="#4.-%E6%8E%A2%E6%B5%8B%E5%99%A8%E5%88%86%E8%BE%A8%E5%AF%B9%E7%B2%92%E5%AD%90%E9%89%B4%E5%88%AB%E7%9A%84%E5%BD%B1%E5%93%8D">¶</a></h2><p>前面的计算给出理想能量沉积。为比较实验中粒子带的宽度，对每层探测器采用有效分辨模型：</p>
+<h2 id="4.-%E6%8E%A2%E6%B5%8B%E5%99%A8%E5%88%86%E8%BE%A8%E5%AF%B9%E7%B2%92%E5%AD%90%E9%89%B4%E5%88%AB%E7%9A%84%E5%BD%B1%E5%93%8D">4. 能量分辨率对粒子鉴别的影响<a class="anchor-link" href="#4.-%E6%8E%A2%E6%B5%8B%E5%99%A8%E5%88%86%E8%BE%A8%E5%AF%B9%E7%B2%92%E5%AD%90%E9%89%B4%E5%88%AB%E7%9A%84%E5%BD%B1%E5%93%8D">¶</a></h2><p>前面的计算给出理想能量沉积。为比较实验中粒子带的宽度，用下式描述各层探测器的能量展宽：</p>
 <p>$$
 \sigma(E)=\sqrt{\sigma_0^2+(rE)^2}.
 $$</p>
-<p>其中 $\sigma_0$ 表示近似与能量无关的基线和电子学噪声，$rE$ 表示相对响应变化。先完成理想能量的逐层计算，再给每层读出加入均值为零、标准差为 $\sigma(E)$ 的高斯涨落。读出涨落不改变传入下一层的粒子剩余能量。</p>
-<p>从 $\sigma_0=0.5$ MeV、$r=1\%$ 开始，在 $\sigma_0=0$–$1.0$ MeV、$r=0$–$2\%$ 的范围内改变参数。比较加入分辨率前后的鉴别图，选择一组能大致表现实验条带宽度的参数，并说明哪些同位素仍能分开。这里不要求精确拟合。</p>
-<h3 id="pid-preview">预期效果与实验数据</h3>
+<p>$E$ 为该层的沉积能量，$\sigma_0$ 为与能量无关的噪声项，$rE$ 为与能量成正比的展宽项。对有能量沉积的层，在读出值中加入均值为零、标准差为 $\sigma(E)$ 的高斯涨落。未到达的层记为 0。粒子进入下一层的能量仍按实际能损计算。</p>
+<p>从 $\sigma_0=0.5$ MeV、$r=1\%$ 开始，在 $\sigma_0=0$–$1.0$ MeV、$r=0$–$2\%$ 的范围内改变参数。比较不同能量分辨率下的鉴别图，选取能近似再现实验条带宽度的参数，说明哪些同位素仍能分辨。</p>
+<h3 id="pid-preview">模拟与实验结果</h3>
 <figure style="max-width:1000px;margin:1.25rem auto 1.65rem;text-align:center">
 <a href="telescope_resolution.png"><img src="telescope_resolution.png" alt="加入 0.5 MeV 常数项和 1% 相对项后的模拟粒子带" style="display:block;width:100%;height:auto" loading="lazy"/></a>
 <figcaption style="margin:.5rem auto 0;font-size:.94em;line-height:1.65;color:#425367"><b>加入读出涨落后的模拟谱。</b>各层均取 $\sigma_0=0.5$ MeV、$r=1\%$。</figcaption>

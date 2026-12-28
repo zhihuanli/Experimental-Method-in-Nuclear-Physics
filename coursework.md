@@ -22,7 +22,7 @@
 
 ## 探测器刻度与性能
 
-- [作业 3.1：从标准源能谱提取 HPGe 探测器性能](chapt3/coursework3.1/3.1_HpGe_gamma_calibration.html?v=lines31)（对应第三章）
+- [作业 3.1：HPGe 探测器的能量刻度、能量分辨率与全能峰效率](chapt3/coursework3.1/3.1_HpGe_gamma_calibration.html?v=eff31)（对应第三章）
 
 ## 事件数据存储与关联分析
 

@@ -229,9 +229,9 @@ CSDA），沿粒子路径计算平均能量损失，不考虑能损和射程涨�
 \varepsilon=\frac{E}{A},\qquad
 S(\varepsilon)=-\frac{dE}{dx}&gt;0.
 \]</span></p>
-<p><span class="math inline">\(E\)</span> 是粒子的总动能，<span class="math inline">\(A\)</span> 是质量数。LISE++ 给出的 <span class="math inline">\(S\)</span> 已是整颗离子的总能量损失率，不再乘以
+<p><span class="math inline">\(E\)</span> 是粒子的总动能，<span class="math inline">\(A\)</span> 是质量数。LISE++ 给出的 <span class="math inline">\(S\)</span> 是整个离子单位路程的平均能量损失，不再乘以
 <span class="math inline">\(A\)</span>。</p>
-<p>为了使 <span class="math inline">\(R\)</span> 和 <span class="math inline">\(S\)</span> 描述同一种连续慢化过程，两条曲线选用同一模型，并核对导出文件的表头。可在
+<p>为了使 <span class="math inline">\(R\)</span> 和 <span class="math inline">\(S\)</span> 描述同一种连续慢化过程，射程和阻止本领选用同一模型。可在
 LISE++ 中选择 <code>micron</code>，读入 ROOT
 后统一换算为 mm：</p>
 <p><span class="math display">\[
@@ -250,7 +250,7 @@ R_{\mathrm{target}}=127\ \mathrm{mm},\qquad
 E_0=A\varepsilon_0.
 \]</span></p>
 <p>求出每核子入射能量 <span class="math inline">\(\varepsilon_0\)</span>
-和总入射能量 <span class="math inline">\(E_0\)</span>。再把 <span class="math inline">\(\varepsilon_0\)</span> 代回 <span class="math inline">\(R(\varepsilon)\)</span>，确认两种粒子的射程均为约 127 mm。</p>
+和总入射能量 <span class="math inline">\(E_0\)</span>。</p>
 <h2 id="剩余射程法">3. 用剩余射程构造 Bragg 曲线</h2>
 <p>粒子到达深度 <span class="math inline">\(x\)</span>
 后，剩余射程和能量为</p>
@@ -267,10 +267,10 @@ S(x)=S\!\left(\frac{E(x)}{A}\right)=S\!\left(\varepsilon(x)\right).
 <span class="math inline">\(^{12}\mathrm{C}\)</span> 的曲线画在同一张图中：横轴为深度
 <span class="math inline">\(x\)</span>（mm），纵轴为 <span class="math inline">\(-dE/dx\)</span>（MeV/mm）。从第一个 <span class="math inline">\(x&gt;0\)</span> 的深度点开始绘图，横轴和纵轴均使用对数刻度，并用图例区分粒子。</p>
 <h3 id="参考效果">参考效果</h3>
-<p>两条曲线的射程均约为 127 mm，在射程末端附近达到峰值后下降。<span class="math inline">\(^{12}\mathrm{C}\)</span> 的阻止本领整体高于质子。右图放大停止前最后 40 μm，便于观察峰后的下降端。</p>
+<p>两条曲线的射程均约为 127 mm，在射程末端附近达到峰值后下降。<span class="math inline">\(^{12}\mathrm{C}\)</span> 的阻止本领整体高于质子。右图放大粒子停止前的最后 40 μm。</p>
 <figure>
 <img alt="质子和碳十二在水中具有相同射程时的 Bragg 曲线参考图" src="result.png" style="width:820px;max-width:100%;height:auto"/>
-<figcaption>由同一套 ATIMA 1.2 LS 阻止本领数据计算的参考结果：质子（红）和 <span class="math inline">\(^{12}\mathrm{C}\)</span>（绿）在水中的射程均为 127 mm。两图均采用双对数坐标；右图以剩余距离 <span class="math inline">\(R-x\)</span> 为横轴，显示 Bragg 峰及其后的低能下降。</figcaption>
+<figcaption>本例对 ATIMA 1.2 LS 给出的阻止本领的倒数积分求射程。质子（红）和 <span class="math inline">\(^{12}\mathrm{C}\)</span>（绿）在水中的射程均为 127 mm。两图均采用双对数坐标；右图以剩余距离 <span class="math inline">\(R-x\)</span> 为横轴，显示 Bragg 峰及其后的低能下降。</figcaption>
 </figure>
 <h2 id="离散积分">4. 用离散积分计算并比较</h2>
 <h3 id="固定位置步长">4.1 固定位置步长</h3>
@@ -302,7 +302,7 @@ x_{i+1}=x_i+\Delta x_i,\qquad
 将三种方法得到的曲线画在一起，比较停止深度和峰形。减小步长，观察两种逐步积分的结果是否趋近剩余射程法的结果。</p>
 <h2 id="物理解释">5. 解释计算结果</h2>
 <p>根据相同射程下的两条 Bragg 曲线，解释质子和 <span class="math inline">\(^{12}\mathrm{C}\)</span> 所需入射能量、阻止本领和 Bragg
-峰的差别，并选择合理的步长复现 Bragg 峰后的下降端结构。</p>
+峰的差别，并选择合理的步长复现 Bragg 峰后的下降段。</p>
 <p>进度对应第 1 章。</p>
 </body>
 </html>
