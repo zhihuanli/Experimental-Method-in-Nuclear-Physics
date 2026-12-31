@@ -1,0 +1,9 @@
+# 延迟线 PPAC 讲义的维护
+
+讲义正文、公式、参数和模拟代码都在上一级的 Delay_Line_PPAC.ipynb 中。用 Python 3、NumPy、Matplotlib 3.7 以上版本、IPython 和 matplotlib-inline 运行。图和表使用已保存的输出。更改计算条件后，从头运行并更新文中的默认条件与数值。
+
+离线阅读页由已执行的 notebook 生成。导出使用 Python 的 nbformat、nbconvert、Beautiful Soup、Pygments，以及 Node.js 和 KaTeX。安装标准的 katex 包，或将 KATEX_DIST 指向本地 KaTeX 的 dist 目录。在课程根目录运行以下命令。
+
+    python chapter4/PPAC/_build/reader.py
+
+输出为 chapter4/PPAC/Delay_Line_PPAC_time_domain.html。导出时嵌入公式、字体和插图，代码默认折叠。课程资料入口、下载链接和第 9 节的图表应在发布后复查。

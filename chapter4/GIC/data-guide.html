@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>GIC 数据与运行说明</title>
+<style>
+body{margin:0;background:#fff;color:#222;font:17px/1.7 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:30px 24px 70px}
+h1{font-size:1.85rem}h2{font-size:1.4rem;border-bottom:1px solid #ddd;padding-top:22px}
+h3{font-size:1.12rem}a{color:#145787}pre{background:#f6f7f8;padding:14px;overflow:auto;font:14px/1.55 monospace}
+code{font-size:.9em}table{border-collapse:collapse;margin:18px 0;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}
+figure{margin:18px auto 26px;max-width:780px}figure img{width:100%;height:auto}figcaption{font-size:15px;color:#555;text-align:center}
+img{max-width:100%;height:auto}nav,.language-choice{padding:10px 0}button{font:inherit;padding:5px 14px;margin-right:8px;cursor:pointer}
+button[aria-pressed=true]{background:#164a70;color:white;border-color:#164a70}.cpp{display:none}
+body[data-language=cpp] .python{display:none}body[data-language=cpp] .cpp{display:block}
+.output{background:#fff;border-left:3px solid #ccc}.downloads{font-size:15px}blockquote{margin-left:0;padding-left:16px;border-left:3px solid #aaa}
+</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
+<body data-language="python"><main><nav><a href="../../reference.html">学习资料</a> ·
+<a href="GIC_simulation.html">GIC 信号形成</a> · <a href="Experimental_Data_Analysis.html">实验波形分析</a></nav>
+<h1 id="GIC-%E5%AD%A6%E4%B9%A0%E5%AE%9E%E4%BE%8B">GIC &#23398;&#20064;&#23454;&#20363;<a class="anchor-link" href="#GIC-%E5%AD%A6%E4%B9%A0%E5%AE%9E%E4%BE%8B">&#182;</a></h1><ol>
+<li><a href="GIC_simulation.html">信号形成与模拟</a>：电离径迹、感应电流与电荷、前放电压、能量—角度关联与波形累积图。</li>
+<li><a href="Experimental_Data_Analysis.html">实验波形、成型与物理量提取</a>：原始与滤波波形、峰高关联、pole-zero correction、梯形成型、定时、角度选择与实验—模拟比较。</li>
+</ol>
+<p>每页开头可选择 PyROOT 或 ROOT C++。网页已保留代码运行的文字输出与图。运行时将 notebook 与下表中的输入文件放在同一目录，先运行信号模拟，再运行实验分析；配套 ROOT 数据不在公开仓库中。</p>
+<table>
+<thead>
+<tr>
+  <th>文件</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="srim_stopping.txt">srim_stopping.txt</a></td>
+  <td>MeV、MeV/mm、mm 三列 SRIM 数据</td>
+</tr>
+<tr>
+  <td><a href="alpha_0.922barAr+3.45%CO2.txt">原始 SRIM 表</a></td>
+  <td>原始单位、气体密度和计算信息</td>
+</tr>
+<tr>
+  <td><code>gic_experiment.root</code></td>
+  <td><code>fall.root</code> 的全部 5500 条实验事件；原采样值、顺序和分支均保留</td>
+</tr>
+<tr>
+  <td><code>gic_filtered.root</code></td>
+  <td><code>fana.root</code> 的全部 5500 条已处理记录；与原始记录逐事件对应</td>
+</tr>
+<tr>
+  <td><code>generate_grid.C</code></td>
+  <td>将正文的单条径迹计算重复用于 9 个能量、19 个角度，生成 <code>gic_grid.root</code></td>
+</tr>
+<tr>
+  <td><a href="data_provenance.json">data_provenance.json</a></td>
+  <td>数据来源、原文件校验值和派生方法</td>
+</tr>
+</tbody>
+</table>
+<p>两本 notebook 只需要 ROOT（PyROOT 版另用 NumPy）；C++ 版也提供同名 <code>.C</code> macro。<code>generate_grid.C</code> 与 notebook 放在同一目录。实验分析读取模拟部分生成的 <code>gic_templates.txt</code>。<code>.C</code> macro 从本目录运行，图输出到 <code>figures/</code>。</p>
+<h2 id="%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%A4%84%E7%90%86">&#27169;&#22411;&#19982;&#22788;&#29702;<a class="anchor-link" href="#%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%A4%84%E7%90%86">&#182;</a></h2><ul>
+<li>保留原装置、气体和四组 α 能量。两区漂移速度为 40、34 mm/μs，前放时间常数 27 μs。</li>
+<li>确定性示例用 2 keV 能损小段建立平均径迹，缩放到 SRIM projected range；不抽样径迹涨落。时间步长为 10 ns，按重叠时间计算电流，保证积分电荷不随到栅时刻的舍入而改变。</li>
+<li>模拟关联图使用确定的能量—角度网格，不添加噪声；每条波形的电流、电荷和前放响应来自同一计算。</li>
+<li>波形累积图显示采样点密度，不是平均波形或电荷积分。时间 bin 不小于采样间隔，幅度 bin 按所画物理量设置。</li>
+<li>实验波形与模拟波形不共享人为的电压刻度。形状比较采用前沿对齐与归一化，未归一化的幅度用于电荷及能量讨论。</li>
+<li>梯形成型演示电荷读出的原理；未把得到的 ADC 幅度当作已经刻度的 MeV。滤波峰高、成型幅度和积分电荷分别标注，不混用。</li>
+</ul>
+<h2 id="%E9%87%8D%E5%BB%BA%E7%BD%91%E9%A1%B5">&#37325;&#24314;&#32593;&#39029;<a class="anchor-link" href="#%E9%87%8D%E5%BB%BA%E7%BD%91%E9%A1%B5">&#182;</a></h2><p>教师环境需安装 <code>nbformat</code>、<code>nbconvert</code>、NumPy 和 ROOT。<code>_sources/</code> 中的 Markdown 文件是正文与双语代码的维护源；<code>build_lessons.py</code> 执行 PyROOT 代码、运行 C++ macro，并把输出和图放在相应代码之后。</p>
+<div class="highlight"><pre><span></span>python3<span class="w"> </span>build_lessons.py
+</pre></div>
+<p>如需从原始数据重建教学输入：</p>
+<div class="highlight"><pre><span></span>python3<span class="w"> </span>prepare_data.py<span class="w"> </span>--experimental<span class="w"> </span>/path/to/fall.root<span class="w"> </span>--processed<span class="w"> </span>/path/to/fana.root
+</pre></div>
+<p><code>Simulation_Pulses.html</code> 与 <code>comparison_of_pulse_shapes.html</code> 保留为旧链接入口，分别转到模拟与实验分析的相应章节，不再重复保存一套教程内容。</p>
+</main><script>
+function setLanguage(lang){document.body.dataset.language=lang;
+document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+try{localStorage.setItem('gic-language',lang)}catch(e){}}
+try{setLanguage(localStorage.getItem('gic-language')||'python')}catch(e){setLanguage('python')}
+</script></body></html>

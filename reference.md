@@ -55,10 +55,16 @@
 
 ## 第四章：气体探测器
 
+### 延迟线平行板雪崩计数器（PPAC）
+
+[气体探测器的感应信号与位置读出](chapter4/PPAC/Delay_Line_PPAC_time_domain.html) · [下载 Jupyter Notebook](chapter4/PPAC/Delay_Line_PPAC.ipynb)
+
+从气体电离、漂移和雪崩放大出发，计算各阴极条的感应电流，分析延迟线两端的时间差与电荷重心的关系。结合[均匀照射](chapter4/PPAC/Delay_Line_PPAC_time_domain.html#unit9)和[多狭缝掩膜](chapter4/PPAC/Delay_Line_PPAC_time_domain.html#unit10)，区分计数堆积、探测效率和局部位置分辨。
+
 ### 栅极电离室（GIC）
 
-1. [信号形成与模拟](chapt4/GIC/GIC_simulation.html)：α 径迹、感应电流与电荷、前放响应、能量—角度关联与波形累积图。
-2. [实验波形、成型与物理量提取](chapt4/GIC/Experimental_Data_Analysis.html)：原始与滤波波形、成型与定时、阴极—阳极关联、角度选择及实验—模拟比较。
+1. [信号形成与模拟](chapter4/GIC/GIC_simulation.html)：α 径迹、感应电流与电荷、前放响应、能量—角度关联与波形累积图。
+2. [实验波形、成型与物理量提取](chapter4/GIC/Experimental_Data_Analysis.html)：原始与滤波波形、成型与定时、阴极—阳极关联、角度选择及实验—模拟比较。
 
 ### 参考文献
 
@@ -66,7 +72,7 @@
 2. J. Liu et al., “[The impacts of the ballistic deficit and electron attachment on the pulse shapes of the Frisch-grid ionization chamber](https://doi.org/10.1016/j.nima.2021.165751),” *Nucl. Instrum. Methods A* **1014**, 165751 (2021).
 3. J. Liu et al., “[Improved method to measure the electron drift velocity using the Frisch-grid ionization chamber](https://doi.org/10.1016/j.nima.2021.165363),” *Nucl. Instrum. Methods A* **1004**, 165363 (2021).
 4. J. Liu et al., “[Research on the electron attachment of oxygen using a Frisch-grid ionization chamber](https://doi.org/10.1016/j.nima.2021.165669),” *Nucl. Instrum. Methods A* **1013**, 165669 (2021).
-5. H. Kumagai et al., “[Development of Parallel Plate Avalanche Counter (PPAC) for BigRIPS fragment separator](chapt4/ref/PPAC.pdf),” *Nucl. Instrum. Methods B* **317**, 717–727 (2013).
+5. H. Kumagai et al., “[Development of Parallel Plate Avalanche Counter (PPAC) for BigRIPS fragment separator](chapter4/ref/PPAC.pdf),” *Nucl. Instrum. Methods B* **317**, 717–727 (2013).
 
 ## 后续课程
 
