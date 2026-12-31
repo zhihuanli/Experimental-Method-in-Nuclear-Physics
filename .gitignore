@@ -2,13 +2,15 @@
 test.h
 chapt10/
 
-/tutorial/**/*.ipynb
-.DS_Store
+# Jupyter sources and checkpoints stay in the local course directory.
+*.ipynb
 .ipynb_checkpoints/
+# Notebook saved without the standard filename extension.
+/chapt2/coursework2.2/2.2_half_life
+
+.DS_Store
 __pycache__/
 _legacy/
 _teacher/
 /Data/
 /work/
-/chapt1/telescope/*.ipynb
-/chapt1/coursework1.2/coursework1.2-revised.ipynb

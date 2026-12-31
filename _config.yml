@@ -6,6 +6,8 @@ lang: zh-CN
 # Their TeX double braces are not Liquid template expressions.
 exclude:
   - chapt3/sources
-  # Keep editable sources in Git, outside the published course site.
+  # Exclude local notebooks when building the site from the course directory.
   - "*.ipynb"
   - "**/*.ipynb"
+  - "**/.ipynb_checkpoints"
+  - chapt2/coursework2.2/2.2_half_life
