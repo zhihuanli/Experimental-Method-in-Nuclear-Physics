@@ -2,7 +2,7 @@
 
 一个衰变实验记录了逐事件的时间 $t_j$，要从中求平均寿命 $\tau$。本页使用 50 事件与 10,000 事件模拟样本，依次用 **unbinned ML、binned Poisson ML 和 least squares** 拟合，比较分箱与少计数的影响。方法定义与 [ROOT Fit](ROOT_Fit_Tutorial.html) 和 [RooFit](RooFit%20mini%20tutorial.html) 教程一致。
 
-**运行方法：** 下载[完整运行包](fitting_tutorials.zip)，打开 `ML_fit.ipynb` 并选择 PyROOT kernel，按顺序运行；或在解压目录执行 `root -l -b -q ML_Fit_Comparison.C`。网页顶部可切换两种语言，下面的数值与图由代码实际生成。
+下载[ROOT C++ 宏和讲义数据](fitting_tutorials.zip)，解压后在该目录运行 `root -l -b -q ML_Fit_Comparison.C`。使用 PyROOT 时，在同一目录新建 Python 3 Notebook，按顺序运行网页中的代码。
 
 ## 1. 数据和拟合范围
 

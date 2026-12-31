@@ -18,8 +18,8 @@ blockquote{border-left:3px solid #bbb;margin-left:0;padding-left:18px}details{ma
 <body data-language="python"><main><nav><a href="../reference.html">学习资料</a> · <a href="ROOT_Fit_Tutorial.html">ROOT Fit</a> · <a href="RooFit%20mini%20tutorial.html">RooFit</a></nav>
 <h1 id="topic-0">RooFit：从 PDF 到组合模型与 likelihood</h1><div class="language-choice">代码语言：<button data-lang="python" onclick="setLanguage('python')" aria-pressed="true">PyROOT</button><button data-lang="cpp" onclick="setLanguage('cpp')" aria-pressed="false">ROOT C++</button></div><details><summary>目录</summary><ol><li><a href="#topic-1">1. 函数与归一化 PDF</a></li><li><a href="#topic-4">2. 第一次 unbinned fit</a></li><li><a href="#topic-7">3. 从 TTree 或 TH1 导入数据</a></li><li><a href="#topic-8">4. Signal + background：同一份讲义数据</a></li><li><a href="#topic-13">5. 从 unbinned 到 binned：先求每个 bin 的概率</a></li><li><a href="#topic-16">6. 产额、积分与派生量的误差</a></li><li><a href="#topic-19">7. 指数衰减：有限观察范围与寿命</a></li><li><a href="#topic-21">8. 参数误差：曲率法、profile 与 MINOS</a></li><li><a href="#topic-24">9. 多维模型与 simultaneous fit</a></li><li><a href="#topic-27">10. 用 toy experiments 验证参数误差</a></li><li><a href="#topic-28">11. 保存、恢复和继续分析</a></li><li><a href="#topic-29">12. Guideline：把例子换成自己的数据</a></li><li><a href="#topic-30">资料与文件</a></li></ol></details><p>能谱分析中，一个峰可能叠加在连续本底上；不同探测器测到的谱可能共享峰位，却有不同的分辨；有时需要直接拟合逐事件的能量或时间，而不是先建立 histogram。RooFit 用归一化的 probability density function（PDF）、数据集和 likelihood 来组织这些问题。</p>
 <p>本教程从一个 Gaussian PDF 开始，依次引入数据、workspace、signal + background、extended likelihood、误差与验证。后面用多维模型和 simultaneous fit 展示同一套对象如何扩展到实际分析。建议先学习第二章参数估计，并读过 <a href="ROOT_Fit_Tutorial.html">ROOT Fit：从数据、模型到参数与误差</a>。</p>
-<p>网页顶部可以统一切换 PyROOT / ROOT C++。下载的 notebook 用 <strong>Python 3 / PyROOT kernel</strong> 从上到下执行，每段之后可展开对应的 C++。全部例子均为教学模拟数据；signal + background 使用与课堂讲义逐事件相同的 600 个质量值，图与打印结果由实际运行生成。</p>
-<p><strong>先运行一次：</strong> 下载<a href="fitting_tutorials.zip">完整运行包</a>，解压后在该目录打开 notebook，用能 <code>import ROOT</code> 的 Python kernel 从上到下运行。C++ 用户执行 <code>root -l -b -q RooFit_Tutorial.C</code>。保留同目录下的 <code>data/</code> 文件夹；输出图片在 <code>fit_figures/</code> 中。</p>
+<p>网页顶部可切换 PyROOT 和 ROOT C++。全部例子使用教学模拟数据。signal + background 拟合使用与课堂讲义逐事件相同的 600 个质量值。</p>
+<p>下载<a href="fitting_tutorials.zip">ROOT C++ 宏和讲义数据</a>，解压后在该目录运行 <code>root -l -b -q RooFit_Tutorial.C</code>。使用 PyROOT 时，在同一目录新建 Python 3 Notebook，按顺序运行网页中的代码。保留 <code>data/</code> 文件夹，输出图片保存在 <code>fit_figures/</code>。</p>
 <h2 id="topic-1">1. 函数与归一化 PDF</h2><p><code>TF1("f","gaus",...)</code> 中的幅度是自由参数，函数积分一般不为 1。RooFit 的 Gaussian PDF 则表示在所选观测范围内的概率密度：</p>
 <p>$$p(x\mid\mu,\sigma)=\frac{\exp[-(x-\mu)^2/(2\sigma^2)]}
 {\int_{x_\min}^{x_\max}\exp[-(u-\mu)^2/(2\sigma^2)]du}.$$</p>
@@ -1013,7 +1013,7 @@ Restored ns = 90.9550
 <li><strong>保存整套分析。</strong> 保留原始数据、workspace、拟合结果和 snapshot；比较另一次拟合后，先恢复 snapshot 再画原结果。</li>
 </ol>
 <h2 id="topic-30">资料与文件</h2><ul>
-<li><a href="fitting_tutorials.zip">完整运行包（含讲义数据）</a> · <a href="RooFit%20mini%20tutorial.ipynb">下载本教程 notebook</a> · <a href="RooFit_Tutorial.C">ROOT C++ 完整宏</a>。运行宏使用 <code>root -l -b -q RooFit_Tutorial.C</code>。</li>
+<li><a href="fitting_tutorials.zip">ROOT C++ 宏和讲义数据</a> · <a href="RooFit_Tutorial.C">本节 C++ 宏</a></li>
 <li>L. Moneta, <a href="https://twiki.cern.ch/twiki/pub/Main/ROOTRioTutorial/ROOT_Rio2015_Fitting.pdf"><em>Fitting and Parameter Estimation</em></a>, ROOT Tutorial at UERJ, Rio de Janeiro (2015), pp. 39–77.</li>
 <li>W. Verkerke and D. Kirkby, “The RooFit toolkit for data modeling,” <em>eConf</em> C0303241, MOLT007 (2003), <a href="https://arxiv.org/abs/physics/0306116">arXiv:physics/0306116</a>.</li>
 <li>ROOT Collaboration, <a href="https://root.cern.ch/doc/master/group__tutorial__roofit.html"><em>RooFit tutorials</em></a>, especially rf101 (basics), rf109 (residual), rf202 (extended likelihood), rf501 (simultaneous fit), rf614 (bin integration), rf801 (toy studies).</li>

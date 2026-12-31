@@ -6,4 +6,4 @@
 
     python chapter4/PPAC/_build/reader.py
 
-输出为 chapter4/PPAC/Delay_Line_PPAC_time_domain.html。导出时嵌入公式、字体和插图，代码默认折叠。课程资料入口、下载链接和第 9 节的图表应在发布后复查。
+输出为 chapter4/PPAC/Delay_Line_PPAC_time_domain.html。导出时嵌入公式、字体和插图，代码默认折叠。发布后复查课程资料入口和第 9 节的图表。网页仅提供讲义与可展开的代码，保留 Notebook 作为编辑和计算源文件。

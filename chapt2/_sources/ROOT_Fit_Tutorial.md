@@ -4,9 +4,9 @@
 
 本教程保留 weighted least squares、单峰拟合、少计数的 Poisson likelihood 与 least-squares 比较，再用课堂的 600 个 signal + background 事件完成联合拟合。每一步都给出模型、运行代码、实际结果和图；参数误差按讲义的曲率法与 likelihood 区间法处理。建议在学习第二章的参数估计后阅读；基本的 `TH1`、`TGraph` 与作图操作见 [ROOT Tutorial I](../tutorial/ROOT/ROOT_Tutorial_I_CPP.html)。
 
-网页顶部可统一切换语言。下载的 notebook 使用 **Python 3 / PyROOT kernel**，从上到下运行；每段代码下可展开对应的 ROOT C++。图和打印结果由实际运行生成，C++ 完整宏在文末。全部例子均为教学模拟数据。第 4 节读取讲义的固定数据，其余入门例子保留原来的模拟设置。
+网页顶部可切换 PyROOT 和 ROOT C++。每段代码下方给出运行结果。第 4 节使用讲义中的固定数据，其余例子使用教学模拟数据。
 
-**先运行一次：** 下载文末的[完整运行包](fitting_tutorials.zip)，解压后在该目录打开 notebook，选择能 `import ROOT` 的 Python kernel，按顺序运行所有单元。C++ 用户在同一目录执行 `root -l -b -q ROOT_Fit_Tutorial.C`。`data/` 与代码放在一起；输出图片保存在 `fit_figures/`。
+下载[ROOT C++ 宏和讲义数据](fitting_tutorials.zip)，解压后在该目录运行 `root -l -b -q ROOT_Fit_Tutorial.C`。使用 PyROOT 时，在同一目录新建 Python 3 Notebook，按顺序运行网页中的代码。保留 `data/` 文件夹，输出图片保存在 `fit_figures/`。
 
 ## 1. 数据的误差决定拟合方法
 
@@ -868,7 +868,7 @@ std::cout << "Saved: root_fit_example.root" << std::endl;
 
 ## 资料与文件
 
-- [完整运行包（含讲义数据）](fitting_tutorials.zip) · [下载本教程 notebook](ROOT_Fit_Tutorial.ipynb) · [ROOT C++ 完整宏](ROOT_Fit_Tutorial.C)。C++ 宏可用 `root -l -b -q ROOT_Fit_Tutorial.C` 运行。
+- [ROOT C++ 宏和讲义数据](fitting_tutorials.zip) · [本节 C++ 宏](ROOT_Fit_Tutorial.C)
 - L. Moneta, [*Fitting and Parameter Estimation*](https://twiki.cern.ch/twiki/pub/Main/ROOTRioTutorial/ROOT_Rio2015_Fitting.pdf), ROOT Tutorial at UERJ, Rio de Janeiro (2015), pp. 6–38.
 - ROOT Collaboration, [*Fitting histograms*](https://root.cern.ch/manual/fitting/), ROOT Manual；[TH1](https://root.cern.ch/doc/master/classTH1.html)、[TFitResult](https://root.cern.ch/doc/master/classTFitResult.html)、[TF1](https://root.cern.ch/doc/master/classTF1.html) reference documentation.
 - S. Baker and R. D. Cousins, “Clarification of the use of chi-square and likelihood functions in fits to histograms,” *Nucl. Instrum. Methods* **221**, 437–442 (1984), [doi:10.1016/0167-5087(84)90016-4](https://doi.org/10.1016/0167-5087(84)90016-4).

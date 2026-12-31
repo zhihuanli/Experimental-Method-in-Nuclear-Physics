@@ -79,7 +79,7 @@ template="""<!DOCTYPE html>
 <title>气体探测器的感应信号与位置读出</title><style>CSSHERE</style></head>
 <body id="top"><aside class="sidebar"><div class="toc">目录</div>
 <nav>TOCHERE</nav><button id="toggle" type="button">展开全部代码</button></aside>
-<main><div class="course-links"><a href="../../reference.html#第四章气体探测器">学习资料与实例</a><a href="Delay_Line_PPAC.ipynb" download>下载 Jupyter Notebook</a></div>
+<main><div class="course-links"><a href="../../reference.html#第四章气体探测器">学习资料与实例</a></div>
 CONTENTHERE<footer><a href="../../reference.html#第四章气体探测器">返回气体探测器</a>　·　<a href="#top">回到页首</a></footer></main>
 <dialog id="magnify" aria-label="放大插图"><button type="button" id="dismiss">关闭</button><div class="imageview"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt=""></div></dialog>
 <script>

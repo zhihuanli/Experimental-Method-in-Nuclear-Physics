@@ -30,7 +30,7 @@
 
 建议在学习参数估计后阅读。保留 least squares、unbinned / binned ML、extended ML 等方法的介绍与实际拟合，公式和误差处理与课堂讲义衔接。两本教程均可切换 PyROOT / ROOT C++，每个例子提供运行代码、实际结果和图。
 
-两份教程的 signal + background 部分共用讲义中的 **600 个事件**：在 2.6–3.8 GeV 内联合拟合信号数、本底数、峰位、峰宽和本底尺度。[下载完整运行包](chapt2/fitting_tutorials.zip)（含 notebook、C++ 宏及固定数据）。
+两份教程的 signal + background 部分共用讲义中的 **600 个事件**：在 2.6–3.8 GeV 内联合拟合信号数、本底数、峰位、峰宽和本底尺度。[下载 ROOT C++ 宏和讲义数据](chapt2/fitting_tutorials.zip)。
 
 1. [ROOT Fit：从数据、模型到参数与误差](chapt2/ROOT_Fit_Tutorial.html)：从标定点的 weighted least squares、Gaussian 单峰与少计数比较入手，再用讲义数据做 extended binned ML；学习 bin 积分、空 bin、峰面积、协方差、HESSE / MINOS 与结果检查。
 2. [RooFit：从 PDF 到组合模型与 likelihood](chapt2/RooFit%20mini%20tutorial.html)：从 PDF、likelihood 和参数估计入手；用同一批讲义数据实际运行 unbinned / binned、形状 / extended ML，说明 multinomial 与 Poisson 的衔接，并保留寿命拟合、profile、simultaneous fit 和 toy 验证。
@@ -57,7 +57,7 @@
 
 ### 延迟线平行板雪崩计数器（PPAC）
 
-[气体探测器的感应信号与位置读出](chapter4/PPAC/Delay_Line_PPAC_time_domain.html) · [下载 Jupyter Notebook](chapter4/PPAC/Delay_Line_PPAC.ipynb)
+[气体探测器的感应信号与位置读出](chapter4/PPAC/Delay_Line_PPAC_time_domain.html)
 
 从气体电离、漂移和雪崩放大出发，计算各阴极条的感应电流，分析延迟线两端的时间差与电荷重心的关系。结合[均匀照射](chapter4/PPAC/Delay_Line_PPAC_time_domain.html#unit9)和[多狭缝掩膜](chapter4/PPAC/Delay_Line_PPAC_time_domain.html#unit10)，区分计数堆积、探测效率和局部位置分辨。
 

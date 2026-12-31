@@ -17,7 +17,7 @@ blockquote{border-left:3px solid #bbb;margin-left:0;padding-left:18px}details{ma
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body data-language="python"><main><nav><a href="../reference.html">学习资料</a> · <a href="ROOT_Fit_Tutorial.html">ROOT Fit</a> · <a href="RooFit%20mini%20tutorial.html">RooFit</a></nav>
 <h1 id="topic-0">加权拟合与拟合结果的误差传播</h1><div class="language-choice">代码语言：<button data-lang="python" onclick="setLanguage('python')" aria-pressed="true">PyROOT</button><button data-lang="cpp" onclick="setLanguage('cpp')" aria-pressed="false">ROOT C++</button></div><details><summary>目录</summary><ol><li><a href="#topic-1">1. 为什么使用加权拟合</a></li><li><a href="#topic-2">2. 用 TGraphErrors 拟合，并读取完整结果</a></li><li><a href="#topic-3">3. 在 x = 5 处逐项计算误差</a></li><li><a href="#topic-4">4. 把同一计算推广到整条误差带</a></li><li><a href="#topic-6">5. 拟合均值与下一次测量</a></li><li><a href="#topic-7">6. Guideline</a></li></ol></details><p>一组测量值的精度不同，怎样拟合一条直线？得到截距和斜率后，怎样计算指定位置的拟合值及其误差？以下用六个测量点，按 <strong>测量误差 → weighted least squares → 参数协方差 → 拟合值误差带</strong> 的顺序完成计算。相关方法见 <a href="ROOT_Fit_Tutorial.html#weighted-uncertainty">ROOT Fit 教程</a>。</p>
-<p><strong>运行方法：</strong> 下载<a href="fitting_tutorials.zip">完整运行包</a>，打开 <code>linearfit_error band.ipynb</code>，选择 PyROOT kernel 并按顺序运行；或执行 <code>root -l -b -q Weighted_Fit_Uncertainty.C</code>。网页可切换 PyROOT / ROOT C++。</p>
+<p>下载<a href="fitting_tutorials.zip">ROOT C++ 宏和讲义数据</a>，解压后在该目录运行 <code>root -l -b -q Weighted_Fit_Uncertainty.C</code>。使用 PyROOT 时，在同一目录新建 Python 3 Notebook，按顺序运行网页中的代码。</p>
 <h2 id="topic-1">1. 为什么使用加权拟合</h2><p>拟合模型为 $f(x)=a+bx$。本例将给定的 $\sigma_i$ 作为已知的、彼此独立的 $y_i$ 测量标准差，$x_i$ 的误差可忽略。不同测量点的误差大小不同，因此对拟合的约束也不同。</p>
 <table>
 <thead>
