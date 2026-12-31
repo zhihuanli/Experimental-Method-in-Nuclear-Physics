@@ -59,7 +59,7 @@
 
 [气体探测器的感应信号与位置读出](chapter4/PPAC/Delay_Line_PPAC_time_domain.html)
 
-从气体电离、漂移和雪崩放大出发，计算各阴极条的感应电流，分析延迟线两端的时间差与电荷重心的关系。结合[均匀照射](chapter4/PPAC/Delay_Line_PPAC_time_domain.html#unit9)和[多狭缝掩膜](chapter4/PPAC/Delay_Line_PPAC_time_domain.html#unit10)，区分计数堆积、探测效率和局部位置分辨。
+从气体电离、漂移和雪崩放大出发，计算各阴极条的感应电流，分析延迟线两端的时间差与电荷重心的关系。结合[均匀照射](chapter4/PPAC/Delay_Line_PPAC_time_domain.html#unit9)和[多狭缝 mask](chapter4/PPAC/Delay_Line_PPAC_time_domain.html#unit10)，区分计数堆积、探测效率和局部位置分辨。
 
 ### 栅极电离室（GIC）
 

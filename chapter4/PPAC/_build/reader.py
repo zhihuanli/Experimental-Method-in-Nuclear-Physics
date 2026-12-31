@@ -47,7 +47,7 @@ for c in book.cells:
             i+=1
             name=s.splitlines()[0][3:].strip()
             num,title=name.split('　',1)
-            short={1:'电离、倍增与漂移',2:'分条阴极上的感应电流',3:'条电荷与位置插值',4:'BigRIPS 的延迟线 PPAC',5:'气隙与感应宽度',6:'单次入射的条电流',7:'延迟线两端的波形',8:'有限长 LC 延迟线',9:'均匀照射、斜率与分辨',10:'多狭缝掩膜与条内扫描',11:'气隙、条距与定时'}
+            short={1:'电离、倍增与漂移',2:'分条阴极上的感应电流',3:'条电荷与位置插值',4:'BigRIPS 的延迟线 PPAC',5:'气隙与感应宽度',6:'单次入射的条电流',7:'延迟线两端的波形',8:'实际延迟线与标定',9:'均匀照射、斜率与分辨',10:'多狭缝 mask 与条内扫描',11:'气隙、条距与定时'}
             nav.append(f'<a href="#unit{i}"><b>{num[-1] if num.startswith("附录") else num}</b><span>{short.get(i,title)}</span></a>')
             blocks.append(f'<section id="unit{i}"><h2><span>{num}</span>{title}</h2>')
             s=s.split('\n',1)[1]
@@ -58,14 +58,19 @@ for c in book.cells:
     else:
 
         cap=c.metadata.title
-        cs.append(f'<details><summary><span class="tag">代码 {c.execution_count:02d}</span>　{esc(cap)}</summary>'+highlight(s,PythonLexer(),formatter)+'</details>')
+        diagnostics=[]
         for o in c.outputs:
             d=o.get('data',{})
             if 'image/svg+xml' in d:blocks.append(f'<figure id="fig-{c.id}">'+figure(base64.b64encode(d['image/svg+xml'].encode()).decode(),cap,'image/svg+xml')+'</figure>')
             elif 'image/png' in d:blocks.append('<figure>'+figure(d['image/png'],cap)+'</figure>')
-            elif 'text/markdown' in d:blocks.append(md(d['text/markdown']))
-            elif 'text' in o:blocks.append('<div class="stdout">'+esc(o.text.strip())+'</div>')
+            elif 'text/markdown' in d:
+                show=c.metadata.get('show_measurement_table') or not c.metadata.get('fold_diagnostics')
+                (blocks if show else diagnostics).append(md(d['text/markdown']))
+            elif 'text' in o:
+                (diagnostics if c.metadata.get('fold_diagnostics') else blocks).append('<div class="stdout">'+esc(o.text.strip())+'</div>')
             else:raise ValueError((c.id,list(d)))
+        cs.append(f'<details><summary><span class="tag">代码 {c.execution_count:02d}</span>　{esc(cap)}</summary>'
+                  + ''.join(diagnostics) + highlight(s,PythonLexer(),formatter) + '</details>')
 blocks.extend(cs)
 s=''.join(blocks).replace('<section id','</section><section id',i)
 s=s.replace('</section>','',1)+'</section>'
